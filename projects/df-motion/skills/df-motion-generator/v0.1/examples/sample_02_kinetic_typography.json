@@ -1,0 +1,15 @@
+{
+  "template": "kinetic_typography",
+  "durationSec": 12,
+  "title": "콘텐츠는 시스템이다",
+  "sentences": ["콘텐츠는 감이 아니라", "반복 가능한 시스템이다", "데이터가 다음 수를 정한다"],
+  "keywords": ["시스템이다", "데이터가"],
+  "cards": [
+    {"step": "01", "title": "수집", "body": "지표·댓글·트렌드를 한 곳에"},
+    {"step": "02", "title": "분석", "body": "전환을 만든 패턴만 남기기"},
+    {"step": "03", "title": "자동화", "body": "검증된 포맷을 매주 재생산"}
+  ],
+  "callout": "오늘부터 시스템으로",
+  "footnote": "DF MOTION · kinetic typography sample",
+  "brand": {"primary": "#00E5FF", "accent": "#FF2BD6", "background": "#06060E", "text": "#F5F7FF"}
+}

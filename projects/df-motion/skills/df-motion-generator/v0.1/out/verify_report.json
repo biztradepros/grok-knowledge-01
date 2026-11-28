@@ -1,0 +1,30 @@
+[
+  {
+    "file": "out/sample_01_metric_counter.mp4",
+    "codec": "h264",
+    "profile": "High",
+    "width": 1080,
+    "height": 1920,
+    "fps": 30.0,
+    "pix_fmt": "yuv420p",
+    "frames": 300,
+    "duration_sec": 10.0,
+    "size_mb": 3.23,
+    "status": "PASS",
+    "errors": []
+  },
+  {
+    "file": "out/sample_02_kinetic_typography.mp4",
+    "codec": "h264",
+    "profile": "High",
+    "width": 1080,
+    "height": 1920,
+    "fps": 30.0,
+    "pix_fmt": "yuv420p",
+    "frames": 360,
+    "duration_sec": 12.0,
+    "size_mb": 7.71,
+    "status": "PASS",
+    "errors": []
+  }
+]

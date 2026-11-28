@@ -1,0 +1,5 @@
+node_modules/
+public/fonts/
+.remotion-bundle/
+out/*.png
+out/frames/
