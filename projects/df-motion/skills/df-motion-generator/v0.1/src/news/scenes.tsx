@@ -2,7 +2,7 @@ import React from 'react';
 import {interpolate, useVideoConfig} from 'remotion';
 import {wrapKorean} from '../lib/fonts';
 import {clamp, countUp, formatNumber, hexA, spr, STAGGER} from '../lib/motion';
-import {BarsScene, CompareBarsScene, CounterScene, KineticScene, NewsJob, Palette, Scene, SummaryScene} from './types';
+import {BarsScene, CompareBarsScene, CounterScene, fmtDate, isDraft, KineticScene, NewsJob, Palette, Scene, shortUrl, SourceCardScene, SummaryScene} from './types';
 
 /**
  * Scene renderers. Every scene gets its local frame `lf` explicitly (not useCurrentFrame) so the
@@ -202,7 +202,14 @@ export const CompareBarsView: React.FC<SceneProps & {scene: CompareBarsScene}> =
           return (
             <div key={i} style={{opacity: Math.min(1, Math.max(0, enter))}}>
               <div style={{display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: f(12)}}>
-                <span style={{fontSize: f(44), fontWeight: 800}}>{it.label}</span>
+                <span style={{fontSize: f(44), fontWeight: 800}}>
+                  {it.label}
+                  {it.hold ? (
+                    <span style={{marginLeft: f(14), padding: `${f(4)}px ${f(12)}px`, borderRadius: 8, border: `2px solid ${p.warning}`, color: p.warning, fontSize: f(24), fontWeight: 800, verticalAlign: 'middle'}}>
+                      원문 대조 전 · HOLD
+                    </span>
+                  ) : null}
+                </span>
                 <span
                   style={{
                     fontSize: f(40),
@@ -389,8 +396,47 @@ export const SummaryView: React.FC<SceneProps & {scene: SummaryScene}> = ({job, 
   );
 };
 
+// ---------------------------------------------------------------- end source card (auto from job.source)
+export const SourceCardView: React.FC<SceneProps & {scene: SourceCardScene}> = ({job, scene, lf, dur, dz, hold}) => {
+  const f = useF(job, dz);
+  const p = job.style.palette;
+  const s = job.source;
+  const rows: Array<[string, React.ReactNode]> = [
+    ['발표기관', s.org + (s.channel ? ` (${s.channel})` : '')],
+    ['발표일', `${fmtDate(s.publishedAt)}${s.publishedTime ? ` ${s.publishedTime}` : ''}`],
+    ['원문', <span key="u" style={{wordBreak: 'break-all'}}>{s.url}</span>],
+    ...(s.references ?? []).map((r, i): [string, React.ReactNode] => [
+      r.label,
+      <span key={`r${i}`} style={{wordBreak: 'break-all'}}>
+        {r.publishedAt ? `${fmtDate(r.publishedAt)} · ` : ''}
+        {r.url}
+      </span>,
+    ]),
+    ['이용조건', s.license ?? '미기재'],
+    ['검증 상태', isDraft(job) ? '공개 승인 전 (검증 원장 HOLD 항목 있음)' : '검증 원장 승인 완료'],
+  ];
+  return (
+    <Wrap lf={lf} dur={dur} hold={hold ?? true} speed={job.style.speed}>
+      <div style={{alignSelf: 'stretch', fontSize: f(58), fontWeight: 900, marginBottom: f(30)}}>{scene.title ?? '출처'}</div>
+      <div style={{alignSelf: 'stretch', display: 'flex', flexDirection: 'column', gap: f(18)}}>
+        {rows.map(([k, v], i) => (
+          <div key={i} style={{display: 'flex', gap: f(20), paddingBottom: f(14), borderBottom: `1px solid ${hexA(p.muted, 0.3)}`}}>
+            <div style={{width: f(190), flexShrink: 0, fontSize: f(30), fontWeight: 800, color: p.primary}}>{k}</div>
+            <div style={{flex: 1, fontSize: f(k === '원문' || i > 2 ? 26 : 32), fontWeight: 600, lineHeight: 1.4, color: p.text}}>{v}</div>
+          </div>
+        ))}
+      </div>
+      {job.disclaimer ? <div style={{alignSelf: 'stretch', marginTop: f(26), fontSize: f(30), fontWeight: 700, color: p.accent, lineHeight: 1.4}}>{job.disclaimer}</div> : null}
+      <div style={{alignSelf: 'stretch', marginTop: f(18), fontSize: f(24), color: p.muted}}>공식 발표 수치와 자체 제작 그래픽 · 외부 언론사 사진·영상 미사용</div>
+    </Wrap>
+  );
+};
+void shortUrl;
+
 export const SceneView: React.FC<SceneProps & {scene: Scene}> = (props) => {
   switch (props.scene.type) {
+    case 'source_card':
+      return <SourceCardView {...props} scene={props.scene} />;
     case 'hook':
       return <HookView {...props} />;
     case 'kinetic':

@@ -1,0 +1,14 @@
+{
+  "status": "HOLD",
+  "approved": false,
+  "reasons": [
+    "verification.status=UNVERIFIED (VERIFIED 필요, 단독으로는 불충분)",
+    "이용조건 HOLD: R04 §5 GPT: 개별 이용허락 문구 미확인",
+    "공개 승인(publishAllowed) 없음",
+    "사람 승인자(approvedBy) 없음 또는 에이전트 이름"
+  ],
+  "uncovered": [],
+  "holdClaimsUsed": [],
+  "dataSha256": "6469c9cb40e387dbcfb36f526d3b1bb3678a654e71eac803b1ac16361bf13741",
+  "ledger": "../../../../../verification/approval_ledger.json"
+}

@@ -1,0 +1,13 @@
+{
+  "status": "HOLD",
+  "approved": false,
+  "reasons": [
+    "verification.status=UNVERIFIED (VERIFIED 필요, 단독으로는 불충분)",
+    "공개 승인(publishAllowed) 없음",
+    "사람 승인자(approvedBy) 없음 또는 에이전트 이름"
+  ],
+  "uncovered": [],
+  "holdClaimsUsed": [],
+  "dataSha256": "998adc6be774f36e4d2fada462f93aa4dda9e90ec188f8320d8936bae84643b1",
+  "ledger": "../../../../../verification/approval_ledger.json"
+}

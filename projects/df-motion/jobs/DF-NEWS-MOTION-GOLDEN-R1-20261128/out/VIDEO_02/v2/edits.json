@@ -1,0 +1,7 @@
+{
+  "base": "../../../input/VIDEO_02_nps_fund.json",
+  "sets": [],
+  "patches": [
+    "../../../../DF-NEWS-MOTION-SOURCE-PATCH-R4-20261128/patches/VIDEO_02_source_patch.json"
+  ]
+}

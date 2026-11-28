@@ -1,0 +1,70 @@
+{
+  "$replace": ["scenes", "thumbnails", "card", "hook"],
+  "job_id": "DF-NEWS-MOTION-SOURCE-PATCH-R4-20261128",
+  "hook": {
+    "kicker": "2027년 1월 시행 예정",
+    "title": "7개 질병군 포괄수가 6년 만에 전면 개정",
+    "highlight": ["6년"],
+    "subtitle": "보건복지부 발표 사례로 본 환자 부담",
+    "durationSec": 3
+  },
+  "source": {
+    "license": "공공누리 제1유형 (텍스트 한정)",
+    "footerUrl": true
+  },
+  "disclaimer": "※ 보건복지부 발표 사례 기준 · 개인별 실제 진료비와 다를 수 있음",
+  "verification": {
+    "checkedAt": "2026-11-28",
+    "note": "R4: NEWS_SOURCE_EVIDENCE_20261128_R04 (Gemini §1 + GPT §5). 7개·6년·2027년 1월·1,132억 PASS / 사례 금액 122→87·169→122·16→0 HOLD(상충). 공개 승인 없음."
+  },
+  "style": {"titleSize": 96},
+  "scenes": [
+    {"type": "hook"},
+    {
+      "type": "kinetic",
+      "durationSec": 4,
+      "kicker": "무엇이 바뀌나",
+      "lines": ["7개 질병군 포괄수가", "6년 만에 전면 개정", "고가 치료재료까지 포함"],
+      "highlight": ["6년", "치료재료까지"]
+    },
+    {
+      "type": "compare_bars",
+      "durationSec": 9,
+      "title": "발표 사례: 환자 본인부담",
+      "unit": "만 원",
+      "beforeLabel": "기존",
+      "afterLabel": "개정 (2027.1~)",
+      "items": [
+        {"label": "맹장 수술 (복강경)", "before": 122, "after": 87, "hold": true},
+        {"label": "복강경 자궁적출술", "before": 169, "after": 122, "hold": true},
+        {"label": "단태아 제왕절개분만", "before": 16, "after": 0, "hold": true}
+      ]
+    },
+    {
+      "type": "counter",
+      "durationSec": 5,
+      "label": "개정에 드는 건강보험 재정",
+      "value": 1132,
+      "unit": "억 원",
+      "caption": ["매년 추가 투입"],
+      "highlight": ["매년"]
+    },
+    {
+      "type": "summary",
+      "durationSec": 5,
+      "lines": ["2027년 1월 시행 예정", "포괄수가 전면 개정"],
+      "highlight": ["2027년"],
+      "callout": "사례 금액은 원문 붙임표 대조 전(HOLD)\n개인별 실제 진료비와 다를 수 있음"
+    },
+    {"type": "source_card", "durationSec": 4}
+  ],
+  "card": {"width": 1080, "height": 1350, "scenes": [0, 1, 2, 3, 4, 5]},
+  "thumbnails": [
+    {"id": "A", "layout": "number", "title": "포괄수가 6년 만에 개정", "bigText": "1,132억 원", "sub": "연간 건강보험 추가 투입"},
+    {"id": "B", "layout": "number", "title": "7개 질병군 포괄수가", "bigText": "2027년 1월", "sub": "시행 예정 · 보건복지부 발표"}
+  ],
+  "publish": {
+    "summary": "7개 질병군 포괄수가가 6년 만에 전면 개정돼 2027년 1월 시행 예정입니다. 건강보험 재정은 연간 1,132억 원이 추가로 들어갑니다. 수술별 환자부담 사례 금액은 원문 대조 중입니다.",
+    "tags": ["포괄수가", "건강보험", "보건복지부", "의료비", "2027년"]
+  }
+}

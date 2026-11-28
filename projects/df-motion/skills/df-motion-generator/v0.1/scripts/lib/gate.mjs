@@ -46,6 +46,7 @@ export const contentOf = (job) => ({
   thumbnails: job.thumbnails,
   disclaimer: job.disclaimer ?? null,
   narration: job.narration ? job.narration.segments : null,
+  publish: job.publish?.summary ?? null,
 });
 const canon = (v) => (Array.isArray(v) ? v.map(canon) : v && typeof v === 'object' ? Object.fromEntries(Object.keys(v).sort().map((k) => [k, canon(v[k])])) : v);
 export const dataSha256 = (job) => crypto.createHash('sha256').update(JSON.stringify(canon(contentOf(job)))).digest('hex');
@@ -88,6 +89,7 @@ export const shownNumbers = (job) => {
     txt(`thumbnails.${i}.sub`, t.sub);
   });
   (job.narration?.segments ?? []).forEach((s, i) => txt(`narration.${i}`, s.text));
+  txt('publish.summary', job.publish?.summary);
   return list;
 };
 

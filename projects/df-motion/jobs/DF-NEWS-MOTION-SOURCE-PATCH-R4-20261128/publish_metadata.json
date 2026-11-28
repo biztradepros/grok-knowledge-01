@@ -1,0 +1,104 @@
+{
+  "job_id": "DF-NEWS-MOTION-SOURCE-PATCH-R4-20261128",
+  "upload_policy": "공개 업로드 금지 — 모든 영상 visibility=NOT_UPLOADED",
+  "videos": {
+    "VIDEO_01": {
+      "version": "v3",
+      "dir": "projects/df-motion/jobs/DF-NEWS-MOTION-GOLDEN-R1-20261128/out/VIDEO_01/v3",
+      "platform": "youtube",
+      "visibility": "NOT_UPLOADED",
+      "upload_allowed": false,
+      "upload_blocked_reason": "verification gate HOLD — 공개 업로드 금지",
+      "title": "7개 질병군 포괄수가 6년 만에 전면 개정",
+      "title_candidates": [
+        "7개 질병군 포괄수가 6년 만에 전면 개정",
+        "포괄수가 6년 만에 개정",
+        "7개 질병군 포괄수가"
+      ],
+      "description": "7개 질병군 포괄수가가 6년 만에 전면 개정돼 2027년 1월 시행 예정입니다. 건강보험 재정은 연간 1,132억 원이 추가로 들어갑니다. 수술별 환자부담 사례 금액은 원문 대조 중입니다.\n\n■ 출처 (공식 원문)\n보건복지부 (대한민국 정책브리핑) · 발표일 2026-11-27\nhttps://www.korea.kr/briefing/pressReleaseView.do?newsId=156791229\n이용조건: 공공누리 제1유형 (텍스트 한정)\n\n※ 보건복지부 발표 사례 기준 · 개인별 실제 진료비와 다를 수 있음\n※ 공식 발표 수치를 바탕으로 자체 제작한 그래픽입니다. 외부 언론사 사진·영상은 사용하지 않았습니다.\n검증 상태: 공개 승인 전 (검증 원장 HOLD) · NEWS-A-20261128-01",
+      "source_links": [
+        "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156791229"
+      ],
+      "tags": [
+        "포괄수가",
+        "건강보험",
+        "보건복지부",
+        "의료비",
+        "2027년"
+      ],
+      "thumbnails": [
+        "VIDEO_01_v3_thumb_A.png",
+        "VIDEO_01_v3_thumb_B.png"
+      ],
+      "video": "VIDEO_01_v3.mp4",
+      "video_sha256": "105898c51ff778b9ba6a55c1436553a9f46cd394952ac31feb728548e2ceba5d",
+      "contains_third_party_media": false
+    },
+    "VIDEO_02": {
+      "version": "v2",
+      "dir": "projects/df-motion/jobs/DF-NEWS-MOTION-GOLDEN-R1-20261128/out/VIDEO_02/v2",
+      "platform": "youtube",
+      "visibility": "NOT_UPLOADED",
+      "upload_allowed": false,
+      "upload_blocked_reason": "verification gate HOLD — 공개 업로드 금지",
+      "title": "국민연금 적립금 약 202조 원 줄어",
+      "title_candidates": [
+        "국민연금 적립금 약 202조 원 줄어",
+        "국민연금 적립금 석 달 새",
+        "국민연금 누적 수익률"
+      ],
+      "description": "국민연금 기금적립금은 6월 말 약 1,866조 원에서 9월 말 1,663.7조 원으로 약 202조 원(약 10.8%) 줄었습니다. 누적 운용수익률은 27.22%에서 13.28%로 13.94%p 낮아졌습니다. 감소액은 두 공식 발표의 산술 비교값이며 확정 투자손실을 뜻하지 않습니다.\n\n■ 출처 (공식 원문)\n국민연금기금운용본부 · 발표일 2026-11-27\nhttps://fund.nps.or.kr/impa/nscvrgdatadtl/getOHEF0014M0.do?hmpgBbsCd=BS20240174&pstId=ZZ202600000000001299\n상반기 발표 (2026-08-28): https://fund.nps.or.kr/impa/nscvrgdatadtl/getOHEF0014M0.do?hmpgBbsCd=BS20240174&pstId=ZZ202600000000000957\n포트폴리오: https://fund.nps.or.kr/oprtprcn/ivsmprcn/getOHED0016M0.do?menuId=MN24001514\n이용조건: 공공누리 이용조건 확인 중(HOLD)\n\n※ 감소액은 두 공시의 산술 비교값이며 확정 투자손실이 아님\n※ 공식 발표 수치를 바탕으로 자체 제작한 그래픽입니다. 외부 언론사 사진·영상은 사용하지 않았습니다.\n검증 상태: 공개 승인 전 (검증 원장 HOLD) · NEWS-C-20261128-01",
+      "source_links": [
+        "https://fund.nps.or.kr/impa/nscvrgdatadtl/getOHEF0014M0.do?hmpgBbsCd=BS20240174&pstId=ZZ202600000000001299",
+        "https://fund.nps.or.kr/impa/nscvrgdatadtl/getOHEF0014M0.do?hmpgBbsCd=BS20240174&pstId=ZZ202600000000000957",
+        "https://fund.nps.or.kr/oprtprcn/ivsmprcn/getOHED0016M0.do?menuId=MN24001514"
+      ],
+      "tags": [
+        "국민연금",
+        "기금운용",
+        "적립금",
+        "수익률"
+      ],
+      "thumbnails": [
+        "VIDEO_02_v2_thumb_A.png",
+        "VIDEO_02_v2_thumb_B.png"
+      ],
+      "video": "VIDEO_02_v2.mp4",
+      "video_sha256": "f5d94b5f58af3b1034c4791b33b84348bd33722965c395ce4d8e3212d94454d7",
+      "contains_third_party_media": false
+    },
+    "VIDEO_03": {
+      "version": "v2",
+      "dir": "projects/df-motion/jobs/DF-NEWS-MOTION-GOLDEN-R1-20261128/out/VIDEO_03/v2",
+      "platform": "youtube",
+      "visibility": "NOT_UPLOADED",
+      "upload_allowed": false,
+      "upload_blocked_reason": "verification gate HOLD — 공개 업로드 금지",
+      "title": "수도권 공공주택 5.6만 호 모집",
+      "title_candidates": [
+        "수도권 공공주택 5.6만 호 모집",
+        "2027년 수도권 공공주택",
+        "공공주택 모집 계획"
+      ],
+      "description": "국토교통부가 2027년 수도권 공공주택 입주자 모집 계획 56,000호(공공분양 35,000호·공공임대 21,000호)를 발표했습니다. 최근 5년 평균 28,000호의 2배입니다. 실제 입주 완료 물량이 아닌 입주자 모집 계획 수치입니다.\n\n■ 출처 (공식 원문)\n국토교통부 · 발표일 2026-11-26 14:00 KST\nhttps://www.molit.go.kr/USR/NEWS/m_71/dtl.jsp?id=95092650\n정책브리핑 (2026-11-26): https://www.korea.kr/briefing/pressReleaseView.do?newsId=156790999\n이용조건: 공공누리 제1유형 (텍스트 한정)\n\n※ 2027년 입주자 모집 계획 기준 · 실제 입주 완료 물량 아님\n※ 공식 발표 수치를 바탕으로 자체 제작한 그래픽입니다. 외부 언론사 사진·영상은 사용하지 않았습니다.\n검증 상태: 공개 승인 전 (검증 원장 HOLD) · NEWS-C-20261128-03",
+      "source_links": [
+        "https://www.molit.go.kr/USR/NEWS/m_71/dtl.jsp?id=95092650",
+        "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156790999"
+      ],
+      "tags": [
+        "공공주택",
+        "공공분양",
+        "공공임대",
+        "국토교통부",
+        "수도권"
+      ],
+      "thumbnails": [
+        "VIDEO_03_v2_thumb_A.png",
+        "VIDEO_03_v2_thumb_B.png"
+      ],
+      "video": "VIDEO_03_v2.mp4",
+      "video_sha256": "091e4b71910756fb8d7e891cfc46e4aa27102b6cfdd08f38dea7660132b60672",
+      "contains_third_party_media": false
+    }
+  }
+}

@@ -1,0 +1,90 @@
+{
+  "job_id": "DF-NEWS-MOTION-SOURCE-PATCH-R4-20261128",
+  "video_id": "VIDEO_02",
+  "version": "v2",
+  "verification": "UNVERIFIED",
+  "gate": {
+    "status": "HOLD",
+    "approved": false,
+    "reasons": [
+      "verification.status=UNVERIFIED (VERIFIED 필요, 단독으로는 불충분)",
+      "이용조건 HOLD: R04 §5 GPT: 개별 이용허락 문구 미확인",
+      "공개 승인(publishAllowed) 없음",
+      "사람 승인자(approvedBy) 없음 또는 에이전트 이름"
+    ]
+  },
+  "public": false,
+  "audio_streams": 0,
+  "source": {
+    "sourceId": "NEWS-C-20261128-01",
+    "org": "국민연금기금운용본부",
+    "badge": "국민연금기금운용본부 발표",
+    "publishedAt": "2026-11-27",
+    "url": "https://fund.nps.or.kr/impa/nscvrgdatadtl/getOHEF0014M0.do?hmpgBbsCd=BS20240174&pstId=ZZ202600000000001299",
+    "license": "공공누리 이용조건 확인 중(HOLD)",
+    "footerUrl": true,
+    "references": [
+      {
+        "label": "상반기 발표",
+        "url": "https://fund.nps.or.kr/impa/nscvrgdatadtl/getOHEF0014M0.do?hmpgBbsCd=BS20240174&pstId=ZZ202600000000000957",
+        "publishedAt": "2026-08-28"
+      },
+      {
+        "label": "포트폴리오",
+        "url": "https://fund.nps.or.kr/oprtprcn/ivsmprcn/getOHED0016M0.do?menuId=MN24001514"
+      }
+    ]
+  },
+  "files": {
+    "video": "VIDEO_02_v2.mp4",
+    "cards": [
+      "VIDEO_02_v2_card_01.png",
+      "VIDEO_02_v2_card_02.png",
+      "VIDEO_02_v2_card_03.png",
+      "VIDEO_02_v2_card_04.png",
+      "VIDEO_02_v2_card_05.png",
+      "VIDEO_02_v2_card_06.png"
+    ],
+    "thumbnails": [
+      "VIDEO_02_v2_thumb_A.png",
+      "VIDEO_02_v2_thumb_B.png"
+    ],
+    "input": "input.json",
+    "source_manifest": "source_manifest.json",
+    "publish_metadata": "publish_metadata.json"
+  },
+  "timings_sec": {
+    "bundle_sec": 1.9,
+    "video_render_sec": 42.1,
+    "cards_render_sec": 3.8,
+    "thumbs_render_sec": 1.5
+  },
+  "ffprobe": {
+    "file": "/home/user/grok-knowledge-01/projects/df-motion/jobs/DF-NEWS-MOTION-GOLDEN-R1-20261128/out/VIDEO_02/v2/VIDEO_02_v2.mp4",
+    "codec": "h264",
+    "profile": "High",
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "pix_fmt": "yuv420p",
+    "frames": 900,
+    "duration_sec": 30,
+    "size_mb": 4.81,
+    "status": "PASS",
+    "errors": []
+  },
+  "sha256": {
+    "VIDEO_02_v2.mp4": "f5d94b5f58af3b1034c4791b33b84348bd33722965c395ce4d8e3212d94454d7",
+    "VIDEO_02_v2_card_01.png": "f8b32b85671af184b770451fc7c06fed9a3f36ea4c9035abc06406773972ae42",
+    "VIDEO_02_v2_card_02.png": "cd7371c5b43fe2da8048e5dee028a69b1486b28373404715f7d106cfce3c76ea",
+    "VIDEO_02_v2_card_03.png": "70245b087b96f022340975fe9d36af96ccfb2dcafea09f552262aba9353e61ff",
+    "VIDEO_02_v2_card_04.png": "120ddf31281c7b1aebfaa91ace4a67627563760dc29f9bc407e3ffbe2948d034",
+    "VIDEO_02_v2_card_05.png": "ce4bdfff4c3a77f341f758967a760a5343f5d265b116ac63104169ba104b177a",
+    "VIDEO_02_v2_card_06.png": "c0e2427e71fd38b42382204bafbeec976c17fe60f728b71db97a51051b5c7a4e",
+    "VIDEO_02_v2_thumb_A.png": "e8c3bd03c05b801ee0b438ae30ac866287773856d3052d3f4c628eaf7bea60d2",
+    "VIDEO_02_v2_thumb_B.png": "a762bd395c1e0dfb30c3b3064bc7eb70bb71d8f671adee092eab0bcbbcb5c58b",
+    "input.json": "1a2cb09199c52dbf2abfb3ab523aaf7a570d40b6698e7c01c1089fa212e0560a",
+    "source_manifest.json": "eef973051316ebd9778fde4c8d08119b2887fb490a942623a65eaf70a53b3937",
+    "publish_metadata.json": "d06d56aae64386c0688f6d8412349c23d63f9f4e8e7a63729b2a8d0087fd74ef"
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "platform": "youtube",
+  "visibility": "NOT_UPLOADED",
+  "upload_allowed": false,
+  "upload_blocked_reason": "verification gate HOLD — 공개 업로드 금지",
+  "title": "수도권 공공주택 5.6만 호 모집",
+  "title_candidates": [
+    "수도권 공공주택 5.6만 호 모집",
+    "2027년 수도권 공공주택",
+    "공공주택 모집 계획"
+  ],
+  "description": "국토교통부가 2027년 수도권 공공주택 입주자 모집 계획 56,000호(공공분양 35,000호·공공임대 21,000호)를 발표했습니다. 최근 5년 평균 28,000호의 2배입니다. 실제 입주 완료 물량이 아닌 입주자 모집 계획 수치입니다.\n\n■ 출처 (공식 원문)\n국토교통부 · 발표일 2026-11-26 14:00 KST\nhttps://www.molit.go.kr/USR/NEWS/m_71/dtl.jsp?id=95092650\n정책브리핑 (2026-11-26): https://www.korea.kr/briefing/pressReleaseView.do?newsId=156790999\n이용조건: 공공누리 제1유형 (텍스트 한정)\n\n※ 2027년 입주자 모집 계획 기준 · 실제 입주 완료 물량 아님\n※ 공식 발표 수치를 바탕으로 자체 제작한 그래픽입니다. 외부 언론사 사진·영상은 사용하지 않았습니다.\n검증 상태: 공개 승인 전 (검증 원장 HOLD) · NEWS-C-20261128-03",
+  "source_links": [
+    "https://www.molit.go.kr/USR/NEWS/m_71/dtl.jsp?id=95092650",
+    "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156790999"
+  ],
+  "tags": [
+    "공공주택",
+    "공공분양",
+    "공공임대",
+    "국토교통부",
+    "수도권"
+  ],
+  "thumbnails": [
+    "VIDEO_03_v2_thumb_A.png",
+    "VIDEO_03_v2_thumb_B.png"
+  ],
+  "video": "VIDEO_03_v2.mp4",
+  "video_sha256": "091e4b71910756fb8d7e891cfc46e4aa27102b6cfdd08f38dea7660132b60672",
+  "contains_third_party_media": false
+}

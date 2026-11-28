@@ -1,0 +1,334 @@
+{
+  "job_id": "DF-NEWS-MOTION-SOURCE-PATCH-R4-20261128",
+  "video_id": "VIDEO_01",
+  "version": "v3",
+  "source": {
+    "sourceId": "NEWS-A-20261128-01",
+    "org": "보건복지부",
+    "channel": "대한민국 정책브리핑",
+    "publishedAt": "2026-11-27",
+    "url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156791229",
+    "license": "공공누리 제1유형 (텍스트 한정)",
+    "footerUrl": true
+  },
+  "official_urls": [
+    "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156791229"
+  ],
+  "ledger": {
+    "path": "../../../../../verification/approval_ledger.json",
+    "entry_found": true,
+    "license": {
+      "type": "KOGL-1 TEXT ONLY",
+      "status": "PASS",
+      "note": "텍스트 사실만 이용, 원문 사진·일러스트 등 제3자 자산은 HOLD(영상은 자체 그래픽만 사용)"
+    },
+    "evidence": [
+      {
+        "driveDocId": "1hcW2uZ1vBEZ7V20gSb4o1vovMg-eLDZvkkm-Eiptang",
+        "title": "NEWS_SOURCE_EVIDENCE_20261128_R04",
+        "modifiedTime": "2026-11-28T03:36:00Z",
+        "sections": [
+          "1. [VIDEO 01] (Gemini: PASS)",
+          "5. GPT 독립 검증 VIDEO 01 (PARTIAL_PASS, PUBLISH_ALLOWED false)"
+        ]
+      }
+    ],
+    "caveats": [
+      "보건복지부 발표 사례 금액이며 개인별 실제 진료비가 동일하다고 표현하지 않음 (R04 §5, R4 지시)"
+    ]
+  },
+  "on_screen_numbers": [
+    {
+      "where": "hook.kicker",
+      "value": 2027,
+      "derived": false,
+      "claims": [
+        "A01-C3"
+      ],
+      "status": "PASS"
+    },
+    {
+      "where": "hook.kicker",
+      "value": 1,
+      "derived": false,
+      "claims": [
+        "A01-C3"
+      ],
+      "status": "PASS"
+    },
+    {
+      "where": "hook.title",
+      "value": 7,
+      "derived": false,
+      "claims": [
+        "A01-C1"
+      ],
+      "status": "PASS"
+    },
+    {
+      "where": "hook.title",
+      "value": 6,
+      "derived": false,
+      "claims": [
+        "A01-C2"
+      ],
+      "status": "PASS"
+    },
+    {
+      "where": "scenes.1.lines.0",
+      "value": 7,
+      "derived": false,
+      "claims": [
+        "A01-C1"
+      ],
+      "status": "PASS"
+    },
+    {
+      "where": "scenes.1.lines.1",
+      "value": 6,
+      "derived": false,
+      "claims": [
+        "A01-C2"
+      ],
+      "status": "PASS"
+    },
+    {
+      "where": "scenes.2.afterLabel",
+      "value": 2027,
+      "derived": false,
+      "claims": [
+        "A01-C3"
+      ],
+      "status": "PASS"
+    },
+    {
+      "where": "scenes.2.afterLabel",
+      "value": 1,
+      "derived": false,
+      "claims": [
+        "A01-C3"
+      ],
+      "status": "PASS"
+    },
+    {
+      "where": "scenes.2.items.0.before",
+      "value": 1220000,
+      "derived": false,
+      "claims": [
+        "A01-C5",
+        "A01-C6"
+      ],
+      "status": "HOLD"
+    },
+    {
+      "where": "scenes.2.items.0.after",
+      "value": 870000,
+      "derived": false,
+      "claims": [
+        "A01-C5"
+      ],
+      "status": "HOLD"
+    },
+    {
+      "where": "scenes.2.items.0.delta",
+      "value": 350000,
+      "derived": true,
+      "claims": [
+        "A01-C5",
+        "A01-C6"
+      ],
+      "status": "HOLD"
+    },
+    {
+      "where": "scenes.2.items.1.before",
+      "value": 1690000,
+      "derived": false,
+      "claims": [
+        "A01-C6"
+      ],
+      "status": "HOLD"
+    },
+    {
+      "where": "scenes.2.items.1.after",
+      "value": 1220000,
+      "derived": false,
+      "claims": [
+        "A01-C5",
+        "A01-C6"
+      ],
+      "status": "HOLD"
+    },
+    {
+      "where": "scenes.2.items.1.delta",
+      "value": 470000,
+      "derived": true,
+      "claims": [
+        "A01-C6",
+        "A01-C5"
+      ],
+      "status": "HOLD"
+    },
+    {
+      "where": "scenes.2.items.2.before",
+      "value": 160000,
+      "derived": false,
+      "claims": [
+        "A01-C7"
+      ],
+      "status": "HOLD"
+    },
+    {
+      "where": "scenes.2.items.2.after",
+      "value": 0,
+      "derived": false,
+      "claims": [
+        "A01-C7"
+      ],
+      "status": "HOLD"
+    },
+    {
+      "where": "scenes.2.items.2.delta",
+      "value": 160000,
+      "derived": true,
+      "claims": [
+        "A01-C7"
+      ],
+      "status": "HOLD"
+    },
+    {
+      "where": "scenes.3.value",
+      "value": 113200000000,
+      "derived": false,
+      "claims": [
+        "A01-C4"
+      ],
+      "status": "PASS"
+    },
+    {
+      "where": "scenes.4.lines.0",
+      "value": 2027,
+      "derived": false,
+      "claims": [
+        "A01-C3"
+      ],
+      "status": "PASS"
+    },
+    {
+      "where": "scenes.4.lines.0",
+      "value": 1,
+      "derived": false,
+      "claims": [
+        "A01-C3"
+      ],
+      "status": "PASS"
+    },
+    {
+      "where": "thumbnails.0.title",
+      "value": 6,
+      "derived": false,
+      "claims": [
+        "A01-C2"
+      ],
+      "status": "PASS"
+    },
+    {
+      "where": "thumbnails.0.bigText",
+      "value": 113200000000,
+      "derived": false,
+      "claims": [
+        "A01-C4"
+      ],
+      "status": "PASS"
+    },
+    {
+      "where": "thumbnails.1.title",
+      "value": 7,
+      "derived": false,
+      "claims": [
+        "A01-C1"
+      ],
+      "status": "PASS"
+    },
+    {
+      "where": "thumbnails.1.bigText",
+      "value": 2027,
+      "derived": false,
+      "claims": [
+        "A01-C3"
+      ],
+      "status": "PASS"
+    },
+    {
+      "where": "thumbnails.1.bigText",
+      "value": 1,
+      "derived": false,
+      "claims": [
+        "A01-C3"
+      ],
+      "status": "PASS"
+    },
+    {
+      "where": "publish.summary",
+      "value": 7,
+      "derived": false,
+      "claims": [
+        "A01-C1"
+      ],
+      "status": "PASS"
+    },
+    {
+      "where": "publish.summary",
+      "value": 6,
+      "derived": false,
+      "claims": [
+        "A01-C2"
+      ],
+      "status": "PASS"
+    },
+    {
+      "where": "publish.summary",
+      "value": 2027,
+      "derived": false,
+      "claims": [
+        "A01-C3"
+      ],
+      "status": "PASS"
+    },
+    {
+      "where": "publish.summary",
+      "value": 1,
+      "derived": false,
+      "claims": [
+        "A01-C3"
+      ],
+      "status": "PASS"
+    },
+    {
+      "where": "publish.summary",
+      "value": 113200000000,
+      "derived": false,
+      "claims": [
+        "A01-C4"
+      ],
+      "status": "PASS"
+    }
+  ],
+  "summary": {
+    "total": 30,
+    "pass": 21,
+    "hold": 9,
+    "not_in_ledger": 0
+  },
+  "gate": {
+    "status": "HOLD",
+    "reasons": [
+      "verification.status=UNVERIFIED (VERIFIED 필요, 단독으로는 불충분)",
+      "PASS 근거 없는 수치 9건 (HOLD claim: A01-C5, A01-C6, A01-C7)",
+      "공개 승인(publishAllowed) 없음",
+      "사람 승인자(approvedBy) 없음 또는 에이전트 이름"
+    ],
+    "dataSha256": "1f593da637063d9b6295f5cbd5ddc6c886b5a85cd20c6860bf3821ffedc9b7a9"
+  },
+  "watermark": true,
+  "media_policy": "공식 발표 수치 + 자체 제작 그래픽. 외부 언론사 사진·영상 미사용."
+}

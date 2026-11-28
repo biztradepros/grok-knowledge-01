@@ -7,7 +7,7 @@
     "approval.dataSha256 은 승인 시점 영상 내용(제목·장면·수치·썸네일·출처)의 해시다. 내용이 바뀌면 재승인이 필요하다."
   ],
   "recordedBy": "Claude Code (transcription of NEWS_SOURCE_EVIDENCE_20261128_R04 only; no approval authority)",
-  "recordedAt": "2026-11-28",
+  "recordedAt": "2026-11-28 (R2) · R4 source patch 반영",
   "sources": {
     "NEWS-A-20261128-01": {
       "title": "7개 질병군 포괄수가 개정으로 환자 의료비 부담 완화",
@@ -115,7 +115,7 @@
         }
       ],
       "caveats": [
-        "사례별 금액이며 보편적 실부담 보장 아님 (R04 §5)"
+        "보건복지부 발표 사례 금액이며 개인별 실제 진료비가 동일하다고 표현하지 않음 (R04 §5, R4 지시)"
       ],
       "approval": {
         "publishAllowed": false,
@@ -123,7 +123,10 @@
         "approvedAt": null,
         "dataSha256": null,
         "note": "R04 §5: PUBLISH_ALLOWED false"
-      }
+      },
+      "conflicts": [
+        "122→87·169→122·16→0만 원: Gemini PASS vs GPT 언론 교차확인/붙임표 HOLD → HOLD"
+      ]
     },
     "NEWS-C-20261128-01": {
       "title": "국민연금 기금적립금 3개월 만에 202조 원 감소",
@@ -131,7 +134,9 @@
       "publishedAt": "2026-11-27",
       "officialUrls": [
         "https://fund.nps.or.kr/impa/nscvrgdatadtl/getOHEF0014M0.do?hmpgBbsCd=BS20240174&pstId=ZZ202600000000001299",
-        "https://www.nps.or.kr/pnsgdnc/nscvrgdata/getOHAE0002M1.do?menuId=MN24000898&pstId=ZZ202600000000001300&hmpgCd=01&hmpgBbsCd=BS20240145&sortSe=FR&pageIndex=1&searchText=&searchGbu="
+        "https://www.nps.or.kr/pnsgdnc/nscvrgdata/getOHAE0002M1.do?menuId=MN24000898&pstId=ZZ202600000000001300&hmpgCd=01&hmpgBbsCd=BS20240145&sortSe=FR&pageIndex=1&searchText=&searchGbu=",
+        "https://fund.nps.or.kr/impa/nscvrgdatadtl/getOHEF0014M0.do?hmpgBbsCd=BS20240174&pstId=ZZ202600000000000957",
+        "https://fund.nps.or.kr/oprtprcn/ivsmprcn/getOHED0016M0.do?menuId=MN24001514"
       ],
       "evidence": [
         {
@@ -211,6 +216,15 @@
           ],
           "status": "PASS",
           "basis": "기준 시점"
+        },
+        {
+          "id": "C01-C7",
+          "text": "6월 말 정밀값 1,865.6조 원",
+          "values": [
+            1865600000000000
+          ],
+          "status": "HOLD",
+          "basis": "Gemini만 기록, GPT 미확인 → 상충 HOLD"
         }
       ],
       "caveats": [
@@ -222,7 +236,11 @@
         "approvedAt": null,
         "dataSha256": null,
         "note": "R04 §5: PUBLISH_ALLOWED false, license HOLD"
-      }
+      },
+      "conflicts": [
+        "6월 말 정밀값 1,865.6조(Gemini) — GPT 직접 확인 미완료 → 화면은 '약 1,866조'만 사용, 정밀값은 HOLD",
+        "SOURCE_ID: Gemini 기록 NEWS-C-20261128-02 vs GPT/작업지시서 NEWS-C-20261128-01 → 01 유지 (02는 우체국 건과 충돌)"
+      ]
     },
     "NEWS-C-20261128-03": {
       "title": "2027년 수도권 공공주택 5.6만 호 입주자 모집",
@@ -315,7 +333,7 @@
         }
       ],
       "caveats": [
-        "실제 입주 완료 물량 아님 (R04 §5)"
+        "실제 입주 완료 물량 아님 (R04 §5) — 입주자 모집 계획 수치"
       ],
       "approval": {
         "publishAllowed": false,
@@ -323,7 +341,8 @@
         "approvedAt": null,
         "dataSha256": null,
         "note": "R04 §5: PUBLISH_ALLOWED false"
-      }
+      },
+      "publishedTime": "14:00 KST"
     }
   }
 }

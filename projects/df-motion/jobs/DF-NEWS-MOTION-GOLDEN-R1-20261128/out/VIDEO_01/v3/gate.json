@@ -1,0 +1,67 @@
+{
+  "status": "HOLD",
+  "approved": false,
+  "reasons": [
+    "verification.status=UNVERIFIED (VERIFIED 필요, 단독으로는 불충분)",
+    "PASS 근거 없는 수치 9건 (HOLD claim: A01-C5, A01-C6, A01-C7)",
+    "공개 승인(publishAllowed) 없음",
+    "사람 승인자(approvedBy) 없음 또는 에이전트 이름"
+  ],
+  "uncovered": [
+    {
+      "where": "scenes.2.items.0.before",
+      "value": 1220000
+    },
+    {
+      "where": "scenes.2.items.0.after",
+      "value": 870000
+    },
+    {
+      "where": "scenes.2.items.0.delta",
+      "value": 350000,
+      "derivedFrom": [
+        1220000,
+        870000
+      ]
+    },
+    {
+      "where": "scenes.2.items.1.before",
+      "value": 1690000
+    },
+    {
+      "where": "scenes.2.items.1.after",
+      "value": 1220000
+    },
+    {
+      "where": "scenes.2.items.1.delta",
+      "value": 470000,
+      "derivedFrom": [
+        1690000,
+        1220000
+      ]
+    },
+    {
+      "where": "scenes.2.items.2.before",
+      "value": 160000
+    },
+    {
+      "where": "scenes.2.items.2.after",
+      "value": 0
+    },
+    {
+      "where": "scenes.2.items.2.delta",
+      "value": 160000,
+      "derivedFrom": [
+        160000,
+        0
+      ]
+    }
+  ],
+  "holdClaimsUsed": [
+    "A01-C5",
+    "A01-C6",
+    "A01-C7"
+  ],
+  "dataSha256": "1f593da637063d9b6295f5cbd5ddc6c886b5a85cd20c6860bf3821ffedc9b7a9",
+  "ledger": "../../../../../verification/approval_ledger.json"
+}

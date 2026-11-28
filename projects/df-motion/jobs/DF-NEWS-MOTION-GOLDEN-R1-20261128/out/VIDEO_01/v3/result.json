@@ -1,0 +1,79 @@
+{
+  "job_id": "DF-NEWS-MOTION-SOURCE-PATCH-R4-20261128",
+  "video_id": "VIDEO_01",
+  "version": "v3",
+  "verification": "UNVERIFIED",
+  "gate": {
+    "status": "HOLD",
+    "approved": false,
+    "reasons": [
+      "verification.status=UNVERIFIED (VERIFIED 필요, 단독으로는 불충분)",
+      "PASS 근거 없는 수치 9건 (HOLD claim: A01-C5, A01-C6, A01-C7)",
+      "공개 승인(publishAllowed) 없음",
+      "사람 승인자(approvedBy) 없음 또는 에이전트 이름"
+    ]
+  },
+  "public": false,
+  "audio_streams": 0,
+  "source": {
+    "sourceId": "NEWS-A-20261128-01",
+    "org": "보건복지부",
+    "channel": "대한민국 정책브리핑",
+    "publishedAt": "2026-11-27",
+    "url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156791229",
+    "license": "공공누리 제1유형 (텍스트 한정)",
+    "footerUrl": true
+  },
+  "files": {
+    "video": "VIDEO_01_v3.mp4",
+    "cards": [
+      "VIDEO_01_v3_card_01.png",
+      "VIDEO_01_v3_card_02.png",
+      "VIDEO_01_v3_card_03.png",
+      "VIDEO_01_v3_card_04.png",
+      "VIDEO_01_v3_card_05.png",
+      "VIDEO_01_v3_card_06.png"
+    ],
+    "thumbnails": [
+      "VIDEO_01_v3_thumb_A.png",
+      "VIDEO_01_v3_thumb_B.png"
+    ],
+    "input": "input.json",
+    "source_manifest": "source_manifest.json",
+    "publish_metadata": "publish_metadata.json"
+  },
+  "timings_sec": {
+    "bundle_sec": 1.9,
+    "video_render_sec": 42.2,
+    "cards_render_sec": 3.5,
+    "thumbs_render_sec": 1.5
+  },
+  "ffprobe": {
+    "file": "/home/user/grok-knowledge-01/projects/df-motion/jobs/DF-NEWS-MOTION-GOLDEN-R1-20261128/out/VIDEO_01/v3/VIDEO_01_v3.mp4",
+    "codec": "h264",
+    "profile": "High",
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "pix_fmt": "yuv420p",
+    "frames": 900,
+    "duration_sec": 30,
+    "size_mb": 4.56,
+    "status": "PASS",
+    "errors": []
+  },
+  "sha256": {
+    "VIDEO_01_v3.mp4": "105898c51ff778b9ba6a55c1436553a9f46cd394952ac31feb728548e2ceba5d",
+    "VIDEO_01_v3_card_01.png": "ea485c7de5e0987a06af406dcb6a47c79d32e0985efd97a0a7e19bbe4175aaa8",
+    "VIDEO_01_v3_card_02.png": "fe3c13b777c71a7b48491c785e0c97b91814024e5c89409da174fde6b00b0700",
+    "VIDEO_01_v3_card_03.png": "10bfeeb37b35eb4d270f6fa393fda6dd1f335fb093cc20c9f3055594e683c295",
+    "VIDEO_01_v3_card_04.png": "ea3952b324313707d0e0b2a58c2779d85f619d9e9b3e0c0c4ebe57891560b0bd",
+    "VIDEO_01_v3_card_05.png": "93919a0eeb1415c4cacd92e9775177464a5ae4af9b093e7dc49aa6f983ac4ac0",
+    "VIDEO_01_v3_card_06.png": "00a30de39c2216951a07617bee5840439460afd85d75f67a0d781fb926828a3a",
+    "VIDEO_01_v3_thumb_A.png": "44f0348a0f9599bba82407dd5c1105d41bd2ed8ce10e37f9c86a1618490b842e",
+    "VIDEO_01_v3_thumb_B.png": "833999026c2f35d5f8b8daac2a40d026276f782058a9b84f7056c4d20869b976",
+    "input.json": "13fd969676cff2312c91f580cfe597a7b8cef641b1d3d300e3cb10c1a767419a",
+    "source_manifest.json": "8588b1a340c84e4effb9bb76bb3cc278812a33043743d74aaf9d0c29355175a3",
+    "publish_metadata.json": "2cb64aac561a4ab280b68efc3fa43ff7512dbeacd45a5f5817a34e23e13f156a"
+  }
+}

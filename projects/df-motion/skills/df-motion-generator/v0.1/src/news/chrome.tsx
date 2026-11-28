@@ -1,7 +1,7 @@
 import React from 'react';
 import {AbsoluteFill} from 'remotion';
 import {hexA} from '../lib/motion';
-import {fmtDate, isDraft, NewsJob} from './types';
+import {fmtDate, isDraft, NewsJob, shortUrl} from './types';
 
 /** Persistent frame furniture shared by video, card news and thumbnails. */
 
@@ -63,7 +63,7 @@ export const TopBar: React.FC<{job: NewsJob; dz: number}> = ({job, dz}) => {
 export const SourceFooter: React.FC<{job: NewsJob; dz: number}> = ({job, dz}) => {
   const p = job.style.palette;
   const s = job.source;
-  const parts = [`출처: ${s.org}${s.channel ? ` (${s.channel})` : ''}`, `발표일 ${fmtDate(s.publishedAt)}`, s.license].filter(Boolean);
+  const parts = [`출처: ${s.org}${s.channel ? ` (${s.channel})` : ''}`, `발표일 ${fmtDate(s.publishedAt)}${s.publishedTime ? ` ${s.publishedTime}` : ''}`, s.license].filter(Boolean);
   return (
     <div
       style={{
@@ -78,7 +78,10 @@ export const SourceFooter: React.FC<{job: NewsJob; dz: number}> = ({job, dz}) =>
       }}
     >
       {parts.join(' · ')}
-      <div style={{fontSize: 22 * dz, opacity: 0.8}}>{s.sourceId}</div>
+      <div style={{fontSize: 22 * dz, opacity: 0.8}}>
+        {s.footerUrl ? `${shortUrl(s.url)} · ` : ''}
+        {s.sourceId}
+      </div>
     </div>
   );
 };

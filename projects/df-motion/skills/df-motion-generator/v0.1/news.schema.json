@@ -141,12 +141,45 @@
         },
         "license": {
           "type": "string",
-          "maxLength": 24
+          "maxLength": 30
         },
         "badge": {
           "type": "string",
           "maxLength": 24,
           "description": "Top-left label. Default '<org> 발표'. Use e.g. '언론 보도 · 매일신문' when figures come from a news report, not the agency itself."
+        },
+        "publishedTime": {
+          "type": "string",
+          "maxLength": 12
+        },
+        "footerUrl": {
+          "type": "boolean"
+        },
+        "references": {
+          "type": "array",
+          "maxItems": 4,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "label",
+              "url"
+            ],
+            "properties": {
+              "label": {
+                "type": "string",
+                "maxLength": 10
+              },
+              "url": {
+                "type": "string",
+                "pattern": "^https?://"
+              },
+              "publishedAt": {
+                "type": "string",
+                "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+              }
+            }
+          }
         }
       }
     },
@@ -345,6 +378,10 @@
                     },
                     "note": {
                       "type": "string"
+                    },
+                    "hold": {
+                      "type": "boolean",
+                      "description": "Show '원문 대조 전 · HOLD' tag on this item."
                     }
                   }
                 }
@@ -520,8 +557,27 @@
               "lines"
             ],
             "additionalProperties": false
+          },
+          {
+            "properties": {
+              "type": {
+                "const": "source_card"
+              },
+              "durationSec": {
+                "type": "number"
+              },
+              "title": {
+                "type": "string",
+                "maxLength": 12
+              }
+            },
+            "required": [
+              "durationSec"
+            ],
+            "additionalProperties": false
           }
-        ]
+        ],
+        "properties": {}
       }
     },
     "card": {
@@ -697,6 +753,24 @@
               "const": false
             }
           }
+        }
+      }
+    },
+    "publish": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "tags": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 20
+          },
+          "maxItems": 15
+        },
+        "summary": {
+          "type": "string",
+          "maxLength": 200
         }
       }
     }

@@ -1,0 +1,1178 @@
+{
+  "job_id": "DF-NEWS-MOTION-SOURCE-PATCH-R4-20261128",
+  "evidence_doc": {
+    "driveDocId": "1hcW2uZ1vBEZ7V20gSb4o1vovMg-eLDZvkkm-Eiptang",
+    "title": "NEWS_SOURCE_EVIDENCE_20261128_R04",
+    "modifiedTime": "2026-11-28T03:36:00Z",
+    "read": [
+      "§1-3 Gemini",
+      "§5 GPT independent"
+    ],
+    "conflict_rule": "상충 → HOLD"
+  },
+  "ledger": "projects/df-motion/verification/approval_ledger.json",
+  "videos": {
+    "VIDEO_01": {
+      "version": "v3",
+      "dir": "projects/df-motion/jobs/DF-NEWS-MOTION-GOLDEN-R1-20261128/out/VIDEO_01/v3",
+      "job_id": "DF-NEWS-MOTION-SOURCE-PATCH-R4-20261128",
+      "video_id": "VIDEO_01",
+      "source": {
+        "sourceId": "NEWS-A-20261128-01",
+        "org": "보건복지부",
+        "channel": "대한민국 정책브리핑",
+        "publishedAt": "2026-11-27",
+        "url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156791229",
+        "license": "공공누리 제1유형 (텍스트 한정)",
+        "footerUrl": true
+      },
+      "official_urls": [
+        "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156791229"
+      ],
+      "ledger": {
+        "path": "../../../../../verification/approval_ledger.json",
+        "entry_found": true,
+        "license": {
+          "type": "KOGL-1 TEXT ONLY",
+          "status": "PASS",
+          "note": "텍스트 사실만 이용, 원문 사진·일러스트 등 제3자 자산은 HOLD(영상은 자체 그래픽만 사용)"
+        },
+        "evidence": [
+          {
+            "driveDocId": "1hcW2uZ1vBEZ7V20gSb4o1vovMg-eLDZvkkm-Eiptang",
+            "title": "NEWS_SOURCE_EVIDENCE_20261128_R04",
+            "modifiedTime": "2026-11-28T03:36:00Z",
+            "sections": [
+              "1. [VIDEO 01] (Gemini: PASS)",
+              "5. GPT 독립 검증 VIDEO 01 (PARTIAL_PASS, PUBLISH_ALLOWED false)"
+            ]
+          }
+        ],
+        "caveats": [
+          "보건복지부 발표 사례 금액이며 개인별 실제 진료비가 동일하다고 표현하지 않음 (R04 §5, R4 지시)"
+        ]
+      },
+      "on_screen_numbers": [
+        {
+          "where": "hook.kicker",
+          "value": 2027,
+          "derived": false,
+          "claims": [
+            "A01-C3"
+          ],
+          "status": "PASS"
+        },
+        {
+          "where": "hook.kicker",
+          "value": 1,
+          "derived": false,
+          "claims": [
+            "A01-C3"
+          ],
+          "status": "PASS"
+        },
+        {
+          "where": "hook.title",
+          "value": 7,
+          "derived": false,
+          "claims": [
+            "A01-C1"
+          ],
+          "status": "PASS"
+        },
+        {
+          "where": "hook.title",
+          "value": 6,
+          "derived": false,
+          "claims": [
+            "A01-C2"
+          ],
+          "status": "PASS"
+        },
+        {
+          "where": "scenes.1.lines.0",
+          "value": 7,
+          "derived": false,
+          "claims": [
+            "A01-C1"
+          ],
+          "status": "PASS"
+        },
+        {
+          "where": "scenes.1.lines.1",
+          "value": 6,
+          "derived": false,
+          "claims": [
+            "A01-C2"
+          ],
+          "status": "PASS"
+        },
+        {
+          "where": "scenes.2.afterLabel",
+          "value": 2027,
+          "derived": false,
+          "claims": [
+            "A01-C3"
+          ],
+          "status": "PASS"
+        },
+        {
+          "where": "scenes.2.afterLabel",
+          "value": 1,
+          "derived": false,
+          "claims": [
+            "A01-C3"
+          ],
+          "status": "PASS"
+        },
+        {
+          "where": "scenes.2.items.0.before",
+          "value": 1220000,
+          "derived": false,
+          "claims": [
+            "A01-C5",
+            "A01-C6"
+          ],
+          "status": "HOLD"
+        },
+        {
+          "where": "scenes.2.items.0.after",
+          "value": 870000,
+          "derived": false,
+          "claims": [
+            "A01-C5"
+          ],
+          "status": "HOLD"
+        },
+        {
+          "where": "scenes.2.items.0.delta",
+          "value": 350000,
+          "derived": true,
+          "claims": [
+            "A01-C5",
+            "A01-C6"
+          ],
+          "status": "HOLD"
+        },
+        {
+          "where": "scenes.2.items.1.before",
+          "value": 1690000,
+          "derived": false,
+          "claims": [
+            "A01-C6"
+          ],
+          "status": "HOLD"
+        },
+        {
+          "where": "scenes.2.items.1.after",
+          "value": 1220000,
+          "derived": false,
+          "claims": [
+            "A01-C5",
+            "A01-C6"
+          ],
+          "status": "HOLD"
+        },
+        {
+          "where": "scenes.2.items.1.delta",
+          "value": 470000,
+          "derived": true,
+          "claims": [
+            "A01-C6",
+            "A01-C5"
+          ],
+          "status": "HOLD"
+        },
+        {
+          "where": "scenes.2.items.2.before",
+          "value": 160000,
+          "derived": false,
+          "claims": [
+            "A01-C7"
+          ],
+          "status": "HOLD"
+        },
+        {
+          "where": "scenes.2.items.2.after",
+          "value": 0,
+          "derived": false,
+          "claims": [
+            "A01-C7"
+          ],
+          "status": "HOLD"
+        },
+        {
+          "where": "scenes.2.items.2.delta",
+          "value": 160000,
+          "derived": true,
+          "claims": [
+            "A01-C7"
+          ],
+          "status": "HOLD"
+        },
+        {
+          "where": "scenes.3.value",
+          "value": 113200000000,
+          "derived": false,
+          "claims": [
+            "A01-C4"
+          ],
+          "status": "PASS"
+        },
+        {
+          "where": "scenes.4.lines.0",
+          "value": 2027,
+          "derived": false,
+          "claims": [
+            "A01-C3"
+          ],
+          "status": "PASS"
+        },
+        {
+          "where": "scenes.4.lines.0",
+          "value": 1,
+          "derived": false,
+          "claims": [
+            "A01-C3"
+          ],
+          "status": "PASS"
+        },
+        {
+          "where": "thumbnails.0.title",
+          "value": 6,
+          "derived": false,
+          "claims": [
+            "A01-C2"
+          ],
+          "status": "PASS"
+        },
+        {
+          "where": "thumbnails.0.bigText",
+          "value": 113200000000,
+          "derived": false,
+          "claims": [
+            "A01-C4"
+          ],
+          "status": "PASS"
+        },
+        {
+          "where": "thumbnails.1.title",
+          "value": 7,
+          "derived": false,
+          "claims": [
+            "A01-C1"
+          ],
+          "status": "PASS"
+        },
+        {
+          "where": "thumbnails.1.bigText",
+          "value": 2027,
+          "derived": false,
+          "claims": [
+            "A01-C3"
+          ],
+          "status": "PASS"
+        },
+        {
+          "where": "thumbnails.1.bigText",
+          "value": 1,
+          "derived": false,
+          "claims": [
+            "A01-C3"
+          ],
+          "status": "PASS"
+        },
+        {
+          "where": "publish.summary",
+          "value": 7,
+          "derived": false,
+          "claims": [
+            "A01-C1"
+          ],
+          "status": "PASS"
+        },
+        {
+          "where": "publish.summary",
+          "value": 6,
+          "derived": false,
+          "claims": [
+            "A01-C2"
+          ],
+          "status": "PASS"
+        },
+        {
+          "where": "publish.summary",
+          "value": 2027,
+          "derived": false,
+          "claims": [
+            "A01-C3"
+          ],
+          "status": "PASS"
+        },
+        {
+          "where": "publish.summary",
+          "value": 1,
+          "derived": false,
+          "claims": [
+            "A01-C3"
+          ],
+          "status": "PASS"
+        },
+        {
+          "where": "publish.summary",
+          "value": 113200000000,
+          "derived": false,
+          "claims": [
+            "A01-C4"
+          ],
+          "status": "PASS"
+        }
+      ],
+      "summary": {
+        "total": 30,
+        "pass": 21,
+        "hold": 9,
+        "not_in_ledger": 0
+      },
+      "gate": {
+        "status": "HOLD",
+        "reasons": [
+          "verification.status=UNVERIFIED (VERIFIED 필요, 단독으로는 불충분)",
+          "PASS 근거 없는 수치 9건 (HOLD claim: A01-C5, A01-C6, A01-C7)",
+          "공개 승인(publishAllowed) 없음",
+          "사람 승인자(approvedBy) 없음 또는 에이전트 이름"
+        ],
+        "dataSha256": "1f593da637063d9b6295f5cbd5ddc6c886b5a85cd20c6860bf3821ffedc9b7a9"
+      },
+      "watermark": true,
+      "media_policy": "공식 발표 수치 + 자체 제작 그래픽. 외부 언론사 사진·영상 미사용."
+    },
+    "VIDEO_02": {
+      "version": "v2",
+      "dir": "projects/df-motion/jobs/DF-NEWS-MOTION-GOLDEN-R1-20261128/out/VIDEO_02/v2",
+      "job_id": "DF-NEWS-MOTION-SOURCE-PATCH-R4-20261128",
+      "video_id": "VIDEO_02",
+      "source": {
+        "sourceId": "NEWS-C-20261128-01",
+        "org": "국민연금기금운용본부",
+        "badge": "국민연금기금운용본부 발표",
+        "publishedAt": "2026-11-27",
+        "url": "https://fund.nps.or.kr/impa/nscvrgdatadtl/getOHEF0014M0.do?hmpgBbsCd=BS20240174&pstId=ZZ202600000000001299",
+        "license": "공공누리 이용조건 확인 중(HOLD)",
+        "footerUrl": true,
+        "references": [
+          {
+            "label": "상반기 발표",
+            "url": "https://fund.nps.or.kr/impa/nscvrgdatadtl/getOHEF0014M0.do?hmpgBbsCd=BS20240174&pstId=ZZ202600000000000957",
+            "publishedAt": "2026-08-28"
+          },
+          {
+            "label": "포트폴리오",
+            "url": "https://fund.nps.or.kr/oprtprcn/ivsmprcn/getOHED0016M0.do?menuId=MN24001514"
+          }
+        ]
+      },
+      "official_urls": [
+        "https://fund.nps.or.kr/impa/nscvrgdatadtl/getOHEF0014M0.do?hmpgBbsCd=BS20240174&pstId=ZZ202600000000001299",
+        "https://fund.nps.or.kr/impa/nscvrgdatadtl/getOHEF0014M0.do?hmpgBbsCd=BS20240174&pstId=ZZ202600000000000957",
+        "https://fund.nps.or.kr/oprtprcn/ivsmprcn/getOHED0016M0.do?menuId=MN24001514"
+      ],
+      "ledger": {
+        "path": "../../../../../verification/approval_ledger.json",
+        "entry_found": true,
+        "license": {
+          "type": "HOLD",
+          "status": "HOLD",
+          "note": "R04 §5 GPT: 개별 이용허락 문구 미확인"
+        },
+        "evidence": [
+          {
+            "driveDocId": "1hcW2uZ1vBEZ7V20gSb4o1vovMg-eLDZvkkm-Eiptang",
+            "title": "NEWS_SOURCE_EVIDENCE_20261128_R04",
+            "modifiedTime": "2026-11-28T03:36:00Z",
+            "sections": [
+              "2. [VIDEO 02] (Gemini: PASS)",
+              "5. GPT VIDEO 02 (FACT_CORE_PASS_LICENSE_HOLD)"
+            ]
+          }
+        ],
+        "caveats": [
+          "확정 투자손실이라는 표현 금지 (R04 §5)"
+        ]
+      },
+      "on_screen_numbers": [
+        {
+          "where": "hook.kicker",
+          "value": 6,
+          "derived": false,
+          "claims": [
+            "C01-C6"
+          ],
+          "status": "PASS"
+        },
+        {
+          "where": "hook.kicker",
+          "value": 9,
+          "derived": false,
+          "claims": [
+            "C01-C6"
+          ],
+          "status": "PASS"
+        },
+        {
+          "where": "hook.title",
+          "value": 202000000000000,
+          "derived": false,
+          "claims": [
+            "C01-C3"
+          ],
+          "status": "PASS"
+        },
+        {
+          "where": "scenes.1.label",
+          "value": 6,
+          "derived": false,
+          "claims": [
+            "C01-C6"
+          ],
+          "status": "PASS"
+        },
+        {
+          "where": "scenes.1.label",
+          "value": 9,
+          "derived": false,
+          "claims": [
+            "C01-C6"
+          ],
+          "status": "PASS"
+        },
+        {
+          "where": "scenes.1.caption.0",
+          "value": 202000000000000,
+          "derived": false,
+          "claims": [
+            "C01-C3"
+          ],
+          "status": "PASS"
+        },
+        {
+          "where": "scenes.1.caption.1",
+          "value": 10.8,
+          "derived": false,
+          "claims": [
+            "C01-C3"
+          ],
+          "status": "PASS"
+        },
+        {
+          "where": "scenes.1.value",
+          "value": 1663700000000000,
+          "derived": false,
+          "claims": [
+            "C01-C1"
+          ],
+          "status": "PASS"
+        },
+        {
+          "where": "scenes.1.from",
+          "value": 1866000000000000,
+          "derived": false,
+          "claims": [
+            "C01-C2"
+          ],
+          "status": "PASS"
+        },
+        {
+          "where": "scenes.2.beforeLabel",
+          "value": 6,
+          "derived": false,
+          "claims": [
+            "C01-C6"
+          ],
+          "status": "PASS"
+        },
+        {
+          "where": "scenes.2.afterLabel",
+          "value": 9,
+          "derived": false,
+          "claims": [
+            "C01-C6"
+          ],
+          "status": "PASS"
+        },
+        {
+          "where": "scenes.2.items.0.before",
+          "value": 27.22,
+          "derived": false,
+          "claims": [
+            "C01-C4"
+          ],
+          "status": "PASS"
+        },
+        {
+          "where": "scenes.2.items.0.after",
+          "value": 13.28,
+          "derived": false,
+          "claims": [
+            "C01-C4"
+          ],
+          "status": "PASS"
+        },
+        {
+          "where": "scenes.2.items.0.delta",
+          "value": 13.94,
+          "derived": true,
+          "claims": [
+            "C01-C4"
+          ],
+          "status": "PASS"
+        },
+        {
+          "where": "scenes.3.title",
+          "value": 9,
+          "derived": false,
+          "claims": [
+            "C01-C6"
+          ],
+          "status": "PASS"
+        },
+        {
+          "where": "scenes.3.items.0",
+          "value": 36.4,
+          "derived": false,
+          "claims": [
+            "C01-C5"
+          ],
+          "status": "PASS"
+        },
+        {
+          "where": "scenes.3.items.1",
+          "value": 26.2,
+          "derived": false,
+          "claims": [
+            "C01-C5"
+          ],
+          "status": "PASS"
+        },
+        {
+          "where": "scenes.3.items.2",
+          "value": 16.9,
+          "derived": false,
+          "claims": [
+            "C01-C5"
+          ],
+          "status": "PASS"
+        },
+        {
+          "where": "scenes.3.items.3",
+          "value": 14.2,
+          "derived": false,
+          "claims": [
+            "C01-C5"
+          ],
+          "status": "PASS"
+        },
+        {
+          "where": "scenes.4.callout",
+          "value": 6,
+          "derived": false,
+          "claims": [
+            "C01-C6"
+          ],
+          "status": "PASS"
+        },
+        {
+          "where": "scenes.4.callout",
+          "value": 9,
+          "derived": false,
+          "claims": [
+            "C01-C6"
+          ],
+          "status": "PASS"
+        },
+        {
+          "where": "scenes.4.lines.0",
+          "value": 202000000000000,
+          "derived": false,
+          "claims": [
+            "C01-C3"
+          ],
+          "status": "PASS"
+        },
+        {
+          "where": "scenes.4.lines.1",
+          "value": 27.22,
+          "derived": false,
+          "claims": [
+            "C01-C4"
+          ],
+          "status": "PASS"
+        },
+        {
+          "where": "scenes.4.lines.1",
+          "value": 13.28,
+          "derived": false,
+          "claims": [
+            "C01-C4"
+          ],
+          "status": "PASS"
+        },
+        {
+          "where": "thumbnails.0.bigText",
+          "value": 202000000000000,
+          "derived": false,
+          "claims": [
+            "C01-C3"
+          ],
+          "status": "PASS"
+        },
+        {
+          "where": "thumbnails.0.sub",
+          "value": 1866000000000000,
+          "derived": false,
+          "claims": [
+            "C01-C2"
+          ],
+          "status": "PASS"
+        },
+        {
+          "where": "thumbnails.0.sub",
+          "value": 1663700000000000,
+          "derived": false,
+          "claims": [
+            "C01-C1"
+          ],
+          "status": "PASS"
+        },
+        {
+          "where": "thumbnails.1.bigText",
+          "value": 27.22,
+          "derived": false,
+          "claims": [
+            "C01-C4"
+          ],
+          "status": "PASS"
+        },
+        {
+          "where": "thumbnails.1.bigText",
+          "value": 13.28,
+          "derived": false,
+          "claims": [
+            "C01-C4"
+          ],
+          "status": "PASS"
+        },
+        {
+          "where": "thumbnails.1.sub",
+          "value": 6,
+          "derived": false,
+          "claims": [
+            "C01-C6"
+          ],
+          "status": "PASS"
+        },
+        {
+          "where": "thumbnails.1.sub",
+          "value": 9,
+          "derived": false,
+          "claims": [
+            "C01-C6"
+          ],
+          "status": "PASS"
+        },
+        {
+          "where": "publish.summary",
+          "value": 6,
+          "derived": false,
+          "claims": [
+            "C01-C6"
+          ],
+          "status": "PASS"
+        },
+        {
+          "where": "publish.summary",
+          "value": 1866000000000000,
+          "derived": false,
+          "claims": [
+            "C01-C2"
+          ],
+          "status": "PASS"
+        },
+        {
+          "where": "publish.summary",
+          "value": 9,
+          "derived": false,
+          "claims": [
+            "C01-C6"
+          ],
+          "status": "PASS"
+        },
+        {
+          "where": "publish.summary",
+          "value": 1663700000000000,
+          "derived": false,
+          "claims": [
+            "C01-C1"
+          ],
+          "status": "PASS"
+        },
+        {
+          "where": "publish.summary",
+          "value": 202000000000000,
+          "derived": false,
+          "claims": [
+            "C01-C3"
+          ],
+          "status": "PASS"
+        },
+        {
+          "where": "publish.summary",
+          "value": 10.8,
+          "derived": false,
+          "claims": [
+            "C01-C3"
+          ],
+          "status": "PASS"
+        },
+        {
+          "where": "publish.summary",
+          "value": 27.22,
+          "derived": false,
+          "claims": [
+            "C01-C4"
+          ],
+          "status": "PASS"
+        },
+        {
+          "where": "publish.summary",
+          "value": 13.28,
+          "derived": false,
+          "claims": [
+            "C01-C4"
+          ],
+          "status": "PASS"
+        },
+        {
+          "where": "publish.summary",
+          "value": 13.94,
+          "derived": false,
+          "claims": [
+            "C01-C4"
+          ],
+          "status": "PASS"
+        }
+      ],
+      "summary": {
+        "total": 40,
+        "pass": 40,
+        "hold": 0,
+        "not_in_ledger": 0
+      },
+      "gate": {
+        "status": "HOLD",
+        "reasons": [
+          "verification.status=UNVERIFIED (VERIFIED 필요, 단독으로는 불충분)",
+          "이용조건 HOLD: R04 §5 GPT: 개별 이용허락 문구 미확인",
+          "공개 승인(publishAllowed) 없음",
+          "사람 승인자(approvedBy) 없음 또는 에이전트 이름"
+        ],
+        "dataSha256": "6469c9cb40e387dbcfb36f526d3b1bb3678a654e71eac803b1ac16361bf13741"
+      },
+      "watermark": true,
+      "media_policy": "공식 발표 수치 + 자체 제작 그래픽. 외부 언론사 사진·영상 미사용."
+    },
+    "VIDEO_03": {
+      "version": "v2",
+      "dir": "projects/df-motion/jobs/DF-NEWS-MOTION-GOLDEN-R1-20261128/out/VIDEO_03/v2",
+      "job_id": "DF-NEWS-MOTION-SOURCE-PATCH-R4-20261128",
+      "video_id": "VIDEO_03",
+      "source": {
+        "sourceId": "NEWS-C-20261128-03",
+        "org": "국토교통부",
+        "publishedAt": "2026-11-26",
+        "publishedTime": "14:00 KST",
+        "url": "https://www.molit.go.kr/USR/NEWS/m_71/dtl.jsp?id=95092650",
+        "license": "공공누리 제1유형 (텍스트 한정)",
+        "footerUrl": true,
+        "references": [
+          {
+            "label": "정책브리핑",
+            "url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156790999",
+            "publishedAt": "2026-11-26"
+          }
+        ]
+      },
+      "official_urls": [
+        "https://www.molit.go.kr/USR/NEWS/m_71/dtl.jsp?id=95092650",
+        "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156790999"
+      ],
+      "ledger": {
+        "path": "../../../../../verification/approval_ledger.json",
+        "entry_found": true,
+        "license": {
+          "type": "KOGL-1 TEXT ONLY",
+          "status": "PASS",
+          "note": "텍스트 한정"
+        },
+        "evidence": [
+          {
+            "driveDocId": "1hcW2uZ1vBEZ7V20gSb4o1vovMg-eLDZvkkm-Eiptang",
+            "title": "NEWS_SOURCE_EVIDENCE_20261128_R04",
+            "modifiedTime": "2026-11-28T03:36:00Z",
+            "sections": [
+              "3. [VIDEO 03] (Gemini: PARTIAL PASS / HOLD)",
+              "5. GPT VIDEO 03 (PARTIAL_PASS)"
+            ]
+          }
+        ],
+        "caveats": [
+          "실제 입주 완료 물량 아님 (R04 §5) — 입주자 모집 계획 수치"
+        ]
+      },
+      "on_screen_numbers": [
+        {
+          "where": "hook.kicker",
+          "value": 2027,
+          "derived": false,
+          "claims": [
+            "C03-C1"
+          ],
+          "status": "PASS"
+        },
+        {
+          "where": "hook.title",
+          "value": 56000,
+          "derived": false,
+          "claims": [
+            "C03-C1"
+          ],
+          "status": "PASS"
+        },
+        {
+          "where": "hook.subtitle",
+          "value": 5,
+          "derived": false,
+          "claims": [
+            "C03-C3"
+          ],
+          "status": "PASS"
+        },
+        {
+          "where": "hook.subtitle",
+          "value": 28000,
+          "derived": false,
+          "claims": [
+            "C03-C3"
+          ],
+          "status": "PASS"
+        },
+        {
+          "where": "hook.subtitle",
+          "value": 2,
+          "derived": false,
+          "claims": [
+            "C03-C3"
+          ],
+          "status": "PASS"
+        },
+        {
+          "where": "disclaimer",
+          "value": 2027,
+          "derived": false,
+          "claims": [
+            "C03-C1"
+          ],
+          "status": "PASS"
+        },
+        {
+          "where": "scenes.1.label",
+          "value": 2027,
+          "derived": false,
+          "claims": [
+            "C03-C1"
+          ],
+          "status": "PASS"
+        },
+        {
+          "where": "scenes.1.caption.0",
+          "value": 5,
+          "derived": false,
+          "claims": [
+            "C03-C3"
+          ],
+          "status": "PASS"
+        },
+        {
+          "where": "scenes.1.caption.0",
+          "value": 2,
+          "derived": false,
+          "claims": [
+            "C03-C3"
+          ],
+          "status": "PASS"
+        },
+        {
+          "where": "scenes.1.value",
+          "value": 56000,
+          "derived": false,
+          "claims": [
+            "C03-C1"
+          ],
+          "status": "PASS"
+        },
+        {
+          "where": "scenes.2.items.0",
+          "value": 35000,
+          "derived": false,
+          "claims": [
+            "C03-C2"
+          ],
+          "status": "PASS"
+        },
+        {
+          "where": "scenes.2.items.1",
+          "value": 21000,
+          "derived": false,
+          "claims": [
+            "C03-C2"
+          ],
+          "status": "PASS"
+        },
+        {
+          "where": "scenes.2.total",
+          "value": 56000,
+          "derived": false,
+          "claims": [
+            "C03-C1"
+          ],
+          "status": "PASS"
+        },
+        {
+          "where": "scenes.3.beforeLabel",
+          "value": 5,
+          "derived": false,
+          "claims": [
+            "C03-C3"
+          ],
+          "status": "PASS"
+        },
+        {
+          "where": "scenes.3.afterLabel",
+          "value": 2027,
+          "derived": false,
+          "claims": [
+            "C03-C1"
+          ],
+          "status": "PASS"
+        },
+        {
+          "where": "scenes.3.items.0.label",
+          "value": 5,
+          "derived": false,
+          "claims": [
+            "C03-C3"
+          ],
+          "status": "PASS"
+        },
+        {
+          "where": "scenes.3.items.0.before",
+          "value": 28000,
+          "derived": false,
+          "claims": [
+            "C03-C3"
+          ],
+          "status": "PASS"
+        },
+        {
+          "where": "scenes.3.items.0.after",
+          "value": 56000,
+          "derived": false,
+          "claims": [
+            "C03-C1"
+          ],
+          "status": "PASS"
+        },
+        {
+          "where": "scenes.3.items.0.delta",
+          "value": 28000,
+          "derived": true,
+          "claims": [
+            "C03-C3",
+            "C03-C1"
+          ],
+          "status": "PASS"
+        },
+        {
+          "where": "scenes.5.callout",
+          "value": 35000,
+          "derived": false,
+          "claims": [
+            "C03-C2"
+          ],
+          "status": "PASS"
+        },
+        {
+          "where": "scenes.5.callout",
+          "value": 21000,
+          "derived": false,
+          "claims": [
+            "C03-C2"
+          ],
+          "status": "PASS"
+        },
+        {
+          "where": "scenes.5.callout",
+          "value": 2027,
+          "derived": false,
+          "claims": [
+            "C03-C1"
+          ],
+          "status": "PASS"
+        },
+        {
+          "where": "scenes.5.lines.1",
+          "value": 56000,
+          "derived": false,
+          "claims": [
+            "C03-C1"
+          ],
+          "status": "PASS"
+        },
+        {
+          "where": "thumbnails.0.title",
+          "value": 2027,
+          "derived": false,
+          "claims": [
+            "C03-C1"
+          ],
+          "status": "PASS"
+        },
+        {
+          "where": "thumbnails.0.bigText",
+          "value": 56000,
+          "derived": false,
+          "claims": [
+            "C03-C1"
+          ],
+          "status": "PASS"
+        },
+        {
+          "where": "thumbnails.0.sub",
+          "value": 35000,
+          "derived": false,
+          "claims": [
+            "C03-C2"
+          ],
+          "status": "PASS"
+        },
+        {
+          "where": "thumbnails.0.sub",
+          "value": 21000,
+          "derived": false,
+          "claims": [
+            "C03-C2"
+          ],
+          "status": "PASS"
+        },
+        {
+          "where": "thumbnails.1.bigText",
+          "value": 5,
+          "derived": false,
+          "claims": [
+            "C03-C3"
+          ],
+          "status": "PASS"
+        },
+        {
+          "where": "thumbnails.1.bigText",
+          "value": 2,
+          "derived": false,
+          "claims": [
+            "C03-C3"
+          ],
+          "status": "PASS"
+        },
+        {
+          "where": "publish.summary",
+          "value": 2027,
+          "derived": false,
+          "claims": [
+            "C03-C1"
+          ],
+          "status": "PASS"
+        },
+        {
+          "where": "publish.summary",
+          "value": 56000,
+          "derived": false,
+          "claims": [
+            "C03-C1"
+          ],
+          "status": "PASS"
+        },
+        {
+          "where": "publish.summary",
+          "value": 35000,
+          "derived": false,
+          "claims": [
+            "C03-C2"
+          ],
+          "status": "PASS"
+        },
+        {
+          "where": "publish.summary",
+          "value": 21000,
+          "derived": false,
+          "claims": [
+            "C03-C2"
+          ],
+          "status": "PASS"
+        },
+        {
+          "where": "publish.summary",
+          "value": 5,
+          "derived": false,
+          "claims": [
+            "C03-C3"
+          ],
+          "status": "PASS"
+        },
+        {
+          "where": "publish.summary",
+          "value": 28000,
+          "derived": false,
+          "claims": [
+            "C03-C3"
+          ],
+          "status": "PASS"
+        },
+        {
+          "where": "publish.summary",
+          "value": 2,
+          "derived": false,
+          "claims": [
+            "C03-C3"
+          ],
+          "status": "PASS"
+        }
+      ],
+      "summary": {
+        "total": 36,
+        "pass": 36,
+        "hold": 0,
+        "not_in_ledger": 0
+      },
+      "gate": {
+        "status": "HOLD",
+        "reasons": [
+          "verification.status=UNVERIFIED (VERIFIED 필요, 단독으로는 불충분)",
+          "공개 승인(publishAllowed) 없음",
+          "사람 승인자(approvedBy) 없음 또는 에이전트 이름"
+        ],
+        "dataSha256": "998adc6be774f36e4d2fada462f93aa4dda9e90ec188f8320d8936bae84643b1"
+      },
+      "watermark": true,
+      "media_policy": "공식 발표 수치 + 자체 제작 그래픽. 외부 언론사 사진·영상 미사용."
+    }
+  }
+}

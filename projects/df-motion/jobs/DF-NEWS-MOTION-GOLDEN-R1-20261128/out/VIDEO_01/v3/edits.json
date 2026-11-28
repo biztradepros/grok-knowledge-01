@@ -1,0 +1,7 @@
+{
+  "base": "../../../input/VIDEO_01_medical_cost.json",
+  "sets": [],
+  "patches": [
+    "../../../../DF-NEWS-MOTION-SOURCE-PATCH-R4-20261128/patches/VIDEO_01_source_patch.json"
+  ]
+}

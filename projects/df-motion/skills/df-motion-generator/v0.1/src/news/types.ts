@@ -13,7 +13,7 @@ export type Palette = {
 
 export type HookScene = {type: 'hook'; durationSec?: number};
 export type KineticScene = {type: 'kinetic'; durationSec: number; kicker?: string; lines: string[]; highlight?: string[]};
-export type CompareItem = {label: string; before: number; after: number; note?: string};
+export type CompareItem = {label: string; before: number; after: number; note?: string; hold?: boolean};
 export type CompareBarsScene = {
   type: 'compare_bars';
   durationSec: number;
@@ -40,7 +40,9 @@ export type CounterScene = {
 export type BarItem = {label: string; value: number; group?: string; highlight?: boolean};
 export type BarsScene = {type: 'bars'; durationSec: number; title: string; unit: string; decimals?: number; items: BarItem[]; total?: {label: string; value: number}};
 export type SummaryScene = {type: 'summary'; durationSec: number; lines: string[]; highlight?: string[]; callout?: string};
-export type Scene = HookScene | KineticScene | CompareBarsScene | CounterScene | BarsScene | SummaryScene;
+/** End card listing the official source(s), auto-filled from job.source (+ references). */
+export type SourceCardScene = {type: 'source_card'; durationSec: number; title?: string};
+export type Scene = HookScene | KineticScene | CompareBarsScene | CounterScene | BarsScene | SummaryScene | SourceCardScene;
 
 export type NewsJob = {
   job_id: string;
@@ -56,7 +58,14 @@ export type NewsJob = {
     url: string;
     license?: string;
     badge?: string; // top-left label, default `${org} 발표`
+    publishedTime?: string; // e.g. "14:00 KST"
+    /** additional official documents (e.g. comparison release, portfolio page) shown on the end card + description */
+    references?: Array<{label: string; url: string; publishedAt?: string}>;
+    /** show the short source URL in the bottom footer (R4+) */
+    footerUrl?: boolean;
   };
+  /** YouTube description/tag inputs; the description itself is generated from source data. */
+  publish?: {tags?: string[]; summary?: string};
   verification: {status: 'VERIFIED' | 'UNVERIFIED'; note?: string; checkedAt?: string};
   style: {palette: Palette; fontScale: number; titleSize: number; speed: number; preset?: Preset};
   /** Small on-screen qualifier, e.g. "보건복지부 제시 사례 기준 · 개인별 부담은 다를 수 있음" */
@@ -89,6 +98,17 @@ export type Narration = {
  */
 export const isDraft = (job: NewsJob & {release?: {approved: boolean}}) => !(job.release && job.release.approved === true);
 export const fmtDate = (d: string) => d.replace(/-/g, '.');
+/** "https://www.korea.kr/...?newsId=156791229" -> "korea.kr · newsId=156791229" */
+export const shortUrl = (u: string) => {
+  try {
+    const url = new URL(u);
+    const host = url.hostname.replace(/^(www|m)\./, '');
+    const key = ['newsId', 'pstId', 'id', 'list_no'].find((k) => url.searchParams.get(k));
+    return key ? `${host} · ${key}=${url.searchParams.get(key)}` : `${host}${url.pathname.length > 1 ? url.pathname : ''}`;
+  } catch {
+    return u;
+  }
+};
 
 /** Seconds per scene, hook first. The last scene absorbs any rounding so the total equals format.durationSec. */
 export const sceneFrames = (job: NewsJob): number[] => {
