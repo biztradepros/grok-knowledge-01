@@ -5,6 +5,8 @@ import {ensureFonts} from './lib/fonts';
 import {normalize} from './lib/normalize';
 import {MetricCounter} from './compositions/MetricCounter';
 import {KineticTypography} from './compositions/KineticTypography';
+import {NewsCard, NewsThumb, NewsVideo} from './news/compositions';
+import {NewsJob} from './news/types';
 
 ensureFonts();
 
@@ -62,5 +64,32 @@ export const Root: React.FC = () => (
     <Composition id="KineticTypography" component={make('kinetic_typography')} durationInFrames={360} calculateMetadata={meta('kinetic_typography')} {...common} />
     {/* Generic id: template chosen by props.template (scripts/build.mjs uses this) */}
     <Composition id="DFMotion" component={make()} durationInFrames={300} calculateMetadata={meta()} {...common} />
+
+    {/* DF NEWS MOTION — props: {job: NewsJob, index?: number}. Size/length come from the job JSON. */}
+    <Composition
+      id="DFNewsVideo"
+      component={NewsVideo as unknown as React.FC<Record<string, unknown>>}
+      width={WIDTH}
+      height={HEIGHT}
+      fps={FPS}
+      durationInFrames={900}
+      calculateMetadata={({props}) => {
+        const j = (props as {job?: NewsJob}).job;
+        return j ? {width: j.format.width, height: j.format.height, fps: j.format.fps, durationInFrames: Math.round(j.format.durationSec * j.format.fps)} : {};
+      }}
+    />
+    <Composition
+      id="DFNewsCard"
+      component={NewsCard as unknown as React.FC<Record<string, unknown>>}
+      width={1080}
+      height={1350}
+      fps={FPS}
+      durationInFrames={1}
+      calculateMetadata={({props}) => {
+        const j = (props as {job?: NewsJob}).job;
+        return j ? {width: j.card.width, height: j.card.height} : {};
+      }}
+    />
+    <Composition id="DFNewsThumb" component={NewsThumb as unknown as React.FC<Record<string, unknown>>} width={WIDTH} height={HEIGHT} fps={FPS} durationInFrames={1} />
   </>
 );

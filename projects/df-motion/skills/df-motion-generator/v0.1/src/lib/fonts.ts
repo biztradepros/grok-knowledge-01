@@ -65,7 +65,13 @@ export const wrapKorean = (text: string, maxChars = 14): string[] => {
   const lines: string[] = [];
   for (const para of text.split('\n')) {
     let cur = '';
-    for (const word of para.split(' ').filter(Boolean)) {
+    // glue 1-char unit words to the number before them ("35만 원" stays together) with a no-break space
+    const tokens: string[] = [];
+    for (const w of para.split(' ').filter(Boolean)) {
+      if (tokens.length && w.length === 1) tokens[tokens.length - 1] += `\u00A0${w}`;
+      else tokens.push(w);
+    }
+    for (const word of tokens) {
       const next = cur ? `${cur} ${word}` : word;
       if (cur && next.replace(/\s/g, '').length > maxChars) {
         lines.push(cur);
@@ -73,6 +79,13 @@ export const wrapKorean = (text: string, maxChars = 14): string[] => {
       } else cur = next;
     }
     if (cur) lines.push(cur);
+  }
+  // never leave a 1-character orphan line (e.g. "35만 / 원"): pull it back onto the previous line
+  for (let i = lines.length - 1; i > 0; i--) {
+    if (lines[i].replace(/\s/g, '').length <= 1) {
+      lines[i - 1] = `${lines[i - 1]} ${lines[i]}`;
+      lines.splice(i, 1);
+    }
   }
   return lines;
 };

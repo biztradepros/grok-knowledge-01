@@ -1,0 +1,85 @@
+{
+  "job_id": "DF-NEWS-MOTION-GOLDEN-R1-20261128",
+  "video_id": "VIDEO_01",
+  "version": "v1",
+  "format": {"width": 1080, "height": 1920, "fps": 30, "durationSec": 30},
+  "hook": {
+    "kicker": "2027년 1월부터",
+    "title": "맹장 수술비 35만 원 줄어든다",
+    "highlight": ["35만"],
+    "subtitle": "7개 질병군 포괄수가 6년 만에 전면 개정",
+    "durationSec": 3
+  },
+  "source": {
+    "sourceId": "NEWS-A-20261128-01",
+    "org": "보건복지부",
+    "channel": "대한민국 정책브리핑",
+    "publishedAt": "2026-11-27",
+    "url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156791229",
+    "license": "공공누리 제1유형"
+  },
+  "verification": {
+    "status": "UNVERIFIED",
+    "checkedAt": "2026-11-28",
+    "note": "korea.kr 원문 접속이 렌더 환경 네트워크 정책으로 차단됨(프록시 403). 수치는 NEWS_A_20261128_R01 수집 보고서 기준. 원문 대조 후 status를 VERIFIED로 바꾸면 워터마크가 빠진다."
+  },
+  "style": {
+    "palette": {
+      "background": "#0A1220",
+      "surface": "#121C2E",
+      "primary": "#4CC3FF",
+      "accent": "#2EE6A6",
+      "before": "#3A4A63",
+      "text": "#F3F7FF",
+      "muted": "#93A3BC",
+      "warning": "#FF4D6D"
+    },
+    "fontScale": 1,
+    "titleSize": 118,
+    "speed": 1
+  },
+  "scenes": [
+    {"type": "hook"},
+    {
+      "type": "kinetic",
+      "durationSec": 5,
+      "kicker": "무엇이 바뀌나",
+      "lines": ["7개 질병군 포괄수가", "6년 만에 전면 개정", "고가 치료재료까지 포함"],
+      "highlight": ["6년", "치료재료까지"]
+    },
+    {
+      "type": "compare_bars",
+      "durationSec": 10,
+      "title": "환자 본인부담금 비교",
+      "unit": "만 원",
+      "beforeLabel": "기존",
+      "afterLabel": "개정 (2027.1~)",
+      "items": [
+        {"label": "맹장 수술 (복강경 충수절제술)", "before": 122, "after": 87},
+        {"label": "복강경 자궁적출술", "before": 169, "after": 122},
+        {"label": "단태아 제왕절개분만", "before": 16, "after": 0}
+      ]
+    },
+    {
+      "type": "counter",
+      "durationSec": 6,
+      "label": "개정에 드는 건강보험 재정",
+      "value": 1132,
+      "unit": "억 원",
+      "caption": ["매년 추가 투입"],
+      "highlight": ["매년"]
+    },
+    {
+      "type": "summary",
+      "durationSec": 6,
+      "lines": ["2027년 1월부터", "수술비 부담 줄어든다"],
+      "highlight": ["줄어든다"],
+      "callout": "맹장 수술 122만 → 87만 원\n제왕절개분만 16만 원 → 0원"
+    }
+  ],
+  "card": {"width": 1080, "height": 1350, "scenes": [0, 1, 2, 3, 4]},
+  "thumbnails": [
+    {"id": "A", "layout": "number", "title": "맹장 수술비 줄어든다", "bigText": "−35만 원", "sub": "122만 → 87만 원 · 2027년 1월부터"},
+    {"id": "B", "layout": "compare", "title": "수술비 이렇게 줄어요", "bigText": "환자 부담 최대 −47만 원", "sub": "3개 수술 비교"}
+  ]
+}
