@@ -1,0 +1,57 @@
+{
+  "job_id": "DF-MOTION-LITE-R1-20261128",
+  "video_id": "LITE_V01",
+  "version": "v1",
+  "engine": "DF MOTION LITE (Remotion stills + FFmpeg)",
+  "files": {
+    "video": "LITE_V01_v1.mp4",
+    "cards": [
+      "LITE_V01_v1_card_01.png",
+      "LITE_V01_v1_card_02.png",
+      "LITE_V01_v1_card_03.png",
+      "LITE_V01_v1_card_04.png"
+    ],
+    "input": "input.json"
+  },
+  "timings_sec": {
+    "cards_sec": 1.54,
+    "video_sec": 6.79,
+    "total_sec": 9.09
+  },
+  "targets_sec": {
+    "cards": 3,
+    "video": 10,
+    "total": 20
+  },
+  "ffprobe": {
+    "file": "/home/user/grok-knowledge-01/projects/df-motion/jobs/DF-MOTION-LITE-R1-20261128/out/LITE_V01/v1/LITE_V01_v1.mp4",
+    "codec": "h264",
+    "profile": "High",
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "pix_fmt": "yuv420p",
+    "frames": 450,
+    "duration_sec": 15,
+    "size_mb": 0.46,
+    "status": "PASS",
+    "errors": []
+  },
+  "gate": {
+    "status": "HOLD",
+    "reasons": [
+      "verification.status=UNVERIFIED (VERIFIED 필요, 단독으로는 불충분)",
+      "PASS 근거 없는 수치 3건 (HOLD claim: A01-C5, A01-C6)",
+      "공개 승인(publishAllowed) 없음",
+      "사람 승인자(approvedBy) 없음 또는 에이전트 이름"
+    ]
+  },
+  "watermark": true,
+  "sha256": {
+    "LITE_V01_v1.mp4": "4173db8c984b7235dd92352b0a8aff8430574e3c689fb13399be0d5efced73e0",
+    "LITE_V01_v1_card_01.png": "908da9e4ed9c3f19b77bb2cb8ebb4067c9976d92a650e193a790c0d48ba6a030",
+    "LITE_V01_v1_card_02.png": "84d06f96329e2f0c6f71c55c3c27ccd888ba6f7d1fe9b8002d7496cd00f8c981",
+    "LITE_V01_v1_card_03.png": "e5ad97ca503e48cb0631d402e29233752d1f0e0f3f3b63f07fa8e39876f137c9",
+    "LITE_V01_v1_card_04.png": "eda50862322fc563a7eeacce0af141f7af5acbeae8854a39161000edfff669b3"
+  }
+}

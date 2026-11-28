@@ -7,6 +7,7 @@ import {MetricCounter} from './compositions/MetricCounter';
 import {KineticTypography} from './compositions/KineticTypography';
 import {NewsCard, NewsThumb, NewsVideo} from './news/compositions';
 import {NewsJob} from './news/types';
+import {HERO_BOX, LiteBase, LiteHero} from './lite/LiteCard';
 
 ensureFonts();
 
@@ -91,5 +92,9 @@ export const Root: React.FC = () => (
       }}
     />
     <Composition id="DFNewsThumb" component={NewsThumb as unknown as React.FC<Record<string, unknown>>} width={WIDTH} height={HEIGHT} fps={FPS} durationInFrames={1} />
+
+    {/* DF MOTION LITE — static layers for FFmpeg compositing */}
+    <Composition id="DFLiteBase" component={LiteBase as unknown as React.FC<Record<string, unknown>>} width={WIDTH} height={HEIGHT} fps={FPS} durationInFrames={1} />
+    <Composition id="DFLiteHero" component={LiteHero as unknown as React.FC<Record<string, unknown>>} width={HERO_BOX.w} height={HERO_BOX.h} fps={FPS} durationInFrames={1} />
   </>
 );

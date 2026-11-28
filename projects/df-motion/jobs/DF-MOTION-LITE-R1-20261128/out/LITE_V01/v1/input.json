@@ -1,0 +1,88 @@
+{
+  "job_id": "DF-MOTION-LITE-R1-20261128",
+  "video_id": "LITE_V01",
+  "version": "v1",
+  "source": {
+    "sourceId": "NEWS-A-20261128-01",
+    "org": "보건복지부",
+    "channel": "대한민국 정책브리핑",
+    "publishedAt": "2026-11-27",
+    "url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156791229",
+    "license": "공공누리 제1유형 (텍스트 한정)"
+  },
+  "verification": {
+    "status": "UNVERIFIED",
+    "checkedAt": "2026-11-28",
+    "note": "approval_ledger NEWS-A-20261128-01: 7개·6년·2027년 1월·1,132억 PASS / 사례 금액 HOLD"
+  },
+  "disclaimer": "※ 보건복지부 발표 사례 기준 · 개인별 실제 진료비와 다를 수 있음",
+  "style": {
+    "palette": {
+      "background": "#E9FBF4",
+      "surface": "#FFFFFF",
+      "primary": "#0E9F6E",
+      "accent": "#FFC53D",
+      "text": "#12302A",
+      "muted": "#6B8A80",
+      "warning": "#E5383B"
+    },
+    "fontScale": 1,
+    "titleSize": 80,
+    "heroSize": 190,
+    "motion": {
+      "hero": "highlight",
+      "transition": "fade",
+      "speed": 1
+    }
+  },
+  "durationSec": 15,
+  "cards": [
+    {
+      "kicker": "보건복지부 발표",
+      "title": "7개 질병군 포괄수가 6년 만에 전면 개정",
+      "hero": {
+        "text": "6년 만",
+        "label": "2020년 이후 전면 개정"
+      },
+      "body": [
+        "2027년 1월 시행 예정"
+      ]
+    },
+    {
+      "kicker": "건강보험 재정",
+      "title": "개정에 드는 재정은",
+      "hero": {
+        "text": "1,132억",
+        "label": "연간 추가 투입 (원)"
+      },
+      "body": [
+        "매년 추가로 투입"
+      ]
+    },
+    {
+      "kicker": "발표 사례",
+      "title": "복강경 맹장 수술 환자부담",
+      "hero": {
+        "text": "87만 원",
+        "label": "기존 122만 원"
+      },
+      "body": [
+        "35만 원 경감 (발표 사례)",
+        "개인별 진료비와 다를 수 있음"
+      ],
+      "hold": true
+    },
+    {
+      "kicker": "알아둘 점",
+      "title": "사례 금액은 원문 대조 중",
+      "hero": {
+        "text": "2027년 1월",
+        "label": "시행 예정"
+      },
+      "body": [
+        "사례 금액 원문 대조 전",
+        "출처 원문은 하단 링크"
+      ]
+    }
+  ]
+}

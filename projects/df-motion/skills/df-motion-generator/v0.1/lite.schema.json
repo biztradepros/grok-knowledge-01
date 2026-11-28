@@ -1,0 +1,47 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "DF MOTION LITE job — 4 cards -> 15s 9:16 video (same JSON drives cards and video)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["job_id", "video_id", "version", "source", "verification", "style", "durationSec", "cards"],
+  "definitions": {"hex": {"type": "string", "pattern": "^#[0-9a-fA-F]{6}$"}},
+  "properties": {
+    "job_id": {"type": "string"},
+    "video_id": {"type": "string", "pattern": "^[A-Z0-9_]+$"},
+    "version": {"type": "string", "pattern": "^v[0-9]+$"},
+    "source": {
+      "type": "object", "additionalProperties": false, "required": ["sourceId", "org", "publishedAt", "url"],
+      "properties": {
+        "sourceId": {"type": "string"}, "org": {"type": "string", "maxLength": 20}, "channel": {"type": "string", "maxLength": 24},
+        "publishedAt": {"type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$"}, "publishedTime": {"type": "string", "maxLength": 12},
+        "url": {"type": "string", "pattern": "^https?://"}, "license": {"type": "string", "maxLength": 30}
+      }
+    },
+    "verification": {"type": "object", "additionalProperties": false, "required": ["status"], "properties": {"status": {"enum": ["VERIFIED", "UNVERIFIED"]}, "note": {"type": "string"}, "checkedAt": {"type": "string"}}},
+    "disclaimer": {"type": "string", "maxLength": 60},
+    "style": {
+      "type": "object", "additionalProperties": false, "required": ["palette", "fontScale", "titleSize", "heroSize", "motion"],
+      "properties": {
+        "palette": {"type": "object", "additionalProperties": false, "required": ["background", "surface", "primary", "accent", "text", "muted", "warning"],
+          "properties": {"background": {"$ref": "#/definitions/hex"}, "surface": {"$ref": "#/definitions/hex"}, "primary": {"$ref": "#/definitions/hex"}, "accent": {"$ref": "#/definitions/hex"}, "before": {"$ref": "#/definitions/hex"}, "text": {"$ref": "#/definitions/hex"}, "muted": {"$ref": "#/definitions/hex"}, "warning": {"$ref": "#/definitions/hex"}}},
+        "fontScale": {"type": "number", "minimum": 0.7, "maximum": 1.3},
+        "titleSize": {"type": "number", "minimum": 60, "maximum": 130},
+        "heroSize": {"type": "number", "minimum": 100, "maximum": 260},
+        "motion": {"type": "object", "additionalProperties": false, "required": ["hero", "transition", "speed"],
+          "properties": {"hero": {"enum": ["pop", "fade", "slide", "highlight"]}, "transition": {"enum": ["slide", "fade", "cut"]}, "speed": {"type": "number", "minimum": 0.5, "maximum": 2}}}
+      }
+    },
+    "durationSec": {"type": "number", "minimum": 6, "maximum": 30},
+    "cards": {
+      "type": "array", "minItems": 4, "maxItems": 4,
+      "items": {"type": "object", "additionalProperties": false, "required": ["title"],
+        "properties": {
+          "kicker": {"type": "string", "maxLength": 22},
+          "title": {"type": "string", "minLength": 1, "maxLength": 28},
+          "hero": {"type": "object", "additionalProperties": false, "required": ["text"], "properties": {"text": {"type": "string", "maxLength": 10}, "label": {"type": "string", "maxLength": 20}, "color": {"$ref": "#/definitions/hex"}}},
+          "body": {"type": "array", "items": {"type": "string", "maxLength": 22}, "maxItems": 3},
+          "hold": {"type": "boolean"}
+        }}
+    }
+  }
+}

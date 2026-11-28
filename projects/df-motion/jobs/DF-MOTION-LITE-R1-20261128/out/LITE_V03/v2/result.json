@@ -1,0 +1,56 @@
+{
+  "job_id": "DF-MOTION-LITE-R1-20261128",
+  "video_id": "LITE_V03",
+  "version": "v2",
+  "engine": "DF MOTION LITE (Remotion stills + FFmpeg)",
+  "files": {
+    "video": "LITE_V03_v2.mp4",
+    "cards": [
+      "LITE_V03_v2_card_01.png",
+      "LITE_V03_v2_card_02.png",
+      "LITE_V03_v2_card_03.png",
+      "LITE_V03_v2_card_04.png"
+    ],
+    "input": "input.json"
+  },
+  "timings_sec": {
+    "cards_sec": 1.47,
+    "video_sec": 6.5,
+    "total_sec": 8.69
+  },
+  "targets_sec": {
+    "cards": 3,
+    "video": 10,
+    "total": 20
+  },
+  "ffprobe": {
+    "file": "/home/user/grok-knowledge-01/projects/df-motion/jobs/DF-MOTION-LITE-R1-20261128/out/LITE_V03/v2/LITE_V03_v2.mp4",
+    "codec": "h264",
+    "profile": "High",
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "pix_fmt": "yuv420p",
+    "frames": 450,
+    "duration_sec": 15,
+    "size_mb": 0.52,
+    "status": "PASS",
+    "errors": []
+  },
+  "gate": {
+    "status": "HOLD",
+    "reasons": [
+      "verification.status=UNVERIFIED (VERIFIED 필요, 단독으로는 불충분)",
+      "공개 승인(publishAllowed) 없음",
+      "사람 승인자(approvedBy) 없음 또는 에이전트 이름"
+    ]
+  },
+  "watermark": true,
+  "sha256": {
+    "LITE_V03_v2.mp4": "3a882a8a3fe356d5c301aeaa69ddbab7294ed483935754adc4665433ec2d2689",
+    "LITE_V03_v2_card_01.png": "69099bde82b0598c7b78fec42183f75465be3029f08836867f65e58d5155d8e2",
+    "LITE_V03_v2_card_02.png": "6bbc60893a2450bcf6e57fbbbbf141b3c9bb58b4c63bf89e92a51861d79ad664",
+    "LITE_V03_v2_card_03.png": "dbc4e8fdc7ee4f1cfac36dd9c98096776b8c28ce48a762b5f9ba9b1697612be1",
+    "LITE_V03_v2_card_04.png": "1cdb326add7242dc718ff6aea32d27624c5d9156c5fdb8b64f7b66f2cb5071e8"
+  }
+}
