@@ -1,0 +1,153 @@
+{
+  "job_id": "DF-NEWS-MOTION-GOLDEN-R1-20261128",
+  "video_id": "VIDEO_02",
+  "version": "v1",
+  "format": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "durationSec": 30
+  },
+  "hook": {
+    "kicker": "석 달 새 무슨 일이?",
+    "title": "국민연금 202조 원 줄었다",
+    "highlight": [
+      "202조"
+    ],
+    "subtitle": "실제로 돈을 잃은 걸까?",
+    "durationSec": 3
+  },
+  "source": {
+    "sourceId": "NEWS-C-20261128-01",
+    "org": "매일신문",
+    "channel": "국민연금 기금운용 현황 인용 보도",
+    "badge": "언론 보도 · 매일신문",
+    "publishedAt": "2026-11-27",
+    "url": "https://www.imaeil.com/page/view/2026112721100965663"
+  },
+  "verification": {
+    "status": "UNVERIFIED",
+    "checkedAt": "2026-11-28",
+    "note": "수치는 NEWS_C_20261128_R01(언론 보도 인용) 기준. 국민연금 기금운용본부(fund.nps.or.kr) 공식 공시와 대조 전. 대조 후 source를 공식 공시로 바꾸고 status=VERIFIED."
+  },
+  "style": {
+    "palette": {
+      "background": "#0B0F1A",
+      "surface": "#151B2B",
+      "primary": "#7AA2FF",
+      "accent": "#FFC24B",
+      "before": "#3B4560",
+      "text": "#F4F6FB",
+      "muted": "#97A0B5",
+      "warning": "#FF5C7A"
+    },
+    "fontScale": 1,
+    "titleSize": 112,
+    "speed": 1
+  },
+  "scenes": [
+    {
+      "type": "hook"
+    },
+    {
+      "type": "counter",
+      "durationSec": 7,
+      "label": "기금적립금 (6월 말 → 9월 말)",
+      "from": 1866,
+      "value": 1663.7,
+      "unit": "조 원",
+      "decimals": 1,
+      "caption": [
+        "3개월 새 −202조 원",
+        "감소율 −10.8%"
+      ],
+      "highlight": [
+        "−202조"
+      ]
+    },
+    {
+      "type": "compare_bars",
+      "durationSec": 6,
+      "title": "누적 운용수익률",
+      "unit": "%",
+      "deltaUnit": "%p",
+      "decimals": 2,
+      "better": "up",
+      "beforeLabel": "6월 말",
+      "afterLabel": "9월 말",
+      "items": [
+        {
+          "label": "누적 운용수익률",
+          "before": 27.22,
+          "after": 13.28
+        }
+      ]
+    },
+    {
+      "type": "bars",
+      "durationSec": 8,
+      "title": "9월 말 자산 비중",
+      "unit": "%",
+      "decimals": 1,
+      "items": [
+        {
+          "label": "해외주식",
+          "value": 36.4,
+          "highlight": true
+        },
+        {
+          "label": "국내주식",
+          "value": 26.2
+        },
+        {
+          "label": "국내채권",
+          "value": 16.9
+        },
+        {
+          "label": "대체투자",
+          "value": 14.2
+        }
+      ]
+    },
+    {
+      "type": "summary",
+      "durationSec": 6,
+      "lines": [
+        "적립금 202조 원 감소",
+        "수익률 절반 아래로"
+      ],
+      "highlight": [
+        "202조",
+        "절반"
+      ],
+      "callout": "평가액 하락인지 확정 손실인지는\n기금운용본부 공식 공시로 확인 필요"
+    }
+  ],
+  "card": {
+    "width": 1080,
+    "height": 1350,
+    "scenes": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  "thumbnails": [
+    {
+      "id": "A",
+      "layout": "number",
+      "title": "국민연금 석 달 새",
+      "bigText": "−202조 원",
+      "sub": "1,866조 → 1,663.7조 원 (6월→9월 말)"
+    },
+    {
+      "id": "B",
+      "layout": "compare",
+      "title": "국민연금 수익률 급락",
+      "bigText": "27.22% → 13.28%",
+      "sub": "누적 운용수익률"
+    }
+  ]
+}

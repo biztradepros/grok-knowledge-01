@@ -1,0 +1,8 @@
+{
+  "base": "../../../input/VIDEO_01_medical_cost.json",
+  "sets": [
+    "hook.title=제왕절개 본인부담 0원 된다",
+    "hook.highlight=[\"0원\"]"
+  ],
+  "patches": []
+}

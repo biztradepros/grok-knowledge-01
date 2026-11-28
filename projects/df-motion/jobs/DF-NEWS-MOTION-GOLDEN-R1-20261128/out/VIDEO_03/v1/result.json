@@ -1,0 +1,50 @@
+{
+  "job_id": "DF-NEWS-MOTION-GOLDEN-R1-20261128",
+  "video_id": "VIDEO_03",
+  "version": "v1",
+  "verification": "UNVERIFIED",
+  "source": {
+    "sourceId": "NEWS-C-20261128-03",
+    "org": "국토교통부",
+    "channel": "대한민국 정책브리핑",
+    "publishedAt": "2026-11-26",
+    "url": "https://m.korea.kr/briefing/pressReleaseView.do?newsId=156790999",
+    "license": "공공누리 제1유형"
+  },
+  "files": {
+    "video": "VIDEO_03_v1.mp4",
+    "cards": [
+      "VIDEO_03_v1_card_01.png",
+      "VIDEO_03_v1_card_02.png",
+      "VIDEO_03_v1_card_03.png",
+      "VIDEO_03_v1_card_04.png",
+      "VIDEO_03_v1_card_05.png",
+      "VIDEO_03_v1_card_06.png"
+    ],
+    "thumbnails": [
+      "VIDEO_03_v1_thumb_A.png",
+      "VIDEO_03_v1_thumb_B.png"
+    ],
+    "input": "input.json"
+  },
+  "timings_sec": {
+    "bundle_sec": 2,
+    "video_render_sec": 40.3,
+    "cards_render_sec": 3.4,
+    "thumbs_render_sec": 1.2
+  },
+  "ffprobe": {
+    "file": "/home/user/grok-knowledge-01/projects/df-motion/jobs/DF-NEWS-MOTION-GOLDEN-R1-20261128/out/VIDEO_03/v1/VIDEO_03_v1.mp4",
+    "codec": "h264",
+    "profile": "High",
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "pix_fmt": "yuv420p",
+    "frames": 900,
+    "duration_sec": 30,
+    "size_mb": 4.02,
+    "status": "PASS",
+    "errors": []
+  }
+}

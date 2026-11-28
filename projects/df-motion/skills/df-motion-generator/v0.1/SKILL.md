@@ -84,6 +84,20 @@ npm run samples && npm run verify
 ## Output JSON (agent return)
 {"skill":"df-motion-generator","version":"0.1","composition":"","input":"","output":"","width":1080,"height":1920,"fps":30,"codec":"h264","duration_sec":null,"verify":"PASS|FAIL","errors":[]}
 
+## News module (DF NEWS MOTION, 2026-11-28 추가)
+JSON 하나로 30초 9:16 뉴스 영상, 카드뉴스 PNG(1080x1350), 썸네일 후보 2개를 함께 만든다. 출처·발표일은 항상 화면에 표시하고, `verification.status`가 VERIFIED가 아니면 "검증 전 시안" 워터마크를 넣는다.
+```bash
+node scripts/news.mjs --job <job.json>                          # vN = job.version
+node scripts/news.mjs --job <job.json> --set hook.title="새 제목"  # 한 항목 수정 → 자동으로 다음 버전, 기존 버전 덮어쓰기 거부
+```
+- 스키마는 `news.schema.json`, 코드는 `src/news/{types,chrome,scenes,compositions}.tsx`, 컴포지션 ID는 `DFNewsVideo` / `DFNewsCard` / `DFNewsThumb`이다.
+- 장면 타입: hook · kinetic · compare_bars · counter · bars · summary
+- 수정 가능 항목: 제목, `style.fontScale`·`titleSize`, `style.palette.*`, 차트 `scenes.N.*`, `style.speed`
+- 예시 작업과 수정 방법은 `projects/df-motion/jobs/DF-NEWS-MOTION-GOLDEN-R1-20261128/README.md`에 있다.
+- 이 작업 중 엔진 버그 2건을 고쳤다.
+  - `countUp`이 목표값에 1 못 미쳐 멈추던 문제: `Easing.out(exp)`가 끝점에서 0.999까지만 간다. 앞서 커밋한 v0.1 `out/sample_01_metric_counter.mp4`는 원본 보존을 위해 다시 렌더하지 않았고, 245%가 아닌 244%로 끝난다.
+  - 한 글자 단위가 줄 끝에 고아로 남던 줄바꿈 문제("35만 / 원")
+
 ## Not in v0.1 (spec R01 §1.1–1.2 → v0.2 backlog)
 - Rule 1 Audio-First: 나레이션 → 로컬 faster-whisper 단어 타임스탬프 → `durationInFrames` 자동 결정, 큐 기반 등장
 - FFmpeg 후처리: silenceremove, -14 LUFS 정규화, `-c copy` 병합, Time Map(원본→컷 타임스탬프)

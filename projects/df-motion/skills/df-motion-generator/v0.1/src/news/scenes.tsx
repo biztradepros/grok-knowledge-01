@@ -195,6 +195,8 @@ export const CompareBarsView: React.FC<SceneProps & {scene: CompareBarsScene}> =
           const afterVal = it.before + (it.after - it.before) * Math.min(1, shrink);
           const afterW = Math.max(0, (afterVal / max) * trackW) * Math.max(0, enter);
           const delta = it.after - it.before;
+          const dec = scene.decimals ?? 0;
+          const good = (scene.better ?? 'down') === 'up' ? delta > 0 : delta < 0;
           const chip = spr(af, fps, shrinkAt + 14);
           const barH = f(46);
           return (
@@ -205,19 +207,19 @@ export const CompareBarsView: React.FC<SceneProps & {scene: CompareBarsScene}> =
                   style={{
                     fontSize: f(40),
                     fontWeight: 900,
-                    color: delta < 0 ? p.accent : p.warning,
+                    color: good ? p.accent : p.warning,
                     transform: `scale(${Math.max(0, chip)})`,
                     display: 'inline-block',
                   }}
                 >
                   {delta < 0 ? '−' : '+'}
-                  {fmtVal(Math.abs(delta), scene.unit)}
+                  {fmtVal(+Math.abs(delta).toFixed(dec), scene.deltaUnit ?? scene.unit, dec)}
                 </span>
               </div>
               <div style={{position: 'relative', height: barH, marginBottom: f(10)}}>
                 <div style={{position: 'absolute', left: 0, top: 0, height: barH, width: beforeW, borderRadius: barH / 2, background: p.before}} />
                 <span style={{position: 'absolute', left: beforeW + 14, top: 0, lineHeight: `${barH}px`, fontSize: f(34), fontWeight: 700, color: p.muted, whiteSpace: 'nowrap'}}>
-                  {fmtVal(it.before, scene.unit)}
+                  {fmtVal(it.before, scene.unit, dec)}
                 </span>
               </div>
               <div style={{position: 'relative', height: barH}}>
@@ -246,7 +248,7 @@ export const CompareBarsView: React.FC<SceneProps & {scene: CompareBarsScene}> =
                     whiteSpace: 'nowrap',
                   }}
                 >
-                  {fmtVal(Math.round(afterVal), scene.unit)}
+                  {fmtVal(shrink >= 1 ? it.after : +afterVal.toFixed(dec), scene.unit, dec)}
                 </span>
               </div>
             </div>
@@ -301,7 +303,7 @@ export const BarsView: React.FC<SceneProps & {scene: BarsScene}> = ({job, scene,
   const af = lf * job.style.speed;
   const {fps} = useVideoConfig();
   const max = Math.max(1, ...scene.items.map((i) => i.value));
-  const trackW = 952 - f(250);
+  const trackW = 952 - f(240) - f(210); // label column + room for the value after the longest bar
   return (
     <Wrap lf={lf} dur={dur} hold={hold} speed={job.style.speed}>
       <div style={{fontSize: f(64), fontWeight: 900, textAlign: 'center', marginBottom: f(20)}}>{scene.title}</div>

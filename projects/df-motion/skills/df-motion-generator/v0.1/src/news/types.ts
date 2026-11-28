@@ -21,6 +21,9 @@ export type CompareBarsScene = {
   unit: string;
   beforeLabel?: string;
   afterLabel?: string;
+  decimals?: number;
+  deltaUnit?: string; // e.g. '%p' when unit is '%'
+  better?: 'up' | 'down'; // which direction is good (colors the delta); default 'down'
   items: CompareItem[];
 };
 export type CounterScene = {
@@ -52,6 +55,7 @@ export type NewsJob = {
     publishedAt: string; // YYYY-MM-DD
     url: string;
     license?: string;
+    badge?: string; // top-left label, default `${org} 발표`
   };
   verification: {status: 'VERIFIED' | 'UNVERIFIED'; note?: string; checkedAt?: string};
   style: {palette: Palette; fontScale: number; titleSize: number; speed: number};

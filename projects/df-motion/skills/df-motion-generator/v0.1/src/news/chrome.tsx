@@ -52,7 +52,7 @@ export const TopBar: React.FC<{job: NewsJob; dz: number}> = ({job, dz}) => {
           color: p.primary,
         }}
       >
-        {job.source.org} 발표
+        {job.source.badge ?? `${job.source.org} 발표`}
       </span>
       <span style={{color: p.muted}}>{fmtDate(job.source.publishedAt)}</span>
     </div>

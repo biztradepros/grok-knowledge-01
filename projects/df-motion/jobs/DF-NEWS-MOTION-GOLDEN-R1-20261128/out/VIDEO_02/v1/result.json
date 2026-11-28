@@ -1,0 +1,49 @@
+{
+  "job_id": "DF-NEWS-MOTION-GOLDEN-R1-20261128",
+  "video_id": "VIDEO_02",
+  "version": "v1",
+  "verification": "UNVERIFIED",
+  "source": {
+    "sourceId": "NEWS-C-20261128-01",
+    "org": "매일신문",
+    "channel": "국민연금 기금운용 현황 인용 보도",
+    "badge": "언론 보도 · 매일신문",
+    "publishedAt": "2026-11-27",
+    "url": "https://www.imaeil.com/page/view/2026112721100965663"
+  },
+  "files": {
+    "video": "VIDEO_02_v1.mp4",
+    "cards": [
+      "VIDEO_02_v1_card_01.png",
+      "VIDEO_02_v1_card_02.png",
+      "VIDEO_02_v1_card_03.png",
+      "VIDEO_02_v1_card_04.png",
+      "VIDEO_02_v1_card_05.png"
+    ],
+    "thumbnails": [
+      "VIDEO_02_v1_thumb_A.png",
+      "VIDEO_02_v1_thumb_B.png"
+    ],
+    "input": "input.json"
+  },
+  "timings_sec": {
+    "bundle_sec": 1.9,
+    "video_render_sec": 41.3,
+    "cards_render_sec": 2.8,
+    "thumbs_render_sec": 1.3
+  },
+  "ffprobe": {
+    "file": "/home/user/grok-knowledge-01/projects/df-motion/jobs/DF-NEWS-MOTION-GOLDEN-R1-20261128/out/VIDEO_02/v1/VIDEO_02_v1.mp4",
+    "codec": "h264",
+    "profile": "High",
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "pix_fmt": "yuv420p",
+    "frames": 900,
+    "duration_sec": 30,
+    "size_mb": 3.97,
+    "status": "PASS",
+    "errors": []
+  }
+}
