@@ -2,18 +2,16 @@ import {Easing, interpolate, spring} from 'remotion';
 
 export const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
 
-// DF motion rule: one spring preset for "pop", one for "settle". No linear motion for entrances.
-export const POP = {damping: 12, stiffness: 180, mass: 0.6};
-export const SETTLE = {damping: 200, stiffness: 120, mass: 1};
+// DF_MOTION_TECH_SPEC_R01 Rule 2: one spring for every enter/exit, no linear easing.
+export const SPRING = {damping: 14, stiffness: 120} as const;
+// Rule 2: list items (words, bars, chips, cards' inner rows) enter 3 frames apart.
+export const STAGGER = 3;
 
-export const pop = (frame: number, fps: number, delay = 0) => spring({frame: frame - delay, fps, config: POP});
-export const settle = (frame: number, fps: number, delay = 0) => spring({frame: frame - delay, fps, config: SETTLE});
+export const spr = (frame: number, fps: number, delay = 0) => spring({frame: frame - delay, fps, config: SPRING});
 
-export const fadeInOut = (frame: number, start: number, end: number, fade = 8) =>
-  interpolate(frame, [start, start + fade, end - fade, end], [0, 1, 1, 0], clamp);
-
+// Spec 3.3: count-up = interpolate + Easing.out(Easing.exp).
 export const countUp = (frame: number, start: number, end: number, value: number) =>
-  interpolate(frame, [start, end], [0, value], {...clamp, easing: Easing.out(Easing.cubic)});
+  interpolate(frame, [start, end], [0, value], {...clamp, easing: Easing.out(Easing.exp)});
 
 export const formatNumber = (n: number, decimals = 0) =>
   n.toLocaleString('ko-KR', {minimumFractionDigits: decimals, maximumFractionDigits: decimals});

@@ -9,7 +9,7 @@
     "pix_fmt": "yuv420p",
     "frames": 300,
     "duration_sec": 10.0,
-    "size_mb": 3.23,
+    "size_mb": 3.13,
     "status": "PASS",
     "errors": []
   },
@@ -23,7 +23,7 @@
     "pix_fmt": "yuv420p",
     "frames": 360,
     "duration_sec": 12.0,
-    "size_mb": 7.71,
+    "size_mb": 7.89,
     "status": "PASS",
     "errors": []
   }

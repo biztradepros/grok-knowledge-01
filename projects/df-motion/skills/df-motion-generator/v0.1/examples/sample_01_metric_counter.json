@@ -3,13 +3,37 @@
   "durationSec": 10,
   "title": "제휴 수익\n3개월 만에 3배",
   "subtitle": "채널 집중 전략의 실제 지표",
-  "keywords": ["3배", "채널집중", "전환율"],
+  "keywords": [
+    "3배",
+    "채널집중",
+    "전환율"
+  ],
   "metrics": [
-    {"label": "1월", "value": 1250000, "unit": "원"},
-    {"label": "2월", "value": 2180000, "unit": "원"},
-    {"label": "3월", "value": 3870000, "unit": "원", "highlight": true}
+    {
+      "label": "1월",
+      "value": 1250000,
+      "unit": "원"
+    },
+    {
+      "label": "2월",
+      "value": 2180000,
+      "unit": "원"
+    },
+    {
+      "label": "3월",
+      "value": 3870000,
+      "unit": "원",
+      "highlight": true
+    }
   ],
   "callout": "상위 1개 채널에\n예산 70% 집중",
   "footnote": "※ 샘플용 예시 데이터입니다",
-  "brand": {"name": "Dream Factory", "primary": "#4F7BFF", "accent": "#FFC93C", "background": "#0A0F24", "text": "#FFFFFF"}
+  "brand": {
+    "name": "Dream Factory",
+    "primary": "#38BDF8",
+    "accent": "#10B981",
+    "background": "#0B0F19",
+    "text": "#F8FAFC"
+  },
+  "badge": "AFFILIATE REPORT"
 }

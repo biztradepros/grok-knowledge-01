@@ -2,14 +2,16 @@
   "$schema": "http://json-schema.org/draft-07/schema#",
   "$id": "https://dream-factories/df-motion-generator/v0.1/config.schema.json",
   "title": "DF Motion Generator v0.1 input",
-  "description": "One JSON file = one 9:16 (1080x1920, 30fps, H.264) MP4. Only content fields change; layout/motion rules are fixed by the template.",
+  "description": "One JSON file -> one 9:16 (1080x1920, 30fps, H.264) MP4. Two accepted forms: (A) flat DF form with `template`, (B) DF_MOTION_TECH_SPEC_R01 §2.2 nested form with `metricCounter` and/or `kineticTypography`. Layout/motion rules are fixed by the composition.",
   "type": "object",
-  "required": ["template", "title", "brand"],
   "additionalProperties": false,
   "properties": {
     "template": {
       "type": "string",
-      "enum": ["metric_counter", "kinetic_typography"],
+      "enum": [
+        "metric_counter",
+        "kinetic_typography"
+      ],
       "description": "metric_counter = hook intro -> count-up + spring bars -> summary callout. kinetic_typography = neon grid + word spotlight + 3-step cards."
     },
     "durationSec": {
@@ -18,11 +20,23 @@
       "maximum": 60,
       "description": "Total length. Defaults: metric_counter 10, kinetic_typography 12. Scene timings scale proportionally."
     },
-    "title": { "type": "string", "minLength": 1, "maxLength": 40, "description": "Hook title (line breaks with \\n)." },
-    "subtitle": { "type": "string", "maxLength": 60 },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 40,
+      "description": "Hook title (line breaks with \\n)."
+    },
+    "subtitle": {
+      "type": "string",
+      "maxLength": 60
+    },
     "keywords": {
       "type": "array",
-      "items": { "type": "string", "minLength": 1, "maxLength": 20 },
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 20
+      },
       "maxItems": 8,
       "description": "Words to highlight. In kinetic_typography any word in `sentences` matching a keyword gets the spotlight box."
     },
@@ -33,21 +47,45 @@
       "description": "metric_counter: first item is the hero count-up number, all items become comparison bars.",
       "items": {
         "type": "object",
-        "required": ["label", "value"],
+        "required": [
+          "label",
+          "value"
+        ],
         "additionalProperties": false,
         "properties": {
-          "label": { "type": "string", "maxLength": 16 },
-          "value": { "type": "number", "minimum": 0 },
-          "prefix": { "type": "string", "maxLength": 4 },
-          "unit": { "type": "string", "maxLength": 6 },
-          "decimals": { "type": "integer", "minimum": 0, "maximum": 2 },
-          "highlight": { "type": "boolean" }
+          "label": {
+            "type": "string",
+            "maxLength": 16
+          },
+          "value": {
+            "type": "number",
+            "minimum": 0
+          },
+          "prefix": {
+            "type": "string",
+            "maxLength": 4
+          },
+          "unit": {
+            "type": "string",
+            "maxLength": 6
+          },
+          "decimals": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 2
+          },
+          "highlight": {
+            "type": "boolean"
+          }
         }
       }
     },
     "sentences": {
       "type": "array",
-      "items": { "type": "string", "maxLength": 30 },
+      "items": {
+        "type": "string",
+        "maxLength": 30
+      },
       "maxItems": 4,
       "description": "kinetic_typography: lines popped in word by word."
     },
@@ -57,28 +95,238 @@
       "description": "kinetic_typography: 3-step slide cards.",
       "items": {
         "type": "object",
-        "required": ["title"],
+        "required": [
+          "title"
+        ],
         "additionalProperties": false,
         "properties": {
-          "step": { "type": "string", "maxLength": 6 },
-          "title": { "type": "string", "maxLength": 16 },
-          "body": { "type": "string", "maxLength": 40 }
+          "step": {
+            "type": "string",
+            "maxLength": 6
+          },
+          "title": {
+            "type": "string",
+            "maxLength": 16
+          },
+          "body": {
+            "type": "string",
+            "maxLength": 40
+          }
         }
       }
     },
-    "callout": { "type": "string", "maxLength": 40, "description": "Closing summary / CTA line." },
-    "footnote": { "type": "string", "maxLength": 60, "description": "Small disclaimer line (e.g. '예시 데이터')." },
+    "callout": {
+      "type": "string",
+      "maxLength": 40,
+      "description": "Closing summary / CTA line."
+    },
+    "footnote": {
+      "type": "string",
+      "maxLength": 60,
+      "description": "Small disclaimer line (e.g. '예시 데이터')."
+    },
     "brand": {
       "type": "object",
-      "required": ["primary"],
+      "required": [
+        "primary"
+      ],
       "additionalProperties": false,
       "properties": {
-        "primary": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" },
-        "accent": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" },
-        "background": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" },
-        "text": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" },
-        "name": { "type": "string", "maxLength": 24 }
+        "primary": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$"
+        },
+        "accent": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$"
+        },
+        "background": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$"
+        },
+        "text": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$"
+        },
+        "name": {
+          "type": "string",
+          "maxLength": 24
+        }
+      },
+      "description": "Optional in the nested form (spec palettes are used when omitted)."
+    },
+    "badge": {
+      "type": "string",
+      "maxLength": 24,
+      "description": "Pill above the hook title (metric_counter). Defaults to keywords[0]."
+    },
+    "hero": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "value"
+      ],
+      "description": "Override the count-up number (otherwise the highlight/last metric).",
+      "properties": {
+        "label": {
+          "type": "string",
+          "maxLength": 16
+        },
+        "value": {
+          "type": "number",
+          "minimum": 0
+        },
+        "prefix": {
+          "type": "string",
+          "maxLength": 4
+        },
+        "unit": {
+          "type": "string",
+          "maxLength": 6
+        },
+        "decimals": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        }
+      }
+    },
+    "metricCounter": {
+      "type": "object",
+      "description": "Spec R01 §2.2 form for sample 1.",
+      "additionalProperties": false,
+      "required": [
+        "title",
+        "targetNumber",
+        "chartData"
+      ],
+      "properties": {
+        "badgeText": {
+          "type": "string",
+          "maxLength": 24
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "targetNumber": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "unit": {
+          "type": "string",
+          "maxLength": 6
+        },
+        "chartData": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 5,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "label",
+              "value"
+            ],
+            "properties": {
+              "label": {
+                "type": "string",
+                "maxLength": 16
+              },
+              "value": {
+                "type": "number",
+                "minimum": 0
+              },
+              "isHighlight": {
+                "type": "boolean"
+              }
+            }
+          }
+        },
+        "summaryText": {
+          "type": "string",
+          "maxLength": 40
+        }
+      }
+    },
+    "kineticTypography": {
+      "type": "object",
+      "description": "Spec R01 §2.2 form for sample 2.",
+      "additionalProperties": false,
+      "required": [
+        "hookText",
+        "steps",
+        "ctaText"
+      ],
+      "properties": {
+        "hookText": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "highlightWords": {
+          "type": "array",
+          "maxItems": 8,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 20
+          }
+        },
+        "steps": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 3,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "stepNumber",
+              "title",
+              "description"
+            ],
+            "properties": {
+              "stepNumber": {
+                "type": "string",
+                "maxLength": 6
+              },
+              "title": {
+                "type": "string",
+                "maxLength": 16
+              },
+              "description": {
+                "type": "string",
+                "maxLength": 40
+              }
+            }
+          }
+        },
+        "ctaText": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        }
       }
     }
-  }
+  },
+  "anyOf": [
+    {
+      "required": [
+        "template",
+        "title",
+        "brand"
+      ]
+    },
+    {
+      "required": [
+        "metricCounter"
+      ]
+    },
+    {
+      "required": [
+        "kineticTypography"
+      ]
+    }
+  ]
 }

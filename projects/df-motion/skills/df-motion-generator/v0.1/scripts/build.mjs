@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // DF Motion Generator v0.1 — JSON in, 1080x1920 / 30fps / H.264 MP4 out. 100% local (Remotion + Chromium + FFmpeg).
-// Usage: node scripts/build.mjs --input <config.json> [--out out/name.mp4] [--still <frame>]
+// Usage: node scripts/build.mjs --input <config.json> [--out out/name.mp4] [--still <frame>] [--composition MetricCounter|KineticTypography|DFMotion]
 import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
@@ -32,13 +32,17 @@ if (!validate(input)) {
   process.exit(1);
 }
 
-// 2) stage bundled Pretendard fonts (OFL-1.1) into public/
-const fontSrc = path.join(ROOT, 'node_modules/pretendard/dist/web/static/woff2');
-const fontDst = path.join(ROOT, 'public/fonts');
-fs.mkdirSync(fontDst, {recursive: true});
-for (const w of ['Regular', 'Bold', 'ExtraBold', 'Black']) {
-  const f = `Pretendard-${w}.woff2`;
-  if (!fs.existsSync(path.join(fontDst, f))) fs.copyFileSync(path.join(fontSrc, f), path.join(fontDst, f));
+// 2) stage bundled Pretendard TTF (OFL-1.1) into public/fonts (no network fonts at render time)
+await import('./stage-fonts.mjs');
+
+// 2b) pick the composition: flat form -> DFMotion; spec nested form -> MetricCounter / KineticTypography
+let compositionId = args.composition;
+if (!compositionId) {
+  if (input.template) compositionId = 'DFMotion';
+  else if (input.metricCounter && input.kineticTypography) {
+    console.error('[df-motion] input has both metricCounter and kineticTypography: pass --composition MetricCounter|KineticTypography');
+    process.exit(2);
+  } else compositionId = input.metricCounter ? 'MetricCounter' : 'KineticTypography';
 }
 
 // 3) local Chromium (pre-installed Playwright build if present, else Remotion's own headless shell)
@@ -51,15 +55,15 @@ for (const c of candidates) {
   if (found) { browserExecutable = path.join(c, found); break; }
 }
 
-const base = path.basename(args.input, '.json');
+const base = path.basename(args.input, '.json') + (args.composition ? `_${args.composition}` : '');
 const out = path.resolve(args.out ?? path.join(ROOT, 'out', `${base}.mp4`));
 fs.mkdirSync(path.dirname(out), {recursive: true});
 
 const t0 = Date.now();
 const serveUrl = await bundle({entryPoint: path.join(ROOT, 'src/index.ts'), publicDir: path.join(ROOT, 'public')});
 const common = {serveUrl, inputProps: input, browserExecutable, chromiumOptions: {gl: 'swangle'}};
-const composition = await selectComposition({...common, id: 'DFMotion'});
-console.log(`[df-motion] ${input.template}: ${composition.width}x${composition.height} @${composition.fps}fps, ${composition.durationInFrames} frames`);
+const composition = await selectComposition({...common, id: compositionId});
+console.log(`[df-motion] ${compositionId}: ${composition.width}x${composition.height} @${composition.fps}fps, ${composition.durationInFrames} frames`);
 
 if (args.still !== undefined) {
   const frame = Number(args.still);

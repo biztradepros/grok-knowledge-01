@@ -3,3 +3,4 @@ public/fonts/
 .remotion-bundle/
 out/*.png
 out/frames/
+out/spec_r01_*

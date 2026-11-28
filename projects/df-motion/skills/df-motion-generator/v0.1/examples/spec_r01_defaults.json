@@ -1,0 +1,51 @@
+{
+  "metricCounter": {
+    "badgeText": "PERFORMANCE REPORT",
+    "title": "월간 성과 지표 달성률",
+    "targetNumber": 245,
+    "unit": "%",
+    "chartData": [
+      {
+        "label": "Q1",
+        "value": 110,
+        "isHighlight": false
+      },
+      {
+        "label": "Q2",
+        "value": 165,
+        "isHighlight": false
+      },
+      {
+        "label": "Q3",
+        "value": 245,
+        "isHighlight": true
+      }
+    ],
+    "summaryText": "목표 대비 145% 초과 달성 완료"
+  },
+  "kineticTypography": {
+    "hookText": "자동화 파이프라인으로 압도적 생산성을 확보하세요",
+    "highlightWords": [
+      "자동화",
+      "생산성"
+    ],
+    "steps": [
+      {
+        "stepNumber": "01",
+        "title": "데이터 수집",
+        "description": "로컬 Whisper 모델을 통한 음성 파싱"
+      },
+      {
+        "stepNumber": "02",
+        "title": "모션 렌더링",
+        "description": "Remotion 엔진 기반 타임스탬프 동기화"
+      },
+      {
+        "stepNumber": "03",
+        "title": "FFmpeg 병합",
+        "description": "무재인코딩 기반 고속 파이프라인 완성"
+      }
+    ],
+    "ctaText": "지금 바로 DF MOTION LAB을 시작하세요"
+  }
+}

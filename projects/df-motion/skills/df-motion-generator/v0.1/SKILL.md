@@ -1,89 +1,113 @@
 ---
 name: df-motion-generator
-description: JSON 한 장(제목·강조 키워드·수치 데이터·브랜드 컬러)으로 9:16 세로형(1080x1920, 30fps, H.264) 모션그래픽 MP4를 로컬에서 자동 렌더링한다. 지표 카운트업/스프링 바 차트(metric_counter), 키네틱 타이포그래피/3단 카드(kinetic_typography) 템플릿 제공. "모션그래픽", "숏폼 지표 영상", "카운트업 영상", "키네틱 타이포", "릴스/쇼츠 인포그래픽" 요청에 사용.
+description: JSON 한 장(제목·강조 키워드·수치 데이터·브랜드 컬러)으로 9:16 세로형(1080x1920, 30fps, H.264) 모션그래픽 MP4를 로컬에서 자동 렌더링한다. 지표 카운트업/스프링 바 차트(MetricCounter), 키네틱 타이포그래피 하이라이트/3단 카드(KineticTypography) 컴포지션 제공. "모션그래픽", "숏폼 지표 영상", "카운트업 영상", "키네틱 타이포", "릴스/쇼츠 인포그래픽" 요청에 사용.
 ---
 
 # DF MOTION GENERATOR SKILL v0.1
 REGISTRY: DF-SKILL-MOTION-GEN-001
-LINEAGE: DF_MOTION_SKILL_CANDIDATES · M-SKILL-01 (Remotion) / M-SKILL-03 (remotion-ad-factory, JSON→render)
+SPEC: DF_MOTION_TECH_SPEC_R01 (JOB_ID DF-MOTION-PIPELINE-W01-20261128) · 근거 원장 DF_MOTION_11_SOURCES_FULL_TRANSCRIPTS
+LINEAGE: DF_MOTION_SKILL_CANDIDATES · M-SKILL-01 (Remotion) / M-SKILL-03 (JSON→render)
 ROLE: 데이터·문장 입력 → 브랜드 컬러 9:16 모션그래픽 MP4 자동 빌드
-STATUS: v0.1 WORKING · 샘플 2종 렌더·ffprobe 게이트 PASS (2026-11-28)
-COST: 0원 — 유료 영상 생성 API(Runway/Kling 등) 호출 없음. Remotion + React/TS + 로컬 Chromium + FFmpeg
+STATUS: v0.1 WORKING · spec R01 정렬 완료 · 샘플 2종 + spec 기본값 2종 ffprobe PASS (2026-11-28)
+COST: 0원 — 유료 영상 생성 API(Runway/Kling 등) 호출 없음. Remotion 4.0.547 + React/TS + 로컬 Chromium + FFmpeg
 
 ## Purpose
-숏폼용 정보형 모션그래픽을 "디자인 작업"이 아니라 "데이터 입력"으로 만든다. 콘텐츠(텍스트·숫자·색)만 바꾸고 레이아웃·타이밍·모션 규칙은 템플릿이 고정한다. 같은 입력이면 항상 같은 프레임이 나온다(결정적 렌더).
+숏폼 정보형 모션그래픽을 "디자인 작업"이 아니라 "데이터 입력"으로 만든다(spec Rule 3: single component, multi-rendering). 콘텐츠(텍스트·숫자·색)만 바꾸고 레이아웃·타이밍·모션 규칙은 컴포지션이 고정한다. 같은 입력이면 항상 같은 프레임이 나온다(결정적 렌더).
 
-## Spec source note
-브릿지 문서 `DF_MOTION_BRIDGE/DF_MOTION_TECH_SPEC_R01`(Google Doc, 2026-11-28 02:19 생성)은 조회 시점에 **본문이 비어 있었다.** v0.1 규칙은 작업지시서(CLAUDE CODE WORK ORDER: DF MOTION SKILL & 2 SAMPLE RENDERING)와 `DF_MOTION_SKILL_CANDIDATES` 시트(M-SKILL-01/03)를 근거로 작성했다. TECH_SPEC가 채워지면 아래 Motion rules와 대조해 v0.2에서 갱신할 것.
-
-## Quick start (CLI)
+## Quick start
 ```bash
 cd projects/df-motion/skills/df-motion-generator/v0.1
-npm ci                                                   # 최초 1회 (remotion, pretendard, ajv)
-node scripts/build.mjs --input my.json --out out/my.mp4  # 영상 1개
-node scripts/build.mjs --input my.json --still 150       # 150번째 프레임 PNG 시안
-npm run samples && npm run verify                        # 샘플 2종 재렌더 + ffprobe 검증
+npm ci        # 최초 1회. postinstall이 Pretendard TTF를 public/fonts/로 복사
+
+# A) DF CLI: 스키마 검증 → 렌더 (권장)
+node scripts/build.mjs --input my.json --out out/my.mp4
+node scripts/build.mjs --input my.json --still 150          # 150f 시안 PNG
+node scripts/build.mjs --input both.json --composition KineticTypography   # 중첩형에 두 컴포지션이 다 있을 때
+
+# B) spec R01 CLI 그대로
+npx remotion render src/index.ts MetricCounter out/sample_01_metric_counter.mp4 --props=config.json
+npx remotion render src/index.ts KineticTypography out/sample_02_kinetic_typography.mp4 --props=config.json
+
+# 샘플 재렌더 + 검증
+npm run samples && npm run verify
 ```
-- 입력은 렌더 전에 `config.schema.json`으로 검증된다(실패 시 exit 1, 필드별 오류 출력).
-- Chromium: `/opt/pw-browsers/chromium_headless_shell` → `/opt/pw-browsers/chromium` 순으로 자동 탐색, `DF_CHROME=/path/to/chrome`로 지정 가능. 없으면 Remotion이 headless shell을 내려받는다.
-- 폰트: npm `pretendard`(OFL-1.1) woff2를 빌드 시 `public/fonts/`로 복사해 번들 — 시스템 폰트 의존 없음.
+- 렌더 설정(코덱 h264, yuv420p, **BT.709 TV range**, CRF 18, Chromium 경로)은 `remotion.config.ts`(경로 B)와 `scripts/build.mjs`(경로 A)에 동일하게 박혀 있다.
+- Chromium: `$DF_CHROME` → `/opt/pw-browsers/chromium_headless_shell` → `/opt/pw-browsers/chromium` 순 자동 탐색. 없으면 Remotion이 headless shell을 내려받는다.
+- 경로 B는 스키마 검증을 하지 않는다. 입력이 확실하지 않으면 경로 A를 쓴다.
 
-## Input contract (`config.schema.json`)
-| field | 필수 | 용도 |
+## Compositions
+| id | 길이 | 입력 |
 |---|---|---|
-| `template` | ✅ | `metric_counter` \| `kinetic_typography` |
-| `title` | ✅ | 후킹 타이틀(`\n` 줄바꿈). kinetic에서 `sentences` 없으면 대체 |
-| `brand.primary` | ✅ | 메인 컬러 `#RRGGBB`. `accent`/`background`/`text`/`name` 선택 |
-| `keywords[]` | | 강조 단어. 타이틀·문장에서 일치 단어에 액센트/하이라이트 박스 |
-| `metrics[]` | metric_counter | `{label, value, prefix?, unit?, decimals?, highlight?}` 최대 5개. `highlight` 항목(없으면 마지막)이 히어로 숫자 |
-| `sentences[]` | kinetic | 최대 4줄, 줄 폭 초과 시 자동 폰트 축소 |
-| `cards[]` | kinetic | 3단계 카드 `{step?, title, body?}` |
-| `callout` | | 마무리 요약/CTA |
-| `footnote` | | 하단 고지(예: "※ 예시 데이터") |
-| `durationSec` | | 기본 10 / 12초. 모든 씬 경계가 비례 스케일 |
+| `MetricCounter` | 300f (10s) | spec 중첩형 `metricCounter` 또는 평면형 |
+| `KineticTypography` | 360f (12s) | spec 중첩형 `kineticTypography` 또는 평면형 |
+| `DFMotion` | template에 따라 | 평면형 `template` 필드로 선택 (경로 A 기본값) |
 
-## Templates & timeline
-**metric_counter (10s 기준)**
-- 0–2s 후킹 인트로: 키워드 필 배지 pop → 타이틀 단어별 스프링 스태거(4f) → 서브타이틀 fade-up
-- 2–7s 히어로 숫자 ease-out cubic 카운트업(2.2s) + 비교 막대 스프링 성장(0.35s 스태거)·값 라벨 동시 카운트업, 히어로 막대 액센트 글로우, 완료 후 1Hz 펄스
-- 7–10s 요약 콜아웃: 첫/끝 지표 배수(×N) 카운트업 + 글래스 카드 + `#키워드` 칩 pop
+`durationSec`를 주면 모든 타임라인 프레임이 비례 스케일된다.
 
-**kinetic_typography (12s 기준)**
-- 배경: 다크 + 네온 원근 그리드 스크롤 + 플랫 그리드 + 이동 오브 + 비네트
-- 0–6.3s 문장 단어별 팝업(스프링, 스태거 자동 계산). 키워드가 착지할 때마다 **단일 하이라이트 박스가 이전 키워드 위치에서 스프링으로 트래킹 이동**(첫 키워드는 좌→우 와이프)
-- 6.3s 문장 블록이 상단으로 도킹(0.6배)
-- 6.6s~ 카드 01→02→03 오른쪽에서 회전 슬라이드 인(0.75s 간격), 현재 카드 액센트 글로우
-- 10.2s 콜아웃 pop + 네온 언더라인 와이프
+## Input contract (`config.schema.json`, 두 형식 모두 허용)
+**(B) spec R01 §2.2 중첩형** — brand 생략 시 spec 팔레트 사용
+- `metricCounter`: `badgeText`, `title`*, `targetNumber`*(카운트업 숫자), `unit`, `chartData`*[`{label, value, isHighlight}`], `summaryText`
+- `kineticTypography`: `hookText`*(12~16자 어절 자동 줄바꿈), `highlightWords`, `steps`*[`{stepNumber, title, description}`], `ctaText`*
+- 예시: `examples/spec_r01_defaults.json` (spec §3.1 defaultProps 그대로)
 
-## Motion rules (fixed)
-1. 등장은 선형 금지 — `POP`(damping 12, stiffness 180) 또는 `SETTLE`(damping 200) 스프링만 사용 (`src/lib/motion.ts`).
-2. 숫자는 `Easing.out(cubic)` 카운트업 + `tabular-nums`(자릿수 흔들림 방지) + `ko-KR` 천단위 구분.
-3. 텍스트 레이아웃은 캔버스 측정으로 결정적 계산(측정 전 폰트 로드 완료를 `delayRender`로 보장).
-4. 안전 영역: 좌우 80px, 상단 110px, 하단 60px 이상 여백. 본문 최소 26px, 헤드라인 100px+.
-5. 컬러는 brand 4색(primary/accent/background/text)만 사용, 투명도 변형만 허용.
-6. 출력 고정: 1080x1920, 30fps, H.264 High, yuv420p **BT.709 TV range**, CRF 18.
+**(A) DF 평면형** — `template`*, `title`*, `brand.primary`* + `badge`, `subtitle`, `keywords[]`, `metrics[]`(`{label,value,prefix,unit,decimals,highlight}`), `hero`, `sentences[]`, `cards[]`(`{step,title,body}`), `callout`, `footnote`, `brand{accent,background,text,name}`, `durationSec`
+- 예시: `examples/sample_01_metric_counter.json`, `examples/sample_02_kinetic_typography.json`
 
-## Output gate (`scripts/verify.py`)
-ffprobe로 해상도·fps·코덱(h264)·pix_fmt(yuv420p)·프레임 수·길이를 검사하고 JSON 리포트 출력, 하나라도 어긋나면 exit 1. (v0.1 개발 중 Remotion 기본값이 full-range `yuvj420p`를 내보내는 것을 이 게이트가 잡아 `colorSpace: 'bt709'`로 수정함.)
+정규화는 `src/lib/normalize.ts` 한 곳에서 한다. Remotion은 defaultProps를 입력에 병합하므로, `template`이 있는 입력은 항상 평면형으로 해석한다.
+
+## Timelines (spec R01 §3.3 / §3.4)
+**MetricCounter (300f)**
+- 0–60f 뱃지 + 후킹 타이틀 스프링 인트로(단어 3f 스태거) → ~54f 헤더가 상단으로 도킹해 유지
+- 60–210f 핵심 숫자 카운트업 `interpolate + Easing.out(Easing.exp)`, 비교 막대 3f 시차 스프링 상승, 막대 값 라벨 동시 카운트업
+- 210–300f 최고 성과 막대 네온 글로우 강화(spec 팔레트 `#10B981`) + 하단 요약 콜아웃 박스 팝업 + 키워드 칩 3f 스태거, 차트는 화면 유지
+
+**KineticTypography (360f)**
+- 배경: 다크 + 미세 그리드 + 네온 원근 그리드 스크롤 + 비네트
+- 0–90f 훅 문장 단어별 팝업(3f 스태거). `HighlightWord`: 첫 키워드 뒤 하이라이트 박스 `scaleX 0→1` 와이프 → 다음 키워드로 스프링 **트래킹** 이동. 박스가 85% 도착하기 전엔 글자를 반전하지 않음
+- ~84f 훅 블록 상단 도킹(0.62x)
+- 90 / 150 / 210f 카드 01·02·03 아래→위 슬라이드 인(`translateY 60→0`, `opacity 0→1`), 카드 내부 행 3f 스태거, 최신 카드 액센트 글로우
+- 270f 전체 스택 0.92x 축소 정렬 → 280f CTA 배너(액센트 배경) 스프링 팝업 후 고정
+
+## Motion rules (fixed, spec R01 Rule 2 / §2.3)
+1. 모든 enter/exit 애니메이션은 `spring({damping: 14, stiffness: 120})` 하나만 사용(`src/lib/motion.ts` `SPRING`). 선형 이징 금지.
+2. 리스트 요소(단어·막대·칩·카드 내부 행)는 **3프레임** 시차(`STAGGER`).
+3. 숫자: `Easing.out(Easing.exp)` 카운트업 + `tabular-nums` + `ko-KR` 천단위.
+4. 폰트: `public/fonts/Pretendard-{Regular,Bold,ExtraBold,Black}.ttf`(OFL-1.1, npm `pretendard`)를 `@remotion/fonts`로 로드. 네트워크 폰트·URL 에셋 금지.
+5. 한글 줄바꿈은 어절 단위 12~16자(`wrapKorean`).
+6. 텍스트를 캔버스로 측정하는 컴포넌트는 `useFontsReady()`를 호출한다. 폰트 로드 전 첫 렌더 측정값이 남아 단어 간격·박스 폭이 어긋나는 버그를 v0.1에서 실제로 겪었다.
+7. 레이아웃은 1080x1920 기준 절대좌표. 안전 영역: 좌우 80px, 상단 70px, 하단 56px 이상.
+8. 출력: 1080x1920, 30fps, H.264 High, yuv420p **BT.709 TV range**(Remotion 기본값 full-range `yuvj420p`는 사용 금지), CRF 18.
+
+## Output gate (spec §4)
+`python3 scripts/verify.py <mp4...>` — ffprobe로 해상도·fps(30/1)·codec(h264)·pix_fmt(yuv420p)·프레임 수·길이(10.000000 / 12.000000)를 검사하고 JSON 리포트를 출력한다. 하나라도 어긋나면 exit 1. **렌더할 때마다 실행.**
 
 ## Output JSON (agent return)
-{"skill":"df-motion-generator","version":"0.1","input":"","output":"","template":"","width":1080,"height":1920,"fps":30,"codec":"h264","duration_sec":null,"verify":"PASS|FAIL","errors":[]}
+{"skill":"df-motion-generator","version":"0.1","composition":"","input":"","output":"","width":1080,"height":1920,"fps":30,"codec":"h264","duration_sec":null,"verify":"PASS|FAIL","errors":[]}
+
+## Not in v0.1 (spec R01 §1.1–1.2 → v0.2 backlog)
+- Rule 1 Audio-First: 나레이션 → 로컬 faster-whisper 단어 타임스탬프 → `durationInFrames` 자동 결정, 큐 기반 등장
+- FFmpeg 후처리: silenceremove, -14 LUFS 정규화, `-c copy` 병합, Time Map(원본→컷 타임스탬프)
+- 알파 오버레이: ProRes 4444 / WebM VP9 렌더 후 FFmpeg overlay 합성
+- 자막 번인(1줄 12~16자, zero-gap 플리커 방지)
 
 ## Guardrails
-- 수치·수익 주장은 실제 근거가 없으면 `footnote`에 "예시 데이터" 명시. 광고 집행 전 표시광고법 검토는 M-SKILL-05(ad-compliance-storyboard) 게이트를 거칠 것.
-- Remotion 라이선스: 개인·3인 이하 사업체 무료, 그 이상 회사는 Remotion Company License 필요(remotion.dev/license).
-- 외부 네트워크 호출은 `npm ci`(패키지 설치) 외 없음. 렌더 중 API 키 불필요.
+- 수치·수익 주장은 실제 근거가 없으면 `footnote`에 "예시 데이터"를 명시한다. 광고 집행 전 표시광고법 검토는 M-SKILL-05(ad-compliance-storyboard) 게이트를 거친다.
+- Remotion 라이선스: 개인·3인 이하 사업체는 무료, 그보다 큰 회사는 Remotion Company License가 필요하다(remotion.dev/license).
+- 외부 네트워크 호출은 `npm ci` 외에 없다. 렌더 중 API 키 불필요.
+- 수정은 요소 하나 × 속성 하나 단위로 한다(소스 03 Rule 4). 예: "카드 3장이 동시에 떨어지니 3f 스태거".
 
 ## Files
 ```
-SKILL.md                 이 문서
-config.schema.json       입력 스키마 (draft-07)
-package.json / lock      remotion 4.0.547, pretendard 1.3.9, ajv
-src/Root.tsx             Composition "DFMotion" (calculateMetadata로 길이 결정)
-src/templates/*.tsx      MetricCounter / KineticTypography
-src/lib/{fonts,motion}.ts 폰트 로더·텍스트 측정 / 스프링 프리셋·카운트업
-scripts/build.mjs        검증 → 번들 → 렌더 CLI
-scripts/verify.py        ffprobe 게이트
-examples/*.json          샘플 입력 2종
-out/*.mp4                샘플 렌더 결과 + verify_report.json
+SKILL.md / config.schema.json / package.json / remotion.config.ts / tsconfig.json
+src/index.ts                         registerRoot
+src/Root.tsx                         MetricCounter · KineticTypography · DFMotion 등록 (spec 기본값 = defaultProps)
+src/compositions/MetricCounter.tsx   샘플 1
+src/compositions/KineticTypography.tsx 샘플 2
+src/components/HighlightWord.tsx     단어 레이아웃 + 하이라이트 박스 트래킹
+src/lib/{motion,fonts,normalize}.ts  SPRING/STAGGER/카운트업 · 폰트 로드/측정/줄바꿈 · 입력 정규화
+scripts/build.mjs                    스키마 검증 → 번들 → 렌더 CLI
+scripts/stage-fonts.mjs              Pretendard TTF → public/fonts (postinstall)
+scripts/verify.py                    ffprobe 게이트
+examples/*.json                      샘플 2종 입력 + spec 기본값
+out/sample_0{1,2}_*.mp4              샘플 렌더 결과 + verify_report.json
 ```
