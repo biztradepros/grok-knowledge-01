@@ -5,6 +5,8 @@
 //   node scripts/news.mjs --job <job.json> --set hook.title="새 제목"           # one-field edit -> next vN
 //   node scripts/news.mjs --job <job.json> --patch edits.json --set style.speed=1.3
 //   options: --only video,cards,thumbs   --out-root <dir>   --force (allow overwriting an existing version dir)
+//            --release  public (watermark-free) build; refused unless the approval-ledger gate passes
+//            --ledger <path>  default: projects/df-motion/verification/approval_ledger.json
 //
 // The base job file is never modified. Each run writes out/<video_id>/<version>/input.json (the fully
 // resolved JSON actually rendered), so every version is reproducible and v1 stays untouched.
@@ -13,6 +15,7 @@ import path from 'node:path';
 import {execFileSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
 import Ajv from 'ajv';
+import {loadLedger, runGate} from './lib/gate.mjs';
 import {bundle} from '@remotion/bundler';
 import {renderMedia, renderStill, selectComposition} from '@remotion/renderer';
 
@@ -30,6 +33,8 @@ for (let i = 0; i < argv.length; i++) {
   else if (a === '--only') opt.only = next().split(',');
   else if (a === '--out-root') opt.outRoot = next();
   else if (a === '--force') opt.force = true;
+  else if (a === '--release') opt.release = true;
+  else if (a === '--ledger') opt.ledger = next();
   else {
     console.error(`unknown arg ${a}`);
     process.exit(2);
@@ -98,6 +103,17 @@ const sceneSec = job.scenes.reduce((s, sc) => s + (sc.type === 'hook' ? job.hook
 if (Math.abs(sceneSec - job.format.durationSec) > 0.5)
   console.warn(`[news] scenes sum to ${sceneSec}s, format says ${job.format.durationSec}s: last scene absorbs the difference`);
 
+// ---------- verification gate (status alone never removes the watermark) ----------
+const ledgerPath = path.resolve(opt.ledger ?? path.join(ROOT, '../../../verification/approval_ledger.json'));
+const gate = fs.existsSync(ledgerPath)
+  ? runGate(job, loadLedger(ledgerPath), ledgerPath)
+  : {status: 'HOLD', approved: false, reasons: [`승인 원장 없음: ${ledgerPath}`], uncovered: [], holdClaimsUsed: []};
+console.log(`[news] verification gate: ${gate.status}${gate.reasons.length ? '\n  - ' + gate.reasons.join('\n  - ') : ''}`);
+if (opt.release && !gate.approved) {
+  console.error('[news] --release 거부: 게이트 HOLD. 워터마크 없는 공개본을 만들 수 없습니다. (워터마크 미리보기는 --release 없이 실행)');
+  process.exit(3);
+}
+
 // ---------- versioning: edits never overwrite an existing version ----------
 const outRoot = path.resolve(opt.outRoot ?? path.join(path.dirname(jobPath), '..', 'out'));
 const videoDir = path.join(outRoot, job.video_id);
@@ -105,13 +121,16 @@ if (edited && !opt.sets.some((s) => s.startsWith('version='))) {
   const used = fs.existsSync(videoDir) ? fs.readdirSync(videoDir).filter((d) => /^v\d+$/.test(d)).map((d) => +d.slice(1)) : [];
   job.version = `v${Math.max(0, ...used) + 1}`;
 }
-const outDir = path.join(videoDir, job.version);
+const outDir = path.join(videoDir, opt.release ? `${job.version}_release` : job.version);
 if (fs.existsSync(path.join(outDir, 'input.json')) && !opt.force) {
   console.error(`[news] ${outDir} already exists — refusing to overwrite (V1 원본 보존). Use --set/--patch for a new version, or --force.`);
   process.exit(1);
 }
 fs.mkdirSync(outDir, {recursive: true});
 fs.writeFileSync(path.join(outDir, 'input.json'), JSON.stringify(job, null, 2) + '\n');
+fs.writeFileSync(path.join(outDir, 'gate.json'), JSON.stringify({...gate, ledger: path.relative(outDir, ledgerPath)}, null, 2) + '\n');
+// injected AFTER validation: the schema has no `release` field, so JSON/--set cannot fake it
+if (opt.release && gate.approved) job.release = {approved: true, dataSha256: gate.dataSha256, sourceId: job.source.sourceId};
 if (edited)
   fs.writeFileSync(
     path.join(outDir, 'edits.json'),
@@ -195,11 +214,17 @@ if (files.video) {
   }
 }
 const rel = (p) => (p ? path.relative(outDir, p) : p);
+const audioStreams = files.video
+  ? execFileSync('ffprobe', ['-v', 'error', '-select_streams', 'a', '-show_entries', 'stream=index', '-of', 'csv=p=0', files.video], {encoding: 'utf8'}).trim().split('\n').filter(Boolean).length
+  : null;
 const result = {
   job_id: job.job_id,
   video_id: job.video_id,
   version: job.version,
   verification: job.verification.status,
+  gate: {status: gate.status, approved: gate.approved, reasons: gate.reasons},
+  public: Boolean(job.release?.approved),
+  audio_streams: audioStreams,
   source: job.source,
   files: {video: rel(files.video), cards: files.cards.map(rel), thumbnails: files.thumbnails.map(rel), input: 'input.json'},
   timings_sec: timings,

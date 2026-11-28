@@ -1,0 +1,329 @@
+{
+  "schema": "df-news-approval-ledger/v1",
+  "policy": [
+    "공개용(워터마크 없는) 렌더는 scripts/news.mjs --release + 이 원장의 게이트 통과로만 생성된다. job JSON의 verification.status 변경만으로는 불가.",
+    "claim.values 는 화면 표기 수치의 절대값(만=1e4, 억=1e8, 조=1e12)이다. 화면의 모든 수치가 PASS claim 으로 덮여야 한다.",
+    "approval 은 사람 검토자만 scripts/approve.mjs(대화형 터미널)로 기록한다. 에이전트(Claude/GPT/Gemini 등)는 승인자가 될 수 없다.",
+    "approval.dataSha256 은 승인 시점 영상 내용(제목·장면·수치·썸네일·출처)의 해시다. 내용이 바뀌면 재승인이 필요하다."
+  ],
+  "recordedBy": "Claude Code (transcription of NEWS_SOURCE_EVIDENCE_20261128_R04 only; no approval authority)",
+  "recordedAt": "2026-11-28",
+  "sources": {
+    "NEWS-A-20261128-01": {
+      "title": "7개 질병군 포괄수가 개정으로 환자 의료비 부담 완화",
+      "publisher": "보건복지부",
+      "publishedAt": "2026-11-27",
+      "officialUrls": [
+        "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156791229",
+        "https://www.mohw.go.kr/board.es?mid=a10503010100&bid=0027&act=view&list_no=1492696"
+      ],
+      "evidence": [
+        {
+          "driveDocId": "1hcW2uZ1vBEZ7V20gSb4o1vovMg-eLDZvkkm-Eiptang",
+          "title": "NEWS_SOURCE_EVIDENCE_20261128_R04",
+          "modifiedTime": "2026-11-28T03:36:00Z",
+          "sections": [
+            "1. [VIDEO 01] (Gemini: PASS)",
+            "5. GPT 독립 검증 VIDEO 01 (PARTIAL_PASS, PUBLISH_ALLOWED false)"
+          ]
+        }
+      ],
+      "license": {
+        "type": "KOGL-1 TEXT ONLY",
+        "status": "PASS",
+        "note": "텍스트 사실만 이용, 원문 사진·일러스트 등 제3자 자산은 HOLD(영상은 자체 그래픽만 사용)"
+      },
+      "claims": [
+        {
+          "id": "A01-C1",
+          "text": "7개 질병군 포괄수가 전면 개정",
+          "values": [
+            7
+          ],
+          "status": "PASS",
+          "basis": "R04 §5 GPT: 본문에서 7개 질병군 확인"
+        },
+        {
+          "id": "A01-C2",
+          "text": "2020년 이후 6년 만",
+          "values": [
+            6,
+            2020
+          ],
+          "status": "PASS",
+          "basis": "R04 §5 GPT: 6년 확인"
+        },
+        {
+          "id": "A01-C3",
+          "text": "2027년 1월 시행",
+          "values": [
+            2027,
+            1
+          ],
+          "status": "PASS",
+          "basis": "R04 §5 GPT: 2027년 1월 확인"
+        },
+        {
+          "id": "A01-C4",
+          "text": "연간 1,132억 원 추가 투입",
+          "values": [
+            113200000000
+          ],
+          "status": "PASS",
+          "basis": "R04 §5 GPT: 연 1132억원 확인"
+        },
+        {
+          "id": "A01-C5",
+          "text": "복강경 충수절제술 환자부담 122만→87만 원(35만 원 경감)",
+          "values": [
+            1220000,
+            870000,
+            350000
+          ],
+          "status": "HOLD",
+          "basis": "R04 §5 GPT: 언론 교차확인에 그침 (§1 Gemini는 PASS) — 보수적으로 HOLD"
+        },
+        {
+          "id": "A01-C6",
+          "text": "복강경 자궁적출술 169만→122만 원(47만 원 경감)",
+          "values": [
+            1690000,
+            1220000,
+            470000
+          ],
+          "status": "HOLD",
+          "basis": "R04 §5 GPT: 붙임표 직접 대조 HOLD"
+        },
+        {
+          "id": "A01-C7",
+          "text": "단태아 제왕절개분만 16만→0원",
+          "values": [
+            160000,
+            0
+          ],
+          "status": "HOLD",
+          "basis": "R04 §5 GPT: 언론 교차확인에 그침"
+        },
+        {
+          "id": "A01-C8",
+          "text": "본인부담 비교 사례 3건(충수절제술·자궁적출술·제왕절개분만)",
+          "values": [
+            3
+          ],
+          "status": "HOLD",
+          "basis": "R04 §1 Gemini 비교표 기록; §5 GPT 붙임표 직접 대조 HOLD"
+        }
+      ],
+      "caveats": [
+        "사례별 금액이며 보편적 실부담 보장 아님 (R04 §5)"
+      ],
+      "approval": {
+        "publishAllowed": false,
+        "approvedBy": null,
+        "approvedAt": null,
+        "dataSha256": null,
+        "note": "R04 §5: PUBLISH_ALLOWED false"
+      }
+    },
+    "NEWS-C-20261128-01": {
+      "title": "국민연금 기금적립금 3개월 만에 202조 원 감소",
+      "publisher": "국민연금공단 기금운용본부",
+      "publishedAt": "2026-11-27",
+      "officialUrls": [
+        "https://fund.nps.or.kr/impa/nscvrgdatadtl/getOHEF0014M0.do?hmpgBbsCd=BS20240174&pstId=ZZ202600000000001299",
+        "https://www.nps.or.kr/pnsgdnc/nscvrgdata/getOHAE0002M1.do?menuId=MN24000898&pstId=ZZ202600000000001300&hmpgCd=01&hmpgBbsCd=BS20240145&sortSe=FR&pageIndex=1&searchText=&searchGbu="
+      ],
+      "evidence": [
+        {
+          "driveDocId": "1hcW2uZ1vBEZ7V20gSb4o1vovMg-eLDZvkkm-Eiptang",
+          "title": "NEWS_SOURCE_EVIDENCE_20261128_R04",
+          "modifiedTime": "2026-11-28T03:36:00Z",
+          "sections": [
+            "2. [VIDEO 02] (Gemini: PASS)",
+            "5. GPT VIDEO 02 (FACT_CORE_PASS_LICENSE_HOLD)"
+          ]
+        }
+      ],
+      "license": {
+        "type": "HOLD",
+        "status": "HOLD",
+        "note": "R04 §5 GPT: 개별 이용허락 문구 미확인"
+      },
+      "claims": [
+        {
+          "id": "C01-C1",
+          "text": "9월 말 기금적립금 1,663.7조 원",
+          "values": [
+            1663700000000000
+          ],
+          "status": "PASS",
+          "basis": "R04 §2, §5"
+        },
+        {
+          "id": "C01-C2",
+          "text": "6월 말 약 1,866조 원",
+          "values": [
+            1866000000000000
+          ],
+          "status": "PASS",
+          "basis": "R04 §5 GPT: 6월 약 1866조 (정밀값 1865.6조는 GPT 미확인)"
+        },
+        {
+          "id": "C01-C3",
+          "text": "약 202조 원·약 10.8% 감소 (두 공시 간 비교 계산)",
+          "values": [
+            202000000000000,
+            10.8
+          ],
+          "status": "PASS",
+          "basis": "R04 §5"
+        },
+        {
+          "id": "C01-C4",
+          "text": "누적 수익률 27.22%→13.28% (−13.94%p)",
+          "values": [
+            27.22,
+            13.28,
+            13.94
+          ],
+          "status": "PASS",
+          "basis": "R04 §5"
+        },
+        {
+          "id": "C01-C5",
+          "text": "9월 말 비중 해외주식 36.4·국내주식 26.2·국내채권 16.9·대체 14.2%",
+          "values": [
+            36.4,
+            26.2,
+            16.9,
+            14.2
+          ],
+          "status": "PASS",
+          "basis": "R04 §2 포트폴리오 공시, §5 포트폴리오 개요"
+        },
+        {
+          "id": "C01-C6",
+          "text": "6월 말·9월 말·3개월",
+          "values": [
+            6,
+            9,
+            3
+          ],
+          "status": "PASS",
+          "basis": "기준 시점"
+        }
+      ],
+      "caveats": [
+        "확정 투자손실이라는 표현 금지 (R04 §5)"
+      ],
+      "approval": {
+        "publishAllowed": false,
+        "approvedBy": null,
+        "approvedAt": null,
+        "dataSha256": null,
+        "note": "R04 §5: PUBLISH_ALLOWED false, license HOLD"
+      }
+    },
+    "NEWS-C-20261128-03": {
+      "title": "2027년 수도권 공공주택 5.6만 호 입주자 모집",
+      "publisher": "국토교통부",
+      "publishedAt": "2026-11-26",
+      "officialUrls": [
+        "https://www.molit.go.kr/USR/NEWS/m_71/dtl.jsp?id=95092650",
+        "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156790999",
+        "https://m.korea.kr/briefing/pressReleaseView.do?newsId=156790999"
+      ],
+      "evidence": [
+        {
+          "driveDocId": "1hcW2uZ1vBEZ7V20gSb4o1vovMg-eLDZvkkm-Eiptang",
+          "title": "NEWS_SOURCE_EVIDENCE_20261128_R04",
+          "modifiedTime": "2026-11-28T03:36:00Z",
+          "sections": [
+            "3. [VIDEO 03] (Gemini: PARTIAL PASS / HOLD)",
+            "5. GPT VIDEO 03 (PARTIAL_PASS)"
+          ]
+        }
+      ],
+      "license": {
+        "type": "KOGL-1 TEXT ONLY",
+        "status": "PASS",
+        "note": "텍스트 한정"
+      },
+      "claims": [
+        {
+          "id": "C03-C1",
+          "text": "2027년 수도권 입주자 모집 56,000호",
+          "values": [
+            56000,
+            2027
+          ],
+          "status": "PASS",
+          "basis": "R04 §5"
+        },
+        {
+          "id": "C03-C2",
+          "text": "공공분양 35,000호·공공임대 21,000호",
+          "values": [
+            35000,
+            21000
+          ],
+          "status": "PASS",
+          "basis": "R04 §5"
+        },
+        {
+          "id": "C03-C3",
+          "text": "5년 평균 28,000호의 2배",
+          "values": [
+            28000,
+            5,
+            2
+          ],
+          "status": "PASS",
+          "basis": "R04 §5"
+        },
+        {
+          "id": "C03-C4",
+          "text": "올해 3.9만 호 대비 +44%",
+          "values": [
+            39000,
+            44
+          ],
+          "status": "HOLD",
+          "basis": "R04 §3, §5: 전년 대비 증가율 HOLD"
+        },
+        {
+          "id": "C03-C5",
+          "text": "분양 지역별 경기 2.7만·인천 5천·서울 3천",
+          "values": [
+            27000,
+            5000,
+            3000
+          ],
+          "status": "HOLD",
+          "basis": "R04 §3, §5: 지역별 상세표 HOLD"
+        },
+        {
+          "id": "C03-C6",
+          "text": "공공임대 조기 모집 1년 전→2년 6개월 전, 수도권 9천 호",
+          "values": [
+            1,
+            6,
+            9000
+          ],
+          "status": "HOLD",
+          "basis": "R04 §5: 조기 모집 상세 조건 HOLD"
+        }
+      ],
+      "caveats": [
+        "실제 입주 완료 물량 아님 (R04 §5)"
+      ],
+      "approval": {
+        "publishAllowed": false,
+        "approvedBy": null,
+        "approvedAt": null,
+        "dataSha256": null,
+        "note": "R04 §5: PUBLISH_ALLOWED false"
+      }
+    }
+  }
+}

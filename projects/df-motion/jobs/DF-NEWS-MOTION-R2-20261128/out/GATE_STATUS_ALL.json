@@ -1,0 +1,162 @@
+{
+  "VIDEO_01": {
+    "status": "HOLD",
+    "reasons": [
+      "verification.status=UNVERIFIED (VERIFIED 필요, 단독으로는 불충분)",
+      "PASS 근거 없는 수치 19건 (HOLD claim: A01-C5, A01-C6, A01-C7, A01-C8)",
+      "공개 승인(publishAllowed) 없음",
+      "사람 승인자(approvedBy) 없음 또는 에이전트 이름"
+    ],
+    "uncovered": [
+      "hook.title=350000",
+      "scenes.2.items.0.before=1220000",
+      "scenes.2.items.0.after=870000",
+      "scenes.2.items.0.delta=350000",
+      "scenes.2.items.1.before=1690000",
+      "scenes.2.items.1.after=1220000",
+      "scenes.2.items.1.delta=470000",
+      "scenes.2.items.2.before=160000",
+      "scenes.2.items.2.after=0",
+      "scenes.2.items.2.delta=160000",
+      "scenes.4.callout=1220000",
+      "scenes.4.callout=870000",
+      "scenes.4.callout=160000",
+      "scenes.4.callout=0",
+      "thumbnails.0.bigText=350000",
+      "thumbnails.0.sub=1220000",
+      "thumbnails.0.sub=870000",
+      "thumbnails.1.bigText=470000",
+      "thumbnails.1.sub=3"
+    ]
+  },
+  "VIDEO_02": {
+    "status": "HOLD",
+    "reasons": [
+      "verification.status=UNVERIFIED (VERIFIED 필요, 단독으로는 불충분)",
+      "출처 URL이 원장의 공식 원문 목록에 없음: https://www.imaeil.com/page/view/2026112721100965663",
+      "이용조건 HOLD: R04 §5 GPT: 개별 이용허락 문구 미확인",
+      "공개 승인(publishAllowed) 없음",
+      "사람 승인자(approvedBy) 없음 또는 에이전트 이름"
+    ],
+    "uncovered": []
+  },
+  "VIDEO_03": {
+    "status": "HOLD",
+    "reasons": [
+      "verification.status=UNVERIFIED (VERIFIED 필요, 단독으로는 불충분)",
+      "PASS 근거 없는 수치 12건 (HOLD claim: C03-C4, C03-C5, C03-C6)",
+      "공개 승인(publishAllowed) 없음",
+      "사람 승인자(approvedBy) 없음 또는 에이전트 이름"
+    ],
+    "uncovered": [
+      "scenes.1.caption.0=39000",
+      "scenes.1.caption.0=44",
+      "scenes.2.items.0=27000",
+      "scenes.2.items.1=5000",
+      "scenes.2.items.2=3000",
+      "scenes.3.items.0.before=39000",
+      "scenes.3.items.0.delta=16999.999999999996",
+      "scenes.4.kicker=9000",
+      "scenes.4.lines.0=1",
+      "scenes.4.lines.1=6",
+      "scenes.5.callout=6",
+      "thumbnails.1.bigText=44"
+    ]
+  },
+  "VIDEO_01_STYLE_A": {
+    "status": "HOLD",
+    "reasons": [
+      "verification.status=UNVERIFIED (VERIFIED 필요, 단독으로는 불충분)",
+      "PASS 근거 없는 수치 18건 (HOLD claim: A01-C5, A01-C6, A01-C7, A01-C8)",
+      "공개 승인(publishAllowed) 없음",
+      "사람 승인자(approvedBy) 없음 또는 에이전트 이름"
+    ],
+    "uncovered": [
+      "scenes.2.items.0.before=1220000",
+      "scenes.2.items.0.after=870000",
+      "scenes.2.items.0.delta=350000",
+      "scenes.2.items.1.before=1690000",
+      "scenes.2.items.1.after=1220000",
+      "scenes.2.items.1.delta=470000",
+      "scenes.2.items.2.before=160000",
+      "scenes.2.items.2.after=0",
+      "scenes.2.items.2.delta=160000",
+      "scenes.4.callout=1220000",
+      "scenes.4.callout=870000",
+      "scenes.4.callout=160000",
+      "scenes.4.callout=0",
+      "thumbnails.0.bigText=350000",
+      "thumbnails.0.sub=1220000",
+      "thumbnails.0.sub=870000",
+      "thumbnails.1.bigText=470000",
+      "thumbnails.1.sub=3"
+    ]
+  },
+  "VIDEO_01_STYLE_B": {
+    "status": "HOLD",
+    "reasons": [
+      "verification.status=UNVERIFIED (VERIFIED 필요, 단독으로는 불충분)",
+      "PASS 근거 없는 수치 19건 (HOLD claim: A01-C5, A01-C6, A01-C7, A01-C8)",
+      "공개 승인(publishAllowed) 없음",
+      "사람 승인자(approvedBy) 없음 또는 에이전트 이름"
+    ],
+    "uncovered": [
+      "hook.sticker=350000",
+      "scenes.2.items.0.before=1220000",
+      "scenes.2.items.0.after=870000",
+      "scenes.2.items.0.delta=350000",
+      "scenes.2.items.1.before=1690000",
+      "scenes.2.items.1.after=1220000",
+      "scenes.2.items.1.delta=470000",
+      "scenes.2.items.2.before=160000",
+      "scenes.2.items.2.after=0",
+      "scenes.2.items.2.delta=160000",
+      "scenes.4.callout=1220000",
+      "scenes.4.callout=870000",
+      "scenes.4.callout=160000",
+      "scenes.4.callout=0",
+      "thumbnails.0.bigText=350000",
+      "thumbnails.0.sub=1220000",
+      "thumbnails.0.sub=870000",
+      "thumbnails.1.bigText=470000",
+      "thumbnails.1.sub=3"
+    ]
+  },
+  "VIDEO_01_STYLE_C": {
+    "status": "HOLD",
+    "reasons": [
+      "verification.status=UNVERIFIED (VERIFIED 필요, 단독으로는 불충분)",
+      "PASS 근거 없는 수치 26건 (HOLD claim: A01-C5, A01-C6, A01-C7, A01-C8)",
+      "공개 승인(publishAllowed) 없음",
+      "사람 승인자(approvedBy) 없음 또는 에이전트 이름"
+    ],
+    "uncovered": [
+      "hook.title=350000",
+      "scenes.2.items.0.before=1220000",
+      "scenes.2.items.0.after=870000",
+      "scenes.2.items.0.delta=350000",
+      "scenes.2.items.1.before=1690000",
+      "scenes.2.items.1.after=1220000",
+      "scenes.2.items.1.delta=470000",
+      "scenes.2.items.2.before=160000",
+      "scenes.2.items.2.after=0",
+      "scenes.2.items.2.delta=160000",
+      "scenes.4.callout=1220000",
+      "scenes.4.callout=870000",
+      "scenes.4.callout=160000",
+      "scenes.4.callout=0",
+      "thumbnails.0.bigText=350000",
+      "thumbnails.0.sub=1220000",
+      "thumbnails.0.sub=870000",
+      "thumbnails.1.bigText=470000",
+      "thumbnails.1.sub=3",
+      "narration.0=350000",
+      "narration.2=1220000",
+      "narration.2=870000",
+      "narration.2=1690000",
+      "narration.2=1220000",
+      "narration.2=160000",
+      "narration.2=0"
+    ]
+  }
+}

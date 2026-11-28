@@ -103,6 +103,10 @@
           "type": "number",
           "minimum": 2,
           "maximum": 5
+        },
+        "sticker": {
+          "type": "string",
+          "maxLength": 16
         }
       }
     },
@@ -235,6 +239,15 @@
           "minimum": 0.5,
           "maximum": 2,
           "description": "Animation speed inside scenes (scene lengths unchanged)."
+        },
+        "preset": {
+          "enum": [
+            "default",
+            "broadcast",
+            "savings",
+            "shorts"
+          ],
+          "description": "R2 style presets. Omitted/default = GOLDEN R1 renderer."
         }
       }
     },
@@ -574,6 +587,119 @@
           }
         }
       }
+    },
+    "disclaimer": {
+      "type": "string",
+      "maxLength": 60,
+      "description": "On-screen qualifier (e.g. 사례 기준 금액)."
+    },
+    "captions": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "enabled"
+      ],
+      "properties": {
+        "enabled": {
+          "type": "boolean"
+        }
+      }
+    },
+    "narration": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "enabled",
+        "segments"
+      ],
+      "description": "Optional voice-over. audio.src is a public/-relative local file (recorded or approved TTS). No network/paid TTS is called by the renderer.",
+      "properties": {
+        "enabled": {
+          "type": "boolean"
+        },
+        "audio": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "src"
+          ],
+          "properties": {
+            "src": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_./-]+$"
+            },
+            "volume": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            }
+          }
+        },
+        "segments": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "scene",
+              "text"
+            ],
+            "properties": {
+              "scene": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "text": {
+                "type": "string",
+                "maxLength": 80
+              }
+            }
+          }
+        },
+        "wordTimings": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "start",
+              "end",
+              "text"
+            ],
+            "properties": {
+              "start": {
+                "type": "number"
+              },
+              "end": {
+                "type": "number"
+              },
+              "text": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "tts": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "engine"
+          ],
+          "properties": {
+            "engine": {
+              "enum": [
+                "none",
+                "file",
+                "local"
+              ]
+            },
+            "approvedPaidApi": {
+              "const": false
+            }
+          }
+        }
+      }
     }
-  }
+  },
+  "description": "One job JSON -> video + card news + thumbnails. NOTE: there is deliberately no `release` property: only scripts/news.mjs --release can inject it after the approval-ledger gate passes."
 }

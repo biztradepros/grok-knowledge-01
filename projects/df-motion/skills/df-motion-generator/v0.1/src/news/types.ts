@@ -47,7 +47,7 @@ export type NewsJob = {
   video_id: string;
   version: string;
   format: {width: number; height: number; fps: number; durationSec: number};
-  hook: {title: string; subtitle?: string; kicker?: string; durationSec: number; highlight?: string[]};
+  hook: {title: string; subtitle?: string; kicker?: string; durationSec: number; highlight?: string[]; sticker?: string};
   source: {
     sourceId: string;
     org: string;
@@ -58,13 +58,36 @@ export type NewsJob = {
     badge?: string; // top-left label, default `${org} 발표`
   };
   verification: {status: 'VERIFIED' | 'UNVERIFIED'; note?: string; checkedAt?: string};
-  style: {palette: Palette; fontScale: number; titleSize: number; speed: number};
+  style: {palette: Palette; fontScale: number; titleSize: number; speed: number; preset?: Preset};
+  /** Small on-screen qualifier, e.g. "보건복지부 제시 사례 기준 · 개인별 부담은 다를 수 있음" */
+  disclaimer?: string;
+  /** Optional voice-over. Without `audio` nothing is played; segments still drive captions. */
+  narration?: Narration;
+  /** Burned-in subtitles synced to narration segments (or to wordTimings when provided). */
+  captions?: {enabled: boolean};
   scenes: Scene[];
   card: {width: number; height: number; scenes: number[]};
   thumbnails: Array<{id: string; layout: 'number' | 'compare'; title: string; bigText: string; sub?: string}>;
 };
 
-export const isDraft = (job: NewsJob) => job.verification.status !== 'VERIFIED';
+export type Preset = 'default' | 'broadcast' | 'savings' | 'shorts';
+
+export type Narration = {
+  enabled: boolean;
+  /** public/-relative audio file (recorded voice or an approved TTS output). Never fetched from the network. */
+  audio?: {src: string; volume?: number};
+  /** One text segment per scene index; captions split each into <=14-char lines timed across the scene. */
+  segments: Array<{scene: number; text: string}>;
+  /** Optional precise timings (e.g. local faster-whisper output), seconds from video start. Overrides segment timing. */
+  wordTimings?: Array<{start: number; end: number; text: string}>;
+  tts?: {engine: 'none' | 'file' | 'local'; approvedPaidApi?: false};
+};
+
+/**
+ * Watermark decision. `release` is injected ONLY by scripts/news.mjs after the verification gate
+ * (ledger + evidence + per-number coverage) passes. verification.status alone never removes it.
+ */
+export const isDraft = (job: NewsJob & {release?: {approved: boolean}}) => !(job.release && job.release.approved === true);
 export const fmtDate = (d: string) => d.replace(/-/g, '.');
 
 /** Seconds per scene, hook first. The last scene absorbs any rounding so the total equals format.durationSec. */

@@ -98,6 +98,16 @@ node scripts/news.mjs --job <job.json> --set hook.title="새 제목"  # 한 항�
   - `countUp`이 목표값에 1 못 미쳐 멈추던 문제: `Easing.out(exp)`가 끝점에서 0.999까지만 간다. 앞서 커밋한 v0.1 `out/sample_01_metric_counter.mp4`는 원본 보존을 위해 다시 렌더하지 않았고, 245%가 아닌 244%로 끝난다.
   - 한 글자 단위가 줄 끝에 고아로 남던 줄바꿈 문제("35만 / 원")
 
+## News R2 추가 (2026-11-28)
+- **스타일 프리셋**: `style.preset`은 broadcast / savings / shorts 중 하나다(`src/news/styled.tsx`). 프리셋이 없으면 R1 렌더러를 그대로 쓴다.
+- **내레이션·자막(선택)**: `narration`(로컬 오디오 파일만, 유료 TTS는 스키마상 불가)과 `captions.enabled`.
+- **검증 승인 분리**
+  - 워터마크 제거는 `--release`와 `scripts/lib/gate.mjs` 통과로만 가능하다. 원장은 `projects/df-motion/verification/approval_ledger.json`이다.
+  - 게이트는 화면의 모든 숫자를 PASS claim으로 확인하고, 사람 승인과 내용 해시를 대조한다.
+  - 승인은 `scripts/approve.mjs`로만 기록하며, 대화형 터미널에서 사람이 실행해야 한다.
+  - `verification.status`만 바꿔서는 워터마크가 빠지지 않는다.
+- 작업 예시: `projects/df-motion/jobs/DF-NEWS-MOTION-R2-20261128/README.md`
+
 ## Not in v0.1 (spec R01 §1.1–1.2 → v0.2 backlog)
 - Rule 1 Audio-First: 나레이션 → 로컬 faster-whisper 단어 타임스탬프 → `durationInFrames` 자동 결정, 큐 기반 등장
 - FFmpeg 후처리: silenceremove, -14 LUFS 정규화, `-c copy` 병합, Time Map(원본→컷 타임스탬프)

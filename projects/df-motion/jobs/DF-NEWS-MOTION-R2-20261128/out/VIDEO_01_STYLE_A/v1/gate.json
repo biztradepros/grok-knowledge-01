@@ -1,0 +1,107 @@
+{
+  "status": "HOLD",
+  "approved": false,
+  "reasons": [
+    "verification.status=UNVERIFIED (VERIFIED 필요, 단독으로는 불충분)",
+    "PASS 근거 없는 수치 19건 (HOLD claim: A01-C5, A01-C6, A01-C7)",
+    "공개 승인(publishAllowed) 없음",
+    "사람 승인자(approvedBy) 없음 또는 에이전트 이름"
+  ],
+  "uncovered": [
+    {
+      "where": "scenes.2.afterLabel",
+      "value": 2027.1
+    },
+    {
+      "where": "scenes.2.items.0.before",
+      "value": 1220000
+    },
+    {
+      "where": "scenes.2.items.0.after",
+      "value": 870000
+    },
+    {
+      "where": "scenes.2.items.0.delta",
+      "value": 350000,
+      "derivedFrom": [
+        1220000,
+        870000
+      ]
+    },
+    {
+      "where": "scenes.2.items.1.before",
+      "value": 1690000
+    },
+    {
+      "where": "scenes.2.items.1.after",
+      "value": 1220000
+    },
+    {
+      "where": "scenes.2.items.1.delta",
+      "value": 470000,
+      "derivedFrom": [
+        1690000,
+        1220000
+      ]
+    },
+    {
+      "where": "scenes.2.items.2.before",
+      "value": 160000
+    },
+    {
+      "where": "scenes.2.items.2.after",
+      "value": 0
+    },
+    {
+      "where": "scenes.2.items.2.delta",
+      "value": 160000,
+      "derivedFrom": [
+        160000,
+        0
+      ]
+    },
+    {
+      "where": "scenes.4.callout",
+      "value": 1220000
+    },
+    {
+      "where": "scenes.4.callout",
+      "value": 870000
+    },
+    {
+      "where": "scenes.4.callout",
+      "value": 160000
+    },
+    {
+      "where": "scenes.4.callout",
+      "value": 0
+    },
+    {
+      "where": "thumbnails.0.bigText",
+      "value": 350000
+    },
+    {
+      "where": "thumbnails.0.sub",
+      "value": 1220000
+    },
+    {
+      "where": "thumbnails.0.sub",
+      "value": 870000
+    },
+    {
+      "where": "thumbnails.1.bigText",
+      "value": 470000
+    },
+    {
+      "where": "thumbnails.1.sub",
+      "value": 3
+    }
+  ],
+  "holdClaimsUsed": [
+    "A01-C5",
+    "A01-C6",
+    "A01-C7"
+  ],
+  "dataSha256": "49dba3a5f6e16b86eb02db19b648a1300d09915ef66ad0afcc76009f341a8325",
+  "ledger": "../../../../../verification/approval_ledger.json"
+}

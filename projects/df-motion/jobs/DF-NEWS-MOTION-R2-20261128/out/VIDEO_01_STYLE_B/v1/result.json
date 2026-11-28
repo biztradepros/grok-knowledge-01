@@ -1,0 +1,57 @@
+{
+  "job_id": "DF-NEWS-MOTION-R2-20261128",
+  "video_id": "VIDEO_01_STYLE_B",
+  "version": "v1",
+  "verification": "UNVERIFIED",
+  "gate": {
+    "status": "HOLD",
+    "approved": false,
+    "reasons": [
+      "verification.status=UNVERIFIED (VERIFIED 필요, 단독으로는 불충분)",
+      "PASS 근거 없는 수치 20건 (HOLD claim: A01-C5, A01-C6, A01-C7)",
+      "공개 승인(publishAllowed) 없음",
+      "사람 승인자(approvedBy) 없음 또는 에이전트 이름"
+    ]
+  },
+  "public": false,
+  "audio_streams": 0,
+  "source": {
+    "sourceId": "NEWS-A-20261128-01",
+    "org": "보건복지부",
+    "channel": "대한민국 정책브리핑",
+    "publishedAt": "2026-11-27",
+    "url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156791229",
+    "license": "공공누리 제1유형"
+  },
+  "files": {
+    "video": "VIDEO_01_STYLE_B_v1.mp4",
+    "cards": [
+      "VIDEO_01_STYLE_B_v1_card_01.png",
+      "VIDEO_01_STYLE_B_v1_card_02.png",
+      "VIDEO_01_STYLE_B_v1_card_03.png",
+      "VIDEO_01_STYLE_B_v1_card_04.png",
+      "VIDEO_01_STYLE_B_v1_card_05.png"
+    ],
+    "thumbnails": [],
+    "input": "input.json"
+  },
+  "timings_sec": {
+    "bundle_sec": 1.6,
+    "video_render_sec": 35,
+    "cards_render_sec": 2.9
+  },
+  "ffprobe": {
+    "file": "/home/user/grok-knowledge-01/projects/df-motion/jobs/DF-NEWS-MOTION-R2-20261128/out/VIDEO_01_STYLE_B/v1/VIDEO_01_STYLE_B_v1.mp4",
+    "codec": "h264",
+    "profile": "High",
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "pix_fmt": "yuv420p",
+    "frames": 900,
+    "duration_sec": 30,
+    "size_mb": 2.08,
+    "status": "PASS",
+    "errors": []
+  }
+}

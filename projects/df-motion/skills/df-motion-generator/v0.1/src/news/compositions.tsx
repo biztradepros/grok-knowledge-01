@@ -5,13 +5,16 @@ import {hexA} from '../lib/motion';
 import {Background, DraftWatermark, Progress, SourceFooter, TopBar} from './chrome';
 import {CompareBarsView, KineticLines, SceneView} from './scenes';
 import {NewsJob, sceneFrames} from './types';
+import {isStyled, StyledCard, StyledVideo} from './styled';
 
 const Stage: React.FC<{top: number; bottom: number; children: React.ReactNode}> = ({top, bottom, children}) => (
   <div style={{position: 'absolute', left: 0, right: 0, top, bottom}}>{children}</div>
 );
 
 /** 30s 9:16 news video: hook (replaceable title) → data scenes → summary, source/date always on screen. */
-export const NewsVideo: React.FC<{job: NewsJob}> = ({job}) => {
+export const NewsVideo: React.FC<{job: NewsJob}> = ({job}) => (isStyled(job) ? <StyledVideo job={job} /> : <NewsVideoR1 job={job} />);
+
+const NewsVideoR1: React.FC<{job: NewsJob}> = ({job}) => {
   const frame = useCurrentFrame();
   const {durationInFrames} = useVideoConfig();
   const frames = sceneFrames(job);
@@ -34,7 +37,10 @@ export const NewsVideo: React.FC<{job: NewsJob}> = ({job}) => {
 };
 
 /** Card news page = one scene at its settled frame, same JSON, 4:5 by default. */
-export const NewsCard: React.FC<{job: NewsJob; index: number}> = ({job, index}) => {
+export const NewsCard: React.FC<{job: NewsJob; index: number}> = ({job, index}) =>
+  isStyled(job) ? <StyledCard job={job} index={index} /> : <NewsCardR1 job={job} index={index} />;
+
+const NewsCardR1: React.FC<{job: NewsJob; index: number}> = ({job, index}) => {
   const frames = sceneFrames(job);
   const si = job.card.scenes[index] ?? 0;
   const dz = 0.8;
