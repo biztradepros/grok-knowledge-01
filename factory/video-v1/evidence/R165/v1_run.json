@@ -1,0 +1,67 @@
+{
+  "factory": "VIDEO FACTORY V1",
+  "skill_revision": 5,
+  "synthetic_only": true,
+  "tests": [
+    {
+      "suite": "skills/winter-padding-motion-card/tests",
+      "ok": true,
+      "summary": "45 passed in 98.71s (0:01:38)",
+      "sec": 99.1
+    },
+    {
+      "suite": "library/motion-skills/tests",
+      "ok": true,
+      "summary": "16 passed in 0.36s",
+      "sec": 0.8
+    },
+    {
+      "suite": "factory/video-v1/tests",
+      "ok": true,
+      "summary": "10 passed in 2.24s",
+      "sec": 2.8
+    }
+  ],
+  "library_validate": {
+    "cards": 16,
+    "errors": [],
+    "by_status": {
+      "DISCOVERED": 7,
+      "EVALUATED": 1,
+      "HOLD_SOURCE": 2,
+      "SOURCE_CHECKED": 6
+    }
+  },
+  "recipe_matrix": {
+    "cases": 18,
+    "pass": 18,
+    "wall_sec": 58.66,
+    "production_ready_any": false,
+    "decoded_hold_mae_max": 1.2774,
+    "ok": true,
+    "sec": 59.3
+  },
+  "v03_regression": {
+    "4s30_B_short": {
+      "video_sha256": "89f325462f03c64145d04d35e9a83200db3e5125844018c3292fc53f5c112c29",
+      "equals_r162": true
+    },
+    "3s24_C_long": {
+      "video_sha256": "8ff191751aa14009b1ec529325986e9b2ae6cfcae6020c1ed36037f3287e08a6",
+      "equals_r162": true
+    }
+  },
+  "delivery": {
+    "zip": "DF-NEX-VIDEO-FACTORY-V1-R165-20261208_R163-NATIVE-B1_RESULT.zip",
+    "zip_sha256": "24ea9bf9eb5858b6b432a3186b4a5decc2f6b11fef07eee50f06d792a668a2f0",
+    "zip_bytes": 976115,
+    "mp4": {
+      "editorial_mask": "3d2841651d1018f742fdda3dc7964ade0ee0a5f72d7c4fda3b63f9f18a7895df",
+      "spotlight_sweep": "f301e93b4f3bdb814c0118cd925fec8490a8024d090ce3578d9036d84a1ee69d",
+      "runway_cutout": "36a1898de250ed70232130354e274dcd6f84aa61d3f7fc70dfb56be00787f3a3"
+    }
+  },
+  "wall_sec": 181.0,
+  "cost": "local CPU only; no paid call, no install, no upload",
+  "ok": true
+}

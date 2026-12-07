@@ -1,9 +1,9 @@
 ---
 name: winter-padding-motion-card
 description: 3~5초 무음 세로(1080x1920) 상품 모션 카드를 만든다. 여성 겨울 패딩처럼 실제 상품 사진 1장, 상품명, 가격을 받아 정적 시안 A/B/C를 먼저 내고, 사람이 시안 하나를 승인한 뒤에만 MP4를 렌더한다. "패딩 모션 카드", "상품 모션 카드", "쇼핑 숏폼 카드", "SHOPPING V1 카드"를 요청받으면 쓴다.
-version: 0.4.0
-job: DF-NEX-GEMINI-RADAR-SKILL-R163-20261208 / NATIVE-B1 (계보 R159-B → R162 V0.3)
-status: REV4 — 고급 모션 레시피 3종 추가, 기본 V0.3 보존. GPT/Codex 독립 검증 대기, 운영 HOLD
+version: 0.5.0
+job: DF-NEX-VIDEO-FACTORY-V1-R165-20261208 / R163-NATIVE-B1 (계보 R159-B → R162 V0.3 → R163 레시피)
+status: REV5 — VIDEO FACTORY V1 고정 후보. 합성 소재만. GPT/Codex 독립 검증 대기, 운영 HOLD
 ---
 
 # 겨울 패딩 모션 카드
@@ -70,6 +70,9 @@ status: REV4 — 고급 모션 레시피 3종 추가, 기본 V0.3 보존. GPT/Co
 - 원안은 Gemini NATIVE-A1 `RESULT.json` 의 DESIGN_PROPOSAL 이다. 이 구현은 그 제안을 Pillow/FFmpeg 로 직접 만든 것이고, 관리형 디자인 초안이 아니다(`execution.runner: native-claude-code`).
 
 ## 지키는 규칙
+- **합성 소재는 production 불가 (R165)**: `approval_kind: production` 은 입력에 `rights_ref`(실제 소재 권리 증빙 위치)가 있고, 사진이 저장소의 고정 합성 그림(sha256 e0d4b379…)이 아닐 때만 통과한다. 아니면 렌더하지 않는다. test 승인은 그대로 가능하고 `production_ready` 는 항상 false.
+- **디코드 허용오차 (R165)**: 인코딩한 영상에서 90% QA 프레임(정지 구간)을 다시 꺼내 승인 시안과 평균 절대 오차(0~255)를 잰다. 2.0 이하여야 `decoded_hold_matches_draft` PASS. 값은 영수증 `decoded_hold_mae`.
+- 승인 결합: job/task 는 직접, attempt 는 입력 해시(입력 전체)를 통해 묶인다.
 - **실제 상품 유지**: 사진은 크기·위치만 바꾼다. 색 보정, 자르기, 필터, 생성형 수정 금지. 글·배지가 상품 영역을 덮지 않는다(`product_unobstructed`).
 - **9:16 안전영역**: 글 상자는 x 88~992, y 248~1552 안. 위 248px(12.9%)·아래 368px(19.2%)는 숏폼 UI 자리(C07 iart-ai 원칙, R45/R47 의 330px 보다 넓힘).
 - **글자 검사**: 렌더 전에 폰트가 모든 글자를 그리는지 본다. 빠진 글자가 있으면 FAIL.
@@ -80,7 +83,7 @@ status: REV4 — 고급 모션 레시피 3종 추가, 기본 V0.3 보존. GPT/Co
 `OUTPUT_SCHEMA.json`. `execution.runner` 는 `native-claude-code` / `managed-claude` 로 구분하고, 모르면 `run_id: UNKNOWN`. 환경변수 `DF_RUNNER`, `DF_RUN_ID` 로 넘긴다.
 
 ## 검사
-`python3 -m pytest -q tests` — 41건 = 기존 25건 + R163 16건(레시피 스프링 넘침 0·원안 값 넘침 확인, 기본 경로 = V0.3, 레시피별 시안 PASS·70% 정지, 상품 픽셀 이동·변색 없음, 긴 이름 A/B/C, 레시피 변경 시 승인 무효, 모르는 레시피 거부, 움직이는 구간 모든 프레임 그리기). 기존 25건 내역: rev1 7건 + rev2 11건(잘못된 승인 4종, 입력 변경 후 승인 무효, 스프링 공식값, 타임라인, 3s/24·5s/30 정지구간, 배경만 움직임, 프레임 순수성) + V0.3 7건(잘못된 approval_kind 1건, 긴 이름 C 줄바꿈·사진 영역 불변, 못 넣는 이름은 FAIL, 격자·안전영역 비율, 프리미엄 스프링 넘침 없음·단조, test 승인은 production_ready 아님, production 승인은 사람만).
+`python3 -m pytest -q tests` — 45건 = 기존 25건 + R163 16건 + R165 4건(합성 소재 production 거부 3종, 디코드 허용오차·소재 기록) — R163 16건(레시피 스프링 넘침 0·원안 값 넘침 확인, 기본 경로 = V0.3, 레시피별 시안 PASS·70% 정지, 상품 픽셀 이동·변색 없음, 긴 이름 A/B/C, 레시피 변경 시 승인 무효, 모르는 레시피 거부, 움직이는 구간 모든 프레임 그리기). 기존 25건 내역: rev1 7건 + rev2 11건(잘못된 승인 4종, 입력 변경 후 승인 무효, 스프링 공식값, 타임라인, 3s/24·5s/30 정지구간, 배경만 움직임, 프레임 순수성) + V0.3 7건(잘못된 approval_kind 1건, 긴 이름 C 줄바꿈·사진 영역 불변, 못 넣는 이름은 FAIL, 격자·안전영역 비율, 프리미엄 스프링 넘침 없음·단조, test 승인은 production_ready 아님, production 승인은 사람만).
 
 병렬 생산검증: `python3 scripts/verify_matrix.py INPUT.json OUT/ REPORT.json SHEET.png` — {3s/24, 4s/30, 5s/30} × {A,B,C} × {짧은 이름, 긴 이름} 18건을 프로세스 병렬로 렌더한다. 승인은 모두 `approval_kind: "test"`, `approver_type: "machine"` 이라 `production_ready` 는 항상 false. 증거는 `evidence/R162/`.
 
@@ -96,3 +99,6 @@ R163 레시피 검증: `... verify_matrix.py INPUT.json OUT/ REPORT.json SHEET.p
 - 기본 폰트는 컨테이너 시스템 폰트다. 운영은 OFL 한글 폰트 경로를 넘긴다.
 - 실제 상품 사진·사람 승인으로 돌린 적은 없다. 샘플은 합성 그림과 테스트용 승인이다.
 - 레시피의 구간 비율·빛 세기·액자 간격은 이 저장소의 구현값이며 원안 수치를 그대로 옮긴 것이 아니다. 사람 눈 검수(시안 3종 비교)는 아직 없다.
+
+## VIDEO FACTORY V1 (R165)
+이 Skill 은 `factory/video-v1/` 공장의 S04~S09 를 맡는다. 실행 전 판정은 `factory/video-v1/gate.py`, 전체 재현은 `factory/video-v1/reproduce.py`.

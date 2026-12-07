@@ -82,9 +82,22 @@ def test_render_blocked_on_stale_draft_hash(job, tmp_path):
 
 
 @pytest.mark.skipif(not shutil.which("ffmpeg"), reason="ffmpeg missing")
+def as_real_material(data, tmp_path):
+    """Stand-in for a rights-cleared product photo: not the fixture bytes, with a rights_ref.
+    (Still synthetic in fact; only the gate path is exercised.)"""
+    from PIL import Image
+    im = Image.open(data["product"]["photo_path"]).convert("RGBA")
+    im.putpixel((0, 0), (1, 2, 3, 255))
+    p = tmp_path / "real.png"
+    im.save(p)
+    data["product"]["photo_path"] = str(p)
+    data["rights_ref"] = "test-only rights document id"
+    return data
+
+
 def test_render_after_approval_silent_4s(job, tmp_path):
     inp, out = job
-    data = render.load_input(inp)
+    data = as_real_material(render.load_input(inp), tmp_path)
     appr = approve(tmp_path, render.make_drafts(data, out), data, "B")
     res = render.render_video(data, out, appr)
     jsonschema.validate(res, OUT_SCHEMA)
@@ -382,3 +395,37 @@ def test_recipe_every_frame_draws(job, rec):
     for v in "ABC":
         for f in range(math.ceil(0.70 * (n - 1)) + 1):
             assert render.draw_frame(data, v, f, n).size == (1080, 1920)
+
+
+
+# ---------------------------------------------------------------- rev5 (R165 V1 gate)
+@pytest.mark.parametrize("real,rights,why", [
+    (False, True, "fixture bytes with a rights_ref"),
+    (True, False, "real-looking photo without rights_ref"),
+    (False, False, "fixture without anything"),
+])
+def test_production_refused_without_real_material(job, tmp_path, real, rights, why):
+    inp, out = job
+    data = render.load_input(inp)
+    if real:
+        data = as_real_material(data, tmp_path)
+    if rights:
+        data["rights_ref"] = "doc"
+    elif "rights_ref" in data:
+        del data["rights_ref"]
+    appr = approve(tmp_path, render.make_drafts(data, out), data, "B")      # human, production kind
+    res = render.render_video(data, out, appr)
+    assert res["status"] == "WAIT_HUMAN_GATE" and res["video"] is None, why
+
+
+@pytest.mark.skipif(not shutil.which("ffmpeg"), reason="ffmpeg missing")
+def test_decoded_hold_within_tolerance_and_material_recorded(job, tmp_path):
+    inp, out = job
+    data = _recipe(inp, "runway_cutout")
+    appr = approve(tmp_path, render.make_drafts(data, out), data, "C",
+                   approval_kind="test", approver="matrix-harness", approver_type="machine")
+    res = render.render_video(data, out, appr)
+    assert res["status"] == "PASS" and res["checks"]["decoded_hold_matches_draft"] == "PASS"
+    rc = json.loads((out / "qa_receipt.json").read_text(encoding="utf-8"))
+    assert 0 < rc["decoded_hold_mae"] <= render.DECODED_MAE_MAX            # lossy, but close
+    assert rc["material"]["fixture"] is True and rc["production_ready"] is False

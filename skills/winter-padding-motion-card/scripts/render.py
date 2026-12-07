@@ -39,12 +39,13 @@ import sys
 from functools import lru_cache
 from pathlib import Path
 
+import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import recipes  # noqa: E402  (R163 recipes; v03 default never touches it)
 
-REVISION = 4
+REVISION = 5
 RECIPE_DEFAULT = "v03"   # V0.3 motion; R163 recipes live in scripts/recipes.py
 W, H = 1080, 1920
 # 9:16 title-safe zone (C07 shot-composition: top 12-14 %, bottom 18-20 %, sides ~6 %), widened
@@ -63,6 +64,10 @@ TEXT_ENTRY_SEC = 0.5          # Premium personality: 350-600 ms per entrance (C0
 PRODUCT_SCALE_FROM, PRODUCT_TRAVEL = 0.96, 24   # Premium intensity budget: scale 0.96->1.0, travel <= 24 px
 NAME_MAX_LINES, LINE_GAP = 2, 1.25
 AI_NAMES = re.compile(r"claude|gpt|gemini|grok|copilot|bot|auto|agent|ai\b", re.I)
+# R165 S09: synthetic material can never become a production render. The bundled fixture is
+# deterministic (make_fixture.py writes the same bytes), so its hash identifies it.
+FIXTURE_SHA256 = {"e0d4b379aaa626a7bc84e3a2510aa76263c14ae5f1184adfa072291d51982295"}
+DECODED_MAE_MAX = 2.0     # mean abs error (0-255) of the decoded 90 % QA frame vs the approved still
 HERE = Path(__file__).resolve().parent.parent
 
 
@@ -495,6 +500,10 @@ def read_approval(path, data: dict, drafts: list[dict]) -> tuple[bool, str | Non
         return False, v, who, "unknown approval_kind"
     if kind == "production" and (a.get("approver_type") != "human" or AI_NAMES.search(str(who))):
         return False, v, who, "production approval is not declared by a human"
+    if kind == "production" and not data.get("rights_ref"):
+        return False, v, who, "production needs rights_ref (real material rights)"
+    if kind == "production" and sha256(Path(data["product"]["photo_path"])) in FIXTURE_SHA256:
+        return False, v, who, "production on fixture/synthetic material is refused"
     if a.get("job_id") != data["job_id"] or a.get("task_id") != data["task_id"]:
         return False, v, who, "approval is for another JOB/TASK"
     match = [d for d in drafts if d["variant"] == v]
@@ -575,6 +584,10 @@ def render_video(data: dict, out: Path, approval) -> dict:
         f = extract_frame(path, idx, fps, out / f"qa_frame_{idx:04d}.png")
         qa.append({"index": idx, "path": str(f), "sha256": sha256(f)})
     c["qa_frames_decoded"] = "PASS" if len(qa) == 3 else "FAIL"
+    # the 90 % frame sits in the frozen hold, so after H.264 it must still look like the approved still
+    dec = np.asarray(Image.open(qa[-1]["path"]).convert("RGB"), dtype=np.int16)
+    mae = float(np.abs(dec - np.asarray(Image.open(out / f"draft_{v}.png").convert("RGB"), dtype=np.int16)).mean())
+    c["decoded_hold_matches_draft"] = "PASS" if mae <= DECODED_MAE_MAX else "FAIL"
     c["production_approval"] = "PASS" if kind == "production" else "SKIP"   # test approvals never ship
     res["status"] = "PASS" if "FAIL" not in c.values() else "FAIL"
 
@@ -586,6 +599,10 @@ def render_video(data: dict, out: Path, approval) -> dict:
         "input_sha256": input_sha256(data),
         "preview_sha256": [d["sha256"] for d in res["drafts"] if d["variant"] == v][0],
         "frame_indices": [q["index"] for q in qa], "qa_frames": qa, "n_frames": n, "fps": fps,
+        "decoded_hold_mae": round(mae, 4), "decoded_mae_max": DECODED_MAE_MAX,
+        "material": {"rights_ref": data.get("rights_ref"),
+                     "photo_sha256": sha256(Path(data["product"]["photo_path"])),
+                     "fixture": sha256(Path(data["product"]["photo_path"])) in FIXTURE_SHA256},
         "recipe": data["motion"].get("recipe", RECIPE_DEFAULT),
         "timeline_start_duration_frames": {k: [round(x, 2) for x in w] for k, w in (
             timeline(n, fps, data["motion"]["stagger_sec"])

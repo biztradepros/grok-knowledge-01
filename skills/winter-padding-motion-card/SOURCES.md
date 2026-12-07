@@ -44,7 +44,15 @@ R159-A 페이지의 damping 100 예시값(0.947)은 문서 위젯 설정을 알 
 | NATIVE-A1 | Gemini `RESULT.json` (sha256 dc2678b46870341d488f3a1a37f512f8f1810650889e9010025a933feb19400a, 15,768 B) | — | 원문 파일 직접 읽음 | FASHION-R163-01/02/03 DESIGN_PROPOSAL, 3프레임 stagger, 노트북 spring(14,120). 노트북(DF MOTION SKILL LAB, DF MOTION LAB)은 Gemini 쪽 읽기 전용, Claude 는 직접 열지 않음 → 노트북 내용은 **중계** |
 | G02 | https://github.com/Vincentwei1021/video-shotcraft | **Apache-2.0** (코드·문서). head **4f563b9**(4f563b92a0faa6d401ed67249c369609cc304c60), 154 commits | 원문 읽음 | 원리만. 실행 런타임 Remotion 은 별도 라이선스(일정 규모 이상 회사 유료), 효과음은 Freesound 파일별 CC → 코드·음원 미반영 |
 | G03 | https://github.com/greensock/gsap-skills | **MIT**. head **aed9cfd**, 24 commits | 원문 읽음 | 원리만: 마스크 등장, stagger, ease-out cubic. GSAP 런타임 미설치 |
-| C01 | https://github.com/Vincentwei1021/mg-styles-15 | MIT(폰트 제외) | head **3d7fcf7**(3d7fcf76ecfb6aabd5f7f8d07f7a6f9324278f1e, merge PR #16), 37 commits | **불일치 기록**: Gemini 는 96dbd78 로 보고. 이 저장소는 직접 확인값 3d7fcf7 을 쓴다 |
+| C01 | https://github.com/Vincentwei1021/mg-styles-15 | MIT(폰트 제외) | 고정 **96dbd78**(96dbd78980df351f416f2940513c3cb32dfff504, merge PR #15, README 갱신) = Gemini A1 원본, Claude 존재 확인(R165). head 는 다음 merge 3d7fcf7(PR #16) | R163 에서 '불일치'로 적었으나 **정정**: 서로 다른 시점일 뿐 오류 아님. 고정은 원본 96dbd78 유지 |
 | YT | YouTube Aeu_p6nHvFk (Gemini 보고) | — | Claude 미시청 | 연구 작업 흐름 참고자료로 보고됨. 모션 코드 아님 → 반영 없음 |
 
 안전영역: 원안 SKILL_BRIEF 는 x 90~990 / y 250~1590 을 적었다. 이 Skill 은 V0.3 의 x 88~992 / y 248~1552 를 유지한다(아래 여백이 더 넓어 더 엄격).
+
+## R165 추가 (접근일 2026-12-07, Firecrawl 로 공개 페이지 직접 읽음)
+
+| ID | 출처 | 라이선스 | 확인 | 반영 |
+|---|---|---|---|---|
+| R165 | Notion `DF-NEX-VIDEO-FACTORY-V1-R165-20261208` + Drive 발령 `..._NATIVE-B1_DISPATCH` | — | 직접 읽음 | V1 수락 조건: 고정 소재 production 차단, 디코드 허용오차, 10건 공장 관문, V1 고정 |
+| G04 | https://github.com/remotion-dev/skills (head 95b307d, 104 commits), issue #28 | **표시 없음**(LICENSE 파일·package.json license 없음) | 원문 읽음 | 기본 저작권 → HOLD_SOURCE, 복제·설치 금지. spring 공식은 공개 문서로 자체 구현했으므로 영향 없음 |
+| GPT gate | R165 페이지 'GPT gate prototype 10 cases'(JS 참고 판정) | — | 직접 읽음 | 판정 이름·기대값만 옮겨 실제 코드(render.py·route.py)에 연결한 `factory/video-v1/gate.py` 로 재구현 |

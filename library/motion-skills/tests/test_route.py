@@ -110,9 +110,17 @@ def test_r163_delta_g02_g03_checked_and_recipes_routable_for_draft():
     assert by["G02"]["status"] == by["G03"]["status"] == "SOURCE_CHECKED"
     assert (by["G02"]["license"]["spdx"], by["G03"]["license"]["spdx"]) == ("Apache-2.0", "MIT")
     assert by["G02"]["source"]["commit"] == "4f563b9" and by["G03"]["source"]["commit"] == "aed9cfd"
-    assert by["C01"]["source"]["commit"] == "3d7fcf7"            # direct check; Gemini said 96dbd78
+    assert by["C01"]["source"]["commit"] == "96dbd78"            # pinned original (A1); head 3d7fcf7 is one merge later
     for text, fn in [("룩북 에디토리얼 마스크", "editorial-mask"), ("스포트라이트 상품 영상", "spotlight-reveal"),
                      ("런웨이 컷아웃", "inset-cutout")]:
         assert fn in route.parse_intent(text)["functions"]
         res = route.route(text, mode="draft")
         assert "INT-WPMC" in json.dumps(res, ensure_ascii=False), text  # noqa
+
+
+def test_r165_g04_no_license_is_held_and_never_lent():
+    by = {c["id"]: c for c in route.load()["cards"]}
+    g04 = by["G04"]
+    assert g04["status"] == "HOLD_SOURCE" and g04["license"]["use"] == "none" and g04["source"]["commit"] == "95b307d"
+    for mode in ("research", "draft", "production"):
+        assert route.eligible(g04, mode)[0] is False

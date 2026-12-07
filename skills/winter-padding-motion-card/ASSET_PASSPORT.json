@@ -1,13 +1,13 @@
 {
   "asset_id": "PENDING (ROOM85 자산번호는 GPT/Codex 검증 통과 후 부여)",
   "name": "winter-padding-motion-card",
-  "version": "0.4.0",
-  "revision": 4,
-  "job_id": "DF-NEX-GEMINI-RADAR-SKILL-R163-20261208",
-  "task_id": "R163-B-CLAUDE / NATIVE-B1",
+  "version": "0.5.0",
+  "revision": 5,
+  "job_id": "DF-NEX-VIDEO-FACTORY-V1-R165-20261208",
+  "task_id": "R163-NATIVE-B1 (R165 인수, 재발송 없음)",
   "attempt": 1,
-  "status": "V0.4_READY_FOR_GPT_VERIFY",
-  "status_reason": "V0.3(718910e) 보존 위에 고급 모션 레시피 3종(editorial_mask, spotlight_sweep, runway_cutout) 추가. 기본 경로 바이트 동일, V0.3 대표 2건 영상 해시 R162 와 동일. 레시피 병렬검증 18/18 PASS(테스트 승인). 실제 승인 소재·사람 제작 승인 없음 → 운영 HOLD. ROOM85 자산번호는 GPT/Codex 검증 후.",
+  "status": "V1_SYNTHETIC_FROZEN_PENDING_INDEPENDENT_REPRO",
+  "status_reason": "rev4(23d5a68) 보존 위에 production 실소재 가드(rights_ref + fixture 거부)와 디코드 허용오차(MAE≤2.0) 추가. 레시피 3종 18/18 PASS, V0.3 대표 2건 R162 해시 동일. factory/video-v1 게이트·재현 스크립트와 함께 V1 합성 고정. 실제 소재·사람 승인·독립 재현 없음 → 운영 HOLD.",
   "producer": {
     "runner": "native-claude-code",
     "run_id": "UNKNOWN",
@@ -25,9 +25,9 @@
     "font": "시스템 폰트, 미포함",
     "external": "외부 코드 미포함. 규칙만 참고(SOURCES.md): C07·C01 MIT 원칙, G03 gsap-skills MIT 원리, G02 video-shotcraft Apache-2.0 원리(Remotion 런타임·Freesound 음원 미사용), C06 독점 → HOLD_SOURCE 로 미반영. remotion-dev/skills 라이선스 미확인"
   },
-  "human_gate": "렌더 전 승인 파일 필수(JOB/TASK, 시안, draft_sha256, input_sha256 일치). approval_kind production 은 사람만이며 production_ready 를 만든다. test 는 기계 가능, production_ready 항상 false.",
+  "human_gate": "렌더 전 승인 파일 필수(JOB/TASK, 시안, draft_sha256, input_sha256 일치). production 은 사람만, rights_ref 필수, fixture 소재 거부. test 는 기계 가능, production_ready 항상 false.",
   "verification": {
-    "tests": "pytest 41 passed (2026-12-07, rev4) = rev3 25 + R163 16",
+    "tests": "pytest 45 passed (rev5) + library 16 + factory gate 10 = 71 (2026-12-07)",
     "recipe_matrix": {
       "cases": 18,
       "pass": 18,
@@ -41,18 +41,38 @@
       "mp4": "로컬 임시 폴더만, 저장소 미보존"
     },
     "v03_regression": {
-      "note": "V0.3 18건 재생산 없이 대표 2건만 다시 렌더",
+      "note": "R165 재실행에서도 R162 해시와 동일",
       "4s30_B_short": "89f325462f03c64145d04d35e9a83200db3e5125844018c3292fc53f5c112c29 = R162",
       "3s24_C_long": "8ff191751aa14009b1ec529325986e9b2ae6cfcae6020c1ed36037f3287e08a6 = R162"
     },
-    "r162_matrix": "evidence/R162/ (변경 없음)"
+    "r162_matrix": "evidence/R162/ (변경 없음)",
+    "recipe_matrix_r165": {
+      "cases": 18,
+      "pass": 18,
+      "wall_sec": 58.66,
+      "production_ready_any": false,
+      "decoded_hold_mae_max": 1.2774,
+      "ok": true,
+      "sec": 59.3,
+      "report": "factory/video-v1/evidence/R165/recipe_matrix.json"
+    },
+    "decoded_tolerance": {
+      "max": 2.0,
+      "note": "디코드 90% QA 프레임 vs 승인 시안 PNG MAE",
+      "delivered": {
+        "editorial_mask": 1.2036,
+        "spotlight_sweep": 1.1998,
+        "runway_cutout": 1.2088
+      },
+      "sheet": "factory/video-v1/evidence/R165/decoded_frames_sheet.png"
+    }
   },
   "files": {
     "INPUT_SCHEMA.json": "6abdc84c3a93334953b108686da2b0b0d74fc0fafc97a0e06f939e786945c2dd",
     "LICENSE": "6138e509f6326f77c753d910c0cc9e0ec8dcc572e96ca882e3390568cb3aaa86",
     "OUTPUT_SCHEMA.json": "485a1e2cf1c5473fe17fb55b78dddc3ce372a107436fac6ced105bf5b5bd3090",
-    "SKILL.md": "b89ec7d7c37baff6a11bee64763fdd2a29e9df198ba7a56b80c60150e2578995",
-    "SOURCES.md": "8c9a075bb59780396d801198dfc609a97654d73defc316f650f3e263169cdc67",
+    "SKILL.md": "c7caa0e07ed6e4cd74a701d8779c39b9b4e2d498df23538486481de96241294f",
+    "SOURCES.md": "bbf79c07ee2942e14acd1c09bda37a5f209708fbf5fad103db6c7b2999169f01",
     "evidence/R162/parallel_verification.json": "e2e6b537840c50eb16c65355d458f8285a4d4f351bb417274103df798bffdbe6",
     "evidence/R162/qa90_contact_sheet.png": "b52cc11c29d0d558a4f389d865a60b71ecf3c1c815fe7fc4388e5e351ed1defb",
     "evidence/R163/qa90_contact_sheet.png": "f138544c0bdf9663690f15745c6f94bcc101509288fad35a2417acce9315aadf",
@@ -61,17 +81,18 @@
     "examples/input.example.json": "fa904849ee859212ca15b0cfc7507656124d72f6f0463ab41f375e1bba288549",
     "scripts/make_fixture.py": "50da3fb7f216d6784476b4a89ed8d92a5126a8356b31a64b4a6ea15fe2366865",
     "scripts/recipes.py": "88cd8f1551fa8f4411a86023ac7371265f72b1699b66e1ac3fa3995911b9140a",
-    "scripts/render.py": "12940176cb5637f767637175560ddea894a581e4e6adfd8434bc16e5498885fb",
+    "scripts/render.py": "5b82a62d2ffc1a58575a3856bf5be775c23dc1c547fd39b76164b22aa59a04f3",
     "scripts/verify_matrix.py": "8a082e416bba223bc1f5abcceac21bd71168d2bdea9e892d73a75d2e8cf030d8",
-    "tests/test_skill.py": "f040ef9f95c451c14cd1290319e2879a2298e45c7ab7e525635bbed3a56c464b"
+    "tests/test_skill.py": "800e51de95f240d0eee03768995d7d99d7ea13b406ed3267c8d6931482a92323"
   },
   "parent_revision": {
-    "revision": 3,
-    "commit": "718910e",
+    "revision": 4,
+    "commit": "23d5a68",
     "preserved": [
       "34375dc7008e6886dc814ad95294fca8ea3bf83a",
       "35ee178",
-      "718910e"
+      "718910e",
+      "23d5a68"
     ]
   },
   "inputs_consumed": [
@@ -81,6 +102,8 @@
     "R162-COMMAND-01",
     "R161-D-DOT-QA-01",
     "R163-COMMAND-01",
-    "R163-NATIVE-A1-RESULT (sha256 dc2678b46870341d488f3a1a37f512f8f1810650889e9010025a933feb19400a)"
+    "R163-NATIVE-A1-RESULT (sha256 dc2678b46870341d488f3a1a37f512f8f1810650889e9010025a933feb19400a)",
+    "R165-COMMAND-01",
+    "R165 dispatch doc 1mweejMohMM2dQBWraAYFMmyFD5wj6h6Rbn2BGFt_G8Q"
   ]
 }
