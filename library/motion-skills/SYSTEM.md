@@ -169,7 +169,7 @@ DISCOVERED ─권리 원문 확인─▶ SOURCE_CHECKED ─카드 작성─▶ C
 ## 6. 현재 서가 상태 (16장)
 | 상태 | 수 | 카드 |
 |---|---|---|
-| EVALUATED | 1 | INT-WPMC 패딩 모션 카드 @718910e |
+| EVALUATED | 1 | INT-WPMC 패딩 모션 카드 @68b3fbb (R165 V1, rev5) |
 | SOURCE_CHECKED | 4 | C01 MIT, C07 MIT, G01 Apache-2.0, R160 motion-director MIT(중계 확인) |
 | DISCOVERED | 10 | C02 C03 C04 C05 G02 G03 G04 G05 G06 G07 (라이선스·커밋 미확인) |
 | HOLD_SOURCE | 1 | C06 독점 |
@@ -198,7 +198,7 @@ DISCOVERED ─권리 원문 확인─▶ SOURCE_CHECKED ─카드 작성─▶ C
 | 단계 | 내용 | 상태 |
 |---|---|---|
 | 0 | 카드 규격, 카탈로그 16장, 입고 관문, 라우터, 테스트 14건 | **이번에 완료(브랜치)** |
-| 1 | 14개 라이선스·커밋 백필(Gemini/Grok), ROOM85 Tags 반영 | **R163 진행**: G02·G03 → SOURCE_CHECKED, C01 커밋 고정(Gemini 보고값과 불일치 기록). 남은 미확인 8장 |
+| 1 | 14개 라이선스·커밋 백필(Gemini/Grok), ROOM85 Tags 반영 | **R163·R165 진행**: G02·G03 → SOURCE_CHECKED, G04 → HOLD_SOURCE(라이선스 표시 없음, 95b307d), C01 고정 96dbd78 유지(head 3d7fcf7 은 다음 merge, 오류 아님). 남은 미확인 7장 |
 | 1a | R163 입고 델타: INT-WPMC 에 고급 모션 3종 기능(editorial-mask, spotlight-reveal, inset-cutout, recipe-select)과 색인어(에디토리얼·룩북, 스포트라이트, 런웨이·컷아웃, 레시피) 추가, 카탈로그 0.2.0, 테스트 15건 | 완료(브랜치) |
 | 2 | 라우팅 영수증을 원장 이벤트로 기록, Notion 서가 보기(청구기호별 필터) | 사람 결정 후 |
 | 3 | 정기 수서 자동화, 다른 분야(쇼핑 카피·썸네일) 서가 추가 | HOLD: 사람 승인 전 켜지 않음 |

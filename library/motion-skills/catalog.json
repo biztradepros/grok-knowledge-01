@@ -1,18 +1,18 @@
 {
   "library": "NEX MOTION SKILL LIBRARY",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "updated": "2026-12-08",
   "truth": "카드 정본은 이 파일(git). Notion ROOM85 는 사람용 열람 서가, NEX EVENT LEDGER 는 입고·변경 이벤트. 셋은 Event ID 와 URL 로 서로 가리킨다.",
-  "basis": "R162-COMMAND-01 SOURCE_INDEX(14) + R160 S3 + 내부 Skill. 별점은 R162 페이지의 공개 스냅샷이며 실시간 조회 아님. license 는 이 세션에서 원문을 직접 읽은 것만 확인으로 적는다. R163: Gemini NATIVE-A1 RESULT(sha256 dc2678b4…) 인수, G02/G03/C01 은 Claude 가 원문 재확인.",
+  "basis": "R162-COMMAND-01 SOURCE_INDEX(14) + R160 S3 + 내부 Skill. 별점은 R162 페이지의 공개 스냅샷이며 실시간 조회 아님. license 는 이 세션에서 원문을 직접 읽은 것만 확인으로 적는다. R163/R165: Gemini NATIVE-A1 RESULT(sha256 dc2678b4…) 인수, G02/G03/C01 은 Claude 가 원문 재확인.",
   "cards": [
     {
       "call_no": "MOT-STY-001", "id": "C01", "title": "mg-styles-15",
-      "source": {"kind": "github", "url": "https://github.com/Vincentwei1021/mg-styles-15", "commit": "3d7fcf7", "stars": 3576, "stars_basis": "R162 SOURCE_INDEX, 11/16 영상 스냅샷"},
-      "license": {"spdx": "MIT", "verified_by": "Claude, Firecrawl 공개 페이지 직접(2026-12-07, R163); 폰트 파일은 MIT 범위 밖", "use": "principles"},
+      "source": {"kind": "github", "url": "https://github.com/Vincentwei1021/mg-styles-15", "commit": "96dbd78", "stars": 3576, "stars_basis": "R162 SOURCE_INDEX, 11/16 영상 스냅샷"},
+      "license": {"spdx": "MIT", "verified_by": "Claude, Firecrawl 공개 페이지 직접(2026-12-07, R163·R165); 폰트 파일은 MIT 범위 밖", "use": "principles"},
       "status": "SOURCE_CHECKED",
       "facets": {"function": ["style-reference", "style-variation"], "stage": ["style"], "engine": ["prompt"], "output": ["style-guide"], "domain": ["general"]},
-      "summary": "15가지 모션 그래픽 스타일 필름·프롬프트·소스. 시안 A/B/C 의 스타일 방향을 고를 때 참고한다. 고정 커밋 3d7fcf7(merge PR #16, 37 commits)은 Claude 직접 확인. Gemini NATIVE-A1 은 96dbd78 로 보고해 불일치 — 이 카드는 직접 확인값을 적고 불일치를 기록한다.",
-      "entrypoint": "", "evidence": {"tests": "NONE", "receipts": ["R162-COMMAND-01", "R163-B-CLAUDE-01"]}, "human_approved": false
+      "summary": "15가지 모션 그래픽 스타일 필름·프롬프트·소스. 시안 A/B/C 의 스타일 방향을 고를 때 참고한다. 고정 커밋 96dbd78(merge PR #15) = Gemini NATIVE-A1 이 읽은 원본, Claude 도 존재 확인. 현재 head 는 바로 다음 merge 3d7fcf7(PR #16). 두 값은 오류가 아니라 서로 다른 시점이며, 고정은 원본 96dbd78 을 유지한다.",
+      "entrypoint": "", "evidence": {"tests": "NONE", "receipts": ["R162-COMMAND-01", "R163-B-CLAUDE-01", "R165-B1-CLAUDE-01"]}, "human_approved": false
     },
     {
       "call_no": "MOT-STY-002", "id": "C02", "title": "openmotion",
@@ -100,12 +100,12 @@
     },
     {
       "call_no": "MOT-RENDER-002", "id": "G04", "title": "remotion-dev/skills",
-      "source": {"kind": "github", "url": "https://github.com/remotion-dev/skills", "commit": "95b307d", "stars": 8538, "stars_basis": "R162 SOURCE_INDEX, 11/30 스냅샷"},
-      "license": {"spdx": "UNKNOWN", "verified_by": "Claude, 저장소 페이지에 라이선스 표시 없음(R159-B rev2)", "use": "unknown"},
-      "status": "DISCOVERED",
+      "source": {"kind": "github", "url": "https://github.com/remotion-dev/skills", "commit": "95b307d", "stars": 8900, "stars_basis": "GitHub 저장소 페이지 직접(2026-12-07, '8.9k')"},
+      "license": {"spdx": "NONE (LICENSE 파일 없음, package.json license 필드 없음)", "verified_by": "Claude, Firecrawl 공개 페이지 직접(2026-12-07, R165): 저장소 루트·issue #28(라이선스 질의, 관리자 답 없이 질문자가 닫음)", "use": "none"},
+      "status": "HOLD_SOURCE",
       "facets": {"function": ["frame-accurate", "spring", "html-video"], "stage": ["motion", "render"], "engine": ["remotion"], "output": ["mp4"], "domain": ["general"]},
-      "summary": "Remotion 프레임 단위 영상 스킬. spring() 공식은 Remotion 문서로 검증해 내부 Skill 에 재현. 저장소 라이선스 미확인.",
-      "entrypoint": "", "evidence": {"tests": "test_spring_matches_remotion_default @35ee178", "receipts": ["R159-B rev2"]}, "human_approved": false
+      "summary": "Remotion 에이전트 스킬(head 95b307d, 104 commits). 저장소에 라이선스 표시가 없어 기본 저작권 → 복제·수정·설치 금지. Remotion 런타임 자체는 별도 Remotion License(소규모 무료, 그 외 유료). spring() 공식은 이 저장소가 아니라 공개 문서(remotion.dev/docs/spring)로 검증해 자체 구현했다. 권리자가 라이선스를 밝히면 DISCOVERED 로 되돌려 재심사.",
+      "entrypoint": "", "evidence": {"tests": "test_spring_matches_remotion_default @35ee178", "receipts": ["R159-B rev2", "R165-B1-CLAUDE-01"]}, "human_approved": false
     },
     {
       "call_no": "MOT-EDIT-001", "id": "G05", "title": "herk-edit-kit",
@@ -146,13 +146,13 @@
     {
       "call_no": "MOT-RENDER-003", "id": "INT-WPMC", "title": "winter-padding-motion-card",
       "aliases": ["R159-B", "SHOPPING V1 패딩 모션 카드", "R163 고급 모션 3종", "FASHION-R163-01/02/03"],
-      "source": {"kind": "internal", "url": "https://github.com/biztradepros/grok-knowledge-01/tree/claude/result-handoff-skill-production-e8q844/skills/winter-padding-motion-card", "commit": "23d5a68", "stars": null, "stars_basis": "내부"},
+      "source": {"kind": "internal", "url": "https://github.com/biztradepros/grok-knowledge-01/tree/claude/result-handoff-skill-production-e8q844/skills/winter-padding-motion-card", "commit": "68b3fbb", "stars": null, "stars_basis": "내부"},
       "license": {"spdx": "MIT", "verified_by": "자체 LICENSE 파일", "use": "code"},
       "status": "EVALUATED",
       "facets": {"function": ["product-card", "static-drafts", "human-gate", "spring", "mask-reveal", "stagger", "safe-zone", "grid", "typography-ko", "qa-frames", "parallel-verify", "editorial-mask", "spotlight-reveal", "inset-cutout", "recipe-select"], "stage": ["style", "motion", "render", "qa"], "engine": ["pillow-ffmpeg"], "output": ["mp4-9x16", "png-drafts"], "domain": ["fashion", "shopping"]},
       "summary": "상품 사진 1장·이름·가격으로 3~5초 무음 9:16 카드. 정적 시안 A/B/C → 사람 승인 → 렌더. 사진 무변형, 70%부터 정지, QA 10/50/90%. rev4: motion.recipe 로 editorial_mask(4s/30)·spotlight_sweep(5s/30)·runway_cutout(3s/24) 고급 모션 3종 선택, 기본값 v03 은 바이트 동일. GPT/Codex 독립 검증 전.",
       "entrypoint": "skills/winter-padding-motion-card/SKILL.md",
-      "evidence": {"tests": "pytest 41 PASS + recipe matrix 18/18 PASS + V0.3 회귀 2건 해시 동일 @23d5a68", "receipts": ["R162-A-CLAUDE-01", "R163-B-CLAUDE-01"]},
+      "evidence": {"tests": "pytest 45 PASS + recipe matrix 18/18 PASS + 디코드 MAE≤2.0 + V0.3 회귀 2건 해시 동일 @68b3fbb (R165 V1)", "receipts": ["R162-A-CLAUDE-01", "R163-B-CLAUDE-01", "R165-B1-CLAUDE-01"]},
       "notion_room85": "https://app.notion.com/p/42fa3057000681c7af10e38a663e960f", "human_approved": false
     }
   ]
