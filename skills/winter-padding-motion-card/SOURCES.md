@@ -1,4 +1,4 @@
-# 출처 대조 — revision 3 (V0.3, R162) / revision 2 (R159-B)
+# 출처 대조 — revision 4 (R163) / revision 3 (V0.3, R162) / revision 2 (R159-B)
 
 접근일 2026-12-07. 외부 원문은 Firecrawl 로 공개 페이지를 직접 읽었다(GitHub API 는 이 세션 권한 밖). 코드는 복제하지 않았고 규칙만 옮겼다.
 
@@ -35,3 +35,16 @@ R159-A 페이지의 damping 100 예시값(0.947)은 문서 위젯 설정을 알 
 | C02~C05 | nexu-io/openmotion, alchaincyf/huashu-motion, cth9191/animate, patch-gg/pixelfx (GPT 7 목록) | 이번 세션에서 미확인 | 목록만 봄 | 반영 없음 |
 
 위 원칙 중 수치(13%/19%, 8px, 0.96 배·24px, 0.5초)는 이 저장소에서 정한 구현값이며 원문의 정확한 수치를 옮긴 것이 아니다.
+
+## R163 고급 모션 레시피 추가 (접근일 2026-12-07, Firecrawl 로 공개 페이지 직접 읽음)
+
+| ID | 출처 | 라이선스 | 확인 | 반영 |
+|---|---|---|---|---|
+| R163 | Notion `DF-NEX-GEMINI-RADAR-SKILL-R163` 지시 페이지 | — | 직접 읽음 | 레시피 3종, 3~5초, A/B/C 정적 시안 유지, 한글·가격·상품 겹침 금지, 기존 18+2 영상 재생산 금지, 운영 HOLD |
+| NATIVE-A1 | Gemini `RESULT.json` (sha256 dc2678b46870341d488f3a1a37f512f8f1810650889e9010025a933feb19400a, 15,768 B) | — | 원문 파일 직접 읽음 | FASHION-R163-01/02/03 DESIGN_PROPOSAL, 3프레임 stagger, 노트북 spring(14,120). 노트북(DF MOTION SKILL LAB, DF MOTION LAB)은 Gemini 쪽 읽기 전용, Claude 는 직접 열지 않음 → 노트북 내용은 **중계** |
+| G02 | https://github.com/Vincentwei1021/video-shotcraft | **Apache-2.0** (코드·문서). head **4f563b9**(4f563b92a0faa6d401ed67249c369609cc304c60), 154 commits | 원문 읽음 | 원리만. 실행 런타임 Remotion 은 별도 라이선스(일정 규모 이상 회사 유료), 효과음은 Freesound 파일별 CC → 코드·음원 미반영 |
+| G03 | https://github.com/greensock/gsap-skills | **MIT**. head **aed9cfd**, 24 commits | 원문 읽음 | 원리만: 마스크 등장, stagger, ease-out cubic. GSAP 런타임 미설치 |
+| C01 | https://github.com/Vincentwei1021/mg-styles-15 | MIT(폰트 제외) | head **3d7fcf7**(3d7fcf76ecfb6aabd5f7f8d07f7a6f9324278f1e, merge PR #16), 37 commits | **불일치 기록**: Gemini 는 96dbd78 로 보고. 이 저장소는 직접 확인값 3d7fcf7 을 쓴다 |
+| YT | YouTube Aeu_p6nHvFk (Gemini 보고) | — | Claude 미시청 | 연구 작업 흐름 참고자료로 보고됨. 모션 코드 아님 → 반영 없음 |
+
+안전영역: 원안 SKILL_BRIEF 는 x 90~990 / y 250~1590 을 적었다. 이 Skill 은 V0.3 의 x 88~992 / y 248~1552 를 유지한다(아래 여백이 더 넓어 더 엄격).

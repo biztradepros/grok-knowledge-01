@@ -1,13 +1,13 @@
 {
   "asset_id": "PENDING (ROOM85 자산번호는 GPT/Codex 검증 통과 후 부여)",
   "name": "winter-padding-motion-card",
-  "version": "0.3.0",
-  "revision": 3,
-  "job_id": "DF-NEX-TECH-SYNTHESIS-R162",
-  "task_id": "R162-A-CLAUDE",
+  "version": "0.4.0",
+  "revision": 4,
+  "job_id": "DF-NEX-GEMINI-RADAR-SKILL-R163-20261208",
+  "task_id": "R163-B-CLAUDE / NATIVE-B1",
   "attempt": 1,
-  "status": "V0.3_READY_FOR_GPT_VERIFY",
-  "status_reason": "R161 보존(34375dc, 35ee178) 위에 V0.3 합성. 병렬 생산검증 18/18 PASS(테스트 승인). 실제 승인 소재·사람 제작 승인 없음 → 운영 HOLD. ROOM85 자산번호는 GPT/Codex 검증 후.",
+  "status": "V0.4_READY_FOR_GPT_VERIFY",
+  "status_reason": "V0.3(718910e) 보존 위에 고급 모션 레시피 3종(editorial_mask, spotlight_sweep, runway_cutout) 추가. 기본 경로 바이트 동일, V0.3 대표 2건 영상 해시 R162 와 동일. 레시피 병렬검증 18/18 PASS(테스트 승인). 실제 승인 소재·사람 제작 승인 없음 → 운영 HOLD. ROOM85 자산번호는 GPT/Codex 검증 후.",
   "producer": {
     "runner": "native-claude-code",
     "run_id": "UNKNOWN",
@@ -23,45 +23,55 @@
     "code": "MIT",
     "fixture": "합성 그림, 실제 상품 아님",
     "font": "시스템 폰트, 미포함",
-    "external": "외부 코드 미포함. 규칙만 참고(SOURCES.md): C07·C01 MIT 원칙, C06 독점 → HOLD_SOURCE 로 미반영. remotion-dev/skills 라이선스 미확인"
+    "external": "외부 코드 미포함. 규칙만 참고(SOURCES.md): C07·C01 MIT 원칙, G03 gsap-skills MIT 원리, G02 video-shotcraft Apache-2.0 원리(Remotion 런타임·Freesound 음원 미사용), C06 독점 → HOLD_SOURCE 로 미반영. remotion-dev/skills 라이선스 미확인"
   },
   "human_gate": "렌더 전 승인 파일 필수(JOB/TASK, 시안, draft_sha256, input_sha256 일치). approval_kind production 은 사람만이며 production_ready 를 만든다. test 는 기계 가능, production_ready 항상 false.",
   "verification": {
-    "tests": "pytest 25 passed (2026-12-07, rev3)",
-    "parallel_matrix": {
+    "tests": "pytest 41 passed (2026-12-07, rev4) = rev3 25 + R163 16",
+    "recipe_matrix": {
       "cases": 18,
       "pass": 18,
       "workers": 4,
-      "wall_sec": 40.48,
-      "sum_render_sec": 150.05,
+      "wall_sec": 57.45,
+      "sum_render_sec": 220.69,
       "production_ready_any": false,
-      "matrix": "{3s/24, 4s/30, 5s/30} x {A,B,C} x {short,long name}",
-      "report": "evidence/R162/parallel_verification.json",
-      "contact_sheet": "evidence/R162/qa90_contact_sheet.png",
+      "matrix": "{editorial_mask 4s/30, spotlight_sweep 5s/30, runway_cutout 3s/24} x {A,B,C} x {short,long name}",
+      "report": "evidence/R163/recipe_parallel_verification.json",
+      "contact_sheet": "evidence/R163/qa90_contact_sheet.png",
       "mp4": "로컬 임시 폴더만, 저장소 미보존"
-    }
+    },
+    "v03_regression": {
+      "note": "V0.3 18건 재생산 없이 대표 2건만 다시 렌더",
+      "4s30_B_short": "89f325462f03c64145d04d35e9a83200db3e5125844018c3292fc53f5c112c29 = R162",
+      "3s24_C_long": "8ff191751aa14009b1ec529325986e9b2ae6cfcae6020c1ed36037f3287e08a6 = R162"
+    },
+    "r162_matrix": "evidence/R162/ (변경 없음)"
   },
   "files": {
-    "INPUT_SCHEMA.json": "0e4281ec8640b89e9a7d2047130b6f9e2813ba2a5c7e9ead9a1264dd7b41a628",
+    "INPUT_SCHEMA.json": "6abdc84c3a93334953b108686da2b0b0d74fc0fafc97a0e06f939e786945c2dd",
     "LICENSE": "6138e509f6326f77c753d910c0cc9e0ec8dcc572e96ca882e3390568cb3aaa86",
     "OUTPUT_SCHEMA.json": "485a1e2cf1c5473fe17fb55b78dddc3ce372a107436fac6ced105bf5b5bd3090",
-    "SKILL.md": "d25d73fcd4b368304cdb3d49ae82e7a9ac7581cc801cdcf4dc6b8f6a5e7bebd8",
-    "SOURCES.md": "8f8fc60daac423da775c1533ee71ae3426feb0053213e77109cb8e2e90b15726",
+    "SKILL.md": "b89ec7d7c37baff6a11bee64763fdd2a29e9df198ba7a56b80c60150e2578995",
+    "SOURCES.md": "8c9a075bb59780396d801198dfc609a97654d73defc316f650f3e263169cdc67",
     "evidence/R162/parallel_verification.json": "e2e6b537840c50eb16c65355d458f8285a4d4f351bb417274103df798bffdbe6",
     "evidence/R162/qa90_contact_sheet.png": "b52cc11c29d0d558a4f389d865a60b71ecf3c1c815fe7fc4388e5e351ed1defb",
+    "evidence/R163/qa90_contact_sheet.png": "f138544c0bdf9663690f15745c6f94bcc101509288fad35a2417acce9315aadf",
+    "evidence/R163/recipe_parallel_verification.json": "85f7cfd7b38c4b3ae065c8c7d2b3b41025662e953005772ecea4746946e8adbd",
     "examples/fixture_padding.png": "e0d4b379aaa626a7bc84e3a2510aa76263c14ae5f1184adfa072291d51982295",
     "examples/input.example.json": "fa904849ee859212ca15b0cfc7507656124d72f6f0463ab41f375e1bba288549",
     "scripts/make_fixture.py": "50da3fb7f216d6784476b4a89ed8d92a5126a8356b31a64b4a6ea15fe2366865",
-    "scripts/render.py": "0637199d3157f8d37a7fbda6a7ae342292bf69339b317e0921e73559a33f1aa8",
-    "scripts/verify_matrix.py": "c433be309208c073e4e19bf53148d27f1b88584cb4846058088cd91f577bc50f",
-    "tests/test_skill.py": "6e0499e4b25259581363b81c72a89a7c1b69afad4df1cb6c53ebd793ffb30956"
+    "scripts/recipes.py": "88cd8f1551fa8f4411a86023ac7371265f72b1699b66e1ac3fa3995911b9140a",
+    "scripts/render.py": "12940176cb5637f767637175560ddea894a581e4e6adfd8434bc16e5498885fb",
+    "scripts/verify_matrix.py": "8a082e416bba223bc1f5abcceac21bd71168d2bdea9e892d73a75d2e8cf030d8",
+    "tests/test_skill.py": "f040ef9f95c451c14cd1290319e2879a2298e45c7ab7e525635bbed3a56c464b"
   },
   "parent_revision": {
-    "revision": 2,
-    "commit": "35ee178",
+    "revision": 3,
+    "commit": "718910e",
     "preserved": [
       "34375dc7008e6886dc814ad95294fca8ea3bf83a",
-      "35ee178"
+      "35ee178",
+      "718910e"
     ]
   },
   "inputs_consumed": [
@@ -69,6 +79,8 @@
     "R159-A-RESULT-01",
     "R160-D-DOT-RESULT-01",
     "R162-COMMAND-01",
-    "R161-D-DOT-QA-01"
+    "R161-D-DOT-QA-01",
+    "R163-COMMAND-01",
+    "R163-NATIVE-A1-RESULT (sha256 dc2678b46870341d488f3a1a37f512f8f1810650889e9010025a933feb19400a)"
   ]
 }

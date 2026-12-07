@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "df-nex/winter-padding-motion-card/input/1.1.0",
+  "$id": "df-nex/winter-padding-motion-card/input/1.2.0",
   "title": "Winter padding motion card input",
   "type": "object",
   "additionalProperties": false,
@@ -107,6 +107,16 @@
           "maximum": 0.3,
           "default": 0.15,
           "description": "배지·상품명·가격 등장 간격. 0.15는 R159-A 제안값(출처 미확인)."
+        },
+        "recipe": {
+          "enum": [
+            "v03",
+            "editorial_mask",
+            "spotlight_sweep",
+            "runway_cutout"
+          ],
+          "default": "v03",
+          "description": "모션 레시피. v03=기존 V0.3(기본, 생략과 같음). editorial_mask/spotlight_sweep/runway_cutout = R163 FASHION-R163-01/02/03. 레시피를 바꾸면 입력 해시가 바뀌어 이전 승인은 무효."
         }
       }
     }

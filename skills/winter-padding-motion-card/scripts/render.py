@@ -41,7 +41,11 @@ from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
 
-REVISION = 3
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import recipes  # noqa: E402  (R163 recipes; v03 default never touches it)
+
+REVISION = 4
+RECIPE_DEFAULT = "v03"   # V0.3 motion; R163 recipes live in scripts/recipes.py
 W, H = 1080, 1920
 # 9:16 title-safe zone (C07 shot-composition: top 12-14 %, bottom 18-20 %, sides ~6 %), widened
 # from rev2's 330 px bottom (R45/R47) to 368 px = 19.2 %. Every value is a multiple of 8.
@@ -379,6 +383,8 @@ def draw_lines(g, lines, font, off, fill):
 
 def draw_frame(data: dict, variant: str, frame: int, n_frames: int) -> Image.Image:
     """Pure function of the frame index. frame = n_frames - 1 is the settled still (the draft)."""
+    if data["motion"].get("recipe", RECIPE_DEFAULT) != RECIPE_DEFAULT:
+        return recipes.draw(sys.modules[__name__], data, variant, frame, n_frames)
     th, p, fps = data["theme"], data["product"], data["fps"]
     L = layout(variant)
     tl = timeline(n_frames, fps, data["motion"]["stagger_sec"])
@@ -438,6 +444,13 @@ def precheck(data: dict) -> dict:
     checks["grid_8px"] = "PASS" if all(on_grid(v) for v in "ABC") else "FAIL"
     checks["stagger_inside_text_phase"] = "PASS" if timeline_ok(
         n_frames_of(data), data["fps"], data["motion"]["stagger_sec"]) else "FAIL"
+    rec = data["motion"].get("recipe", RECIPE_DEFAULT)
+    if rec != RECIPE_DEFAULT and checks["photo_exists"] == "PASS" and checks["text_fits_mask"] == "PASS":
+        n = n_frames_of(data)
+        checks["recipe_settles_by_70pct"] = "PASS" if all(
+            recipes.timeline_ok(sys.modules[__name__], data, v, n) for v in "ABC") else "FAIL"
+        checks["recipe_decor_clear"] = "PASS" if all(
+            recipes.decor_clear(sys.modules[__name__], data, v) for v in "ABC") else "FAIL"
     return checks
 
 
@@ -573,8 +586,11 @@ def render_video(data: dict, out: Path, approval) -> dict:
         "input_sha256": input_sha256(data),
         "preview_sha256": [d["sha256"] for d in res["drafts"] if d["variant"] == v][0],
         "frame_indices": [q["index"] for q in qa], "qa_frames": qa, "n_frames": n, "fps": fps,
-        "timeline_start_duration_frames": {k: [round(x, 2) for x in w] for k, w in
-                                           timeline(n, fps, data["motion"]["stagger_sec"]).items()},
+        "recipe": data["motion"].get("recipe", RECIPE_DEFAULT),
+        "timeline_start_duration_frames": {k: [round(x, 2) for x in w] for k, w in (
+            timeline(n, fps, data["motion"]["stagger_sec"])
+            if data["motion"].get("recipe", RECIPE_DEFAULT) == RECIPE_DEFAULT
+            else recipes.windows(sys.modules[__name__], data, v, n)).items()},
         "checks": c, "test_scope": "local render of the given input; no publication, no paid call",
         "run_id": res["execution"]["run_id"], "result_uri": str(path), "sha256": res["video"]["sha256"],
         "cost_basis": res["cost"], "status": res["status"],

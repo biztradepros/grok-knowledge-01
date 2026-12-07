@@ -7,7 +7,11 @@ Every render goes through the real HUMAN GATE code path with a *test* approval
 production_ready. MP4s stay in the scratch OUT dir; only the JSON report and a
 small contact sheet of the decoded 90% QA frames are meant to be kept as evidence.
 
-usage: verify_matrix.py INPUT OUT_DIR REPORT_JSON SHEET_PNG [--workers N]
+R163 (rev4): --recipes renders only the advanced recipes, each at its suggested timing:
+{editorial_mask 4s/30, spotlight_sweep 5s/30, runway_cutout 3s/24} x {A,B,C} x {short, long}.
+The V0.3 matrix above is not repeated (its evidence is evidence/R162).
+
+usage: verify_matrix.py INPUT OUT_DIR REPORT_JSON SHEET_PNG [--workers N] [--recipes]
 """
 from __future__ import annotations
 
@@ -24,17 +28,21 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import render  # noqa: E402
 
 TIMINGS = [(3, 24), (4, 30), (5, 30)]
+RECIPE_TIMINGS = {"editorial_mask": (4, 30), "spotlight_sweep": (5, 30), "runway_cutout": (3, 24)}
 NAMES = {"short": None, "long": "여성 롱 덕다운 후드 패딩 점퍼 프리미엄"}
 
 
 def one(args):
-    base, out, dur, fps, variant, name_key = args
+    base, out, dur, fps, variant, name_key, recipe = args
     data = copy.deepcopy(base)
     data["duration_sec"], data["fps"] = dur, fps
+    if recipe:
+        data["motion"]["recipe"] = recipe
     if NAMES[name_key]:
         data["product"]["name"] = NAMES[name_key]
-    data["task_id"] = f"{base['task_id']}-M-{dur}s{fps}-{variant}-{name_key}"
-    case = Path(out) / f"{dur}s{fps}_{variant}_{name_key}"
+    tag = f"{recipe}_" if recipe else ""
+    data["task_id"] = f"{base['task_id']}-M-{tag}{dur}s{fps}-{variant}-{name_key}"
+    case = Path(out) / f"{tag}{dur}s{fps}_{variant}_{name_key}"
     t0 = time.perf_counter()
     drafts = render.make_drafts(data, case)
     if drafts["status"] != "WAIT_HUMAN_GATE":
@@ -42,13 +50,13 @@ def one(args):
     sha = [d["sha256"] for d in drafts["drafts"] if d["variant"] == variant][0]
     appr = case / "approval.test.json"
     appr.write_text(json.dumps({
-        "approved": True, "approver": "r162-matrix-harness", "approver_type": "machine",
+        "approved": True, "approver": "matrix-harness", "approver_type": "machine",
         "approval_kind": "test", "job_id": data["job_id"], "task_id": data["task_id"],
         "variant": variant, "draft_sha256": sha, "input_sha256": render.input_sha256(data)}), encoding="utf-8")
     res = render.render_video(data, case, appr)
     sec = round(time.perf_counter() - t0, 2)
     rec = json.loads((case / "qa_receipt.json").read_text(encoding="utf-8")) if (case / "qa_receipt.json").exists() else {}
-    return {"case": case.name, "duration_sec": dur, "fps": fps, "variant": variant, "name": name_key,
+    return {"case": case.name, "recipe": recipe or "v03", "duration_sec": dur, "fps": fps, "variant": variant, "name": name_key,
             "status": res["status"], "render_sec": sec, "n_frames": rec.get("n_frames"),
             "frame_indices": rec.get("frame_indices"), "production_ready": rec.get("production_ready"),
             "approval_kind": rec.get("approval_ref", {}).get("approval_kind"),
@@ -61,9 +69,13 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("input"); ap.add_argument("out"); ap.add_argument("report"); ap.add_argument("sheet")
     ap.add_argument("--workers", type=int, default=os.cpu_count() or 2)
+    ap.add_argument("--recipes", action="store_true", help="R163 recipes only")
     a = ap.parse_args(argv)
     base = render.load_input(Path(a.input))
-    jobs = [(base, a.out, d, f, v, n) for d, f in TIMINGS for v in "ABC" for n in NAMES]
+    if a.recipes:
+        jobs = [(base, a.out, d, f, v, n, r) for r, (d, f) in RECIPE_TIMINGS.items() for v in "ABC" for n in NAMES]
+    else:
+        jobs = [(base, a.out, d, f, v, n, None) for d, f in TIMINGS for v in "ABC" for n in NAMES]
     t0 = time.perf_counter()
     with ProcessPoolExecutor(max_workers=a.workers) as ex:
         rows = list(ex.map(one, jobs))

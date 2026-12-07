@@ -269,3 +269,116 @@ def test_production_needs_human(job, tmp_path):
     appr = approve(tmp_path, render.make_drafts(data, out), data, "A",
                    approval_kind="production", approver="claude-test-run", approver_type="test")
     assert render.render_video(data, out, appr)["status"] == "WAIT_HUMAN_GATE"
+
+
+# ---------------------------------------------------------------- rev4 (R163 recipes)
+import numpy as np  # noqa: E402
+import recipes  # noqa: E402
+
+RECIPES = {"editorial_mask": (4, 30), "spotlight_sweep": (5, 30), "runway_cutout": (3, 24)}
+
+
+def _recipe(inp, rec, name=None):
+    data = render.load_input(inp)
+    data["motion"]["recipe"] = rec
+    data["duration_sec"], data["fps"] = RECIPES[rec]
+    if name:
+        data["product"]["name"] = name
+    return data
+
+
+def test_recipe_spring_has_no_overshoot():
+    def peak(cfg):
+        return max(render.spring_raw(f / 30, cfg["stiffness"], cfg["damping"], cfg["mass"])
+                   for f in range(120))
+    assert peak(recipes.RECIPE_SPRING) <= 1.0 + 1e-9               # what the recipes use
+    assert 1.05 < peak(recipes.NOTEBOOK_SPRING) < 1.10             # brief's 14/120 overshoots ~7 %
+
+
+def test_default_path_is_v03(job):
+    inp, _ = job
+    data = render.load_input(inp)
+    assert "recipe" not in data["motion"]                        # no default injected: V0.3 hashes hold
+    h = render.input_sha256(data)
+    explicit = json.loads(json.dumps(data)); explicit["motion"]["recipe"] = "v03"
+    n = render.n_frames_of(data)
+    for f in (0, n // 3, n - 1):
+        assert render.draw_frame(data, "B", f, n).tobytes() == render.draw_frame(explicit, "B", f, n).tobytes()
+    assert render.input_sha256(data) == h
+
+
+@pytest.mark.parametrize("rec", list(RECIPES))
+def test_recipe_drafts_pass_and_hold_frozen(job, rec):
+    inp, out = job
+    data = _recipe(inp, rec)
+    res = render.make_drafts(data, out)
+    assert res["status"] == "WAIT_HUMAN_GATE", res["checks"]
+    assert res["checks"]["recipe_settles_by_70pct"] == res["checks"]["recipe_decor_clear"] == "PASS"
+    assert recipes.RECIPES[rec]["bg_max"] <= render.BG_DRIFT
+    n = render.n_frames_of(data)
+    hold0 = math.ceil(0.70 * (n - 1))
+    for v in "ABC":
+        still = render.draw_still(data, v).tobytes()
+        assert render.draw_frame(data, v, hold0, n).tobytes() == still
+        assert render.draw_frame(data, v, 0, n).tobytes() != still
+
+
+@pytest.mark.parametrize("rec", list(RECIPES))
+def test_recipe_product_never_moves_or_recolours(job, rec):
+    """Every opaque product pixel is either hidden or exactly its rest value; the revealed set
+    only grows, and the still shows all of it unchanged."""
+    inp, _ = job
+    data = _recipe(inp, rec)
+    n = render.n_frames_of(data)
+    L = render.layout("A")
+    rest = recipes._product_layer(id(render), data["product"]["photo_path"], tuple(L["photo"]))
+    opaque = np.asarray(rest.getchannel("A")) == 255
+    ref = np.asarray(rest.convert("RGB"))
+    prev = None
+    for f in range(0, math.ceil(0.70 * (n - 1)) + 1, 2):
+        img = np.asarray(render.draw_frame(data, "A", f, n).convert("RGB"))
+        shown = np.all(img == ref, axis=2) & opaque
+        if prev is not None:
+            assert not (prev & ~shown).any(), f                   # nothing once shown is lost or moved
+        prev = shown
+    assert prev[opaque].all()
+
+
+@pytest.mark.parametrize("rec", list(RECIPES))
+def test_recipe_long_name_all_variants(job, rec):
+    inp, out = job
+    data = _recipe(inp, rec, LONG)
+    res = render.make_drafts(data, out)
+    assert res["status"] == "WAIT_HUMAN_GATE", res["checks"]
+    for v in "ABC":
+        assert recipes.decor_clear(render, data, v) and recipes.timeline_ok(render, data, v, render.n_frames_of(data))
+
+
+def test_recipe_change_invalidates_approval(job, tmp_path):
+    inp, out = job
+    data = render.load_input(inp)
+    appr = approve(tmp_path, render.make_drafts(data, out), data, "B")
+    data["motion"]["recipe"] = "editorial_mask"
+    res = render.render_video(data, out, appr)
+    assert res["status"] == "WAIT_HUMAN_GATE" and res["video"] is None
+
+
+def test_unknown_recipe_rejected(job):
+    inp, _ = job
+    d = json.loads(inp.read_text(encoding="utf-8"))
+    d.setdefault("motion", {})["recipe"] = "parallax_3d"
+    inp.write_text(json.dumps(d), encoding="utf-8")
+    with pytest.raises(jsonschema.ValidationError):
+        render.load_input(inp)
+
+
+@pytest.mark.parametrize("rec", list(RECIPES))
+def test_recipe_every_frame_draws(job, rec):
+    """Regression (R163 matrix): sub-pixel progress once made a -1 px wide ribbon crash PIL.
+    Draw every frame of the moving part, all three variants."""
+    inp, _ = job
+    data = _recipe(inp, rec)
+    n = render.n_frames_of(data)
+    for v in "ABC":
+        for f in range(math.ceil(0.70 * (n - 1)) + 1):
+            assert render.draw_frame(data, v, f, n).size == (1080, 1920)
