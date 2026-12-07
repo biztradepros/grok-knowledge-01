@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "nex/library/skill-card/1.0.0",
+  "title": "Skill 목록카드 (도서관 카드 1장 = 스킬 1개)",
+  "type": "object",
+  "required": ["call_no", "id", "title", "source", "license", "status", "facets", "summary", "evidence"],
+  "additionalProperties": false,
+  "properties": {
+    "call_no": {"type": "string", "pattern": "^MOT-(DIR|STY|SHOT|EASE|COMP|RENDER|QA|EDIT|LIB)-[0-9]{3}$",
+                "description": "청구기호. 분류 코드 + 일련번호. 서가 위치이자 라우터의 1차 분류"},
+    "id": {"type": "string", "description": "R162 SOURCE_INDEX ID(C01, G03 ...) 또는 내부 ID(INT-...)"},
+    "title": {"type": "string"},
+    "aliases": {"type": "array", "items": {"type": "string"}},
+    "source": {
+      "type": "object",
+      "required": ["kind", "url", "commit"],
+      "additionalProperties": false,
+      "properties": {
+        "kind": {"enum": ["github", "internal", "notion"]},
+        "url": {"type": "string"},
+        "commit": {"type": "string", "description": "고정 커밋. 모르면 UNKNOWN. UNKNOWN 이면 ROUTABLE 불가"},
+        "stars": {"type": ["integer", "null"]},
+        "stars_basis": {"type": "string", "description": "별점의 출처·날짜. 실시간 직접 조회가 아니면 그렇게 적는다"}
+      }
+    },
+    "license": {
+      "type": "object",
+      "required": ["spdx", "verified_by", "use"],
+      "additionalProperties": false,
+      "properties": {
+        "spdx": {"type": "string", "description": "MIT, Apache-2.0, PROPRIETARY, UNKNOWN ..."},
+        "verified_by": {"type": "string", "description": "누가 어떤 경로로 원문 확인(직접/중계). 미확인이면 UNKNOWN"},
+        "use": {"enum": ["code", "principles", "none", "unknown"],
+                "description": "code=코드 재사용 가능, principles=원칙만, none=흡수 금지, unknown=확인 전"}
+      }
+    },
+    "status": {"enum": ["DISCOVERED", "SOURCE_CHECKED", "CARDED", "EVALUATED", "ROUTABLE", "PRODUCTION", "HOLD_SOURCE", "DEPRECATED"]},
+    "facets": {
+      "type": "object",
+      "required": ["function", "stage", "engine", "output"],
+      "additionalProperties": false,
+      "properties": {
+        "function": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+        "stage": {"type": "array", "minItems": 1, "items": {"enum": ["brief", "direction", "style", "storyboard", "motion", "render", "qa", "edit"]}},
+        "engine": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+        "output": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+        "domain": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "summary": {"type": "string", "description": "라우터와 사람이 읽는 2~3문장. 이것만 맥락에 올리고 본문은 선택된 뒤에 연다"},
+    "entrypoint": {"type": "string", "description": "선택된 뒤에 여는 파일(SKILL.md 등). 없으면 빈 문자열"},
+    "evidence": {
+      "type": "object",
+      "required": ["tests", "receipts"],
+      "additionalProperties": false,
+      "properties": {
+        "tests": {"type": "string", "description": "예: 'pytest 25 PASS @718910e' 또는 NONE"},
+        "receipts": {"type": "array", "items": {"type": "string"}, "description": "원장 Event ID, ROOM85 URL"}
+      }
+    },
+    "notion_room85": {"type": "string"},
+    "human_approved": {"type": "boolean", "description": "PRODUCTION 은 사람만. AI 는 true 를 쓰지 않는다"}
+  }
+}
