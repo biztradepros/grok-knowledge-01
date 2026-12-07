@@ -1,4 +1,5 @@
 import copy
+import json
 import sys
 from pathlib import Path
 
@@ -32,7 +33,7 @@ def test_gate_rejects_duplicate_source():
 
 
 def test_gate_rejects_unverified_license_promotion():
-    c = card("MOT-SHOT-002")
+    c = card("MOT-EDIT-001")       # G05: license still UNKNOWN (G02 was verified in R163)
     c["status"] = "SOURCE_CHECKED"
     assert any("라이선스 미확인" in e for e in route.validate(with_cards(c)))
 
@@ -102,3 +103,16 @@ def test_stars_only_break_ties():
     sa, _ = route.score(a, intent, set())
     sb, _ = route.score(b, intent, set())
     assert 0 < sb - sa < 1.0   # 별점 100만 배도 기능 1개(3점)를 못 넘는다
+
+
+def test_r163_delta_g02_g03_checked_and_recipes_routable_for_draft():
+    by = {c["id"]: c for c in route.load()["cards"]}
+    assert by["G02"]["status"] == by["G03"]["status"] == "SOURCE_CHECKED"
+    assert (by["G02"]["license"]["spdx"], by["G03"]["license"]["spdx"]) == ("Apache-2.0", "MIT")
+    assert by["G02"]["source"]["commit"] == "4f563b9" and by["G03"]["source"]["commit"] == "aed9cfd"
+    assert by["C01"]["source"]["commit"] == "3d7fcf7"            # direct check; Gemini said 96dbd78
+    for text, fn in [("룩북 에디토리얼 마스크", "editorial-mask"), ("스포트라이트 상품 영상", "spotlight-reveal"),
+                     ("런웨이 컷아웃", "inset-cutout")]:
+        assert fn in route.parse_intent(text)["functions"]
+        res = route.route(text, mode="draft")
+        assert "INT-WPMC" in json.dumps(res, ensure_ascii=False), text  # noqa

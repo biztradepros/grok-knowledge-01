@@ -54,6 +54,10 @@ VOCAB = {
     r"편집|edit|컷": (["editing"], ["edit"]),
     r"용어|사전|dictionary|어휘": (["motion-dictionary"], ["brief"]),
     r"브랜드|brand": (["brand-kit"], ["style"]),
+    r"에디토리얼|editorial|잡지|매거진|룩북|lookbook": (["editorial-mask"], ["motion"]),
+    r"스포트라이트|spotlight|조명|빛": (["spotlight-reveal"], ["motion"]),
+    r"컷아웃|cutout|런웨이|runway|액자|프레임 열림": (["inset-cutout"], ["motion"]),
+    r"레시피|recipe|고급 모션": (["recipe-select"], ["motion"]),
 }
 DOMAIN_WORDS = {r"패션|의류|패딩|fashion": "fashion", r"쇼핑|상품|shopping|커머스": "shopping", r"숏폼|릴스|쇼츠|shortform": "shortform"}
 

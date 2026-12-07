@@ -1,18 +1,18 @@
 {
   "library": "NEX MOTION SKILL LIBRARY",
-  "version": "0.1.0",
-  "updated": "2026-12-07",
+  "version": "0.2.0",
+  "updated": "2026-12-08",
   "truth": "카드 정본은 이 파일(git). Notion ROOM85 는 사람용 열람 서가, NEX EVENT LEDGER 는 입고·변경 이벤트. 셋은 Event ID 와 URL 로 서로 가리킨다.",
-  "basis": "R162-COMMAND-01 SOURCE_INDEX(14) + R160 S3 + 내부 Skill. 별점은 R162 페이지의 공개 스냅샷이며 실시간 조회 아님. license 는 이 세션에서 원문을 직접 읽은 것만 확인으로 적는다.",
+  "basis": "R162-COMMAND-01 SOURCE_INDEX(14) + R160 S3 + 내부 Skill. 별점은 R162 페이지의 공개 스냅샷이며 실시간 조회 아님. license 는 이 세션에서 원문을 직접 읽은 것만 확인으로 적는다. R163: Gemini NATIVE-A1 RESULT(sha256 dc2678b4…) 인수, G02/G03/C01 은 Claude 가 원문 재확인.",
   "cards": [
     {
       "call_no": "MOT-STY-001", "id": "C01", "title": "mg-styles-15",
-      "source": {"kind": "github", "url": "https://github.com/Vincentwei1021/mg-styles-15", "commit": "UNKNOWN", "stars": 3576, "stars_basis": "R162 SOURCE_INDEX, 11/16 영상 스냅샷"},
-      "license": {"spdx": "MIT", "verified_by": "Claude, Firecrawl 공개 페이지 직접(2026-12-07)", "use": "principles"},
+      "source": {"kind": "github", "url": "https://github.com/Vincentwei1021/mg-styles-15", "commit": "3d7fcf7", "stars": 3576, "stars_basis": "R162 SOURCE_INDEX, 11/16 영상 스냅샷"},
+      "license": {"spdx": "MIT", "verified_by": "Claude, Firecrawl 공개 페이지 직접(2026-12-07, R163); 폰트 파일은 MIT 범위 밖", "use": "principles"},
       "status": "SOURCE_CHECKED",
       "facets": {"function": ["style-reference", "style-variation"], "stage": ["style"], "engine": ["prompt"], "output": ["style-guide"], "domain": ["general"]},
-      "summary": "15가지 모션 그래픽 스타일 필름·프롬프트·소스. 시안 A/B/C 의 스타일 방향을 고를 때 참고한다.",
-      "entrypoint": "", "evidence": {"tests": "NONE", "receipts": ["R162-COMMAND-01"]}, "human_approved": false
+      "summary": "15가지 모션 그래픽 스타일 필름·프롬프트·소스. 시안 A/B/C 의 스타일 방향을 고를 때 참고한다. 고정 커밋 3d7fcf7(merge PR #16, 37 commits)은 Claude 직접 확인. Gemini NATIVE-A1 은 96dbd78 로 보고해 불일치 — 이 카드는 직접 확인값을 적고 불일치를 기록한다.",
+      "entrypoint": "", "evidence": {"tests": "NONE", "receipts": ["R162-COMMAND-01", "R163-B-CLAUDE-01"]}, "human_approved": false
     },
     {
       "call_no": "MOT-STY-002", "id": "C02", "title": "openmotion",
@@ -57,7 +57,8 @@
       "status": "HOLD_SOURCE",
       "facets": {"function": ["creative-direction", "qa"], "stage": ["direction", "qa"], "engine": ["UNKNOWN"], "output": ["direction-notes"], "domain": ["general"]},
       "summary": "독점 라이선스. 규칙·문구·코드 어느 것도 흡수하지 않는다. 권리자 허가 전까지 라우팅 대상에서 영구 제외.",
-      "entrypoint": "", "evidence": {"tests": "NONE", "receipts": ["R162-A-CLAUDE-01"]},
+      "entrypoint": "",
+      "evidence": {"tests": "NONE", "receipts": ["R162-A-CLAUDE-01"]},
       "notion_room85": "https://app.notion.com/p/42fa3057000681348d05e0d80d7c87e1", "human_approved": false
     },
     {
@@ -81,21 +82,21 @@
     },
     {
       "call_no": "MOT-SHOT-002", "id": "G02", "title": "video-shotcraft",
-      "source": {"kind": "github", "url": "https://github.com/Vincentwei1021/video-shotcraft", "commit": "UNKNOWN", "stars": 25507, "stars_basis": "R162 SOURCE_INDEX, 12/07 tracker"},
-      "license": {"spdx": "UNKNOWN", "verified_by": "UNKNOWN", "use": "unknown"},
-      "status": "DISCOVERED",
+      "source": {"kind": "github", "url": "https://github.com/Vincentwei1021/video-shotcraft", "commit": "4f563b9", "stars": 25507, "stars_basis": "R162 SOURCE_INDEX, 12/07 tracker"},
+      "license": {"spdx": "Apache-2.0", "verified_by": "Claude, Firecrawl 공개 페이지 직접(2026-12-07, R163)", "use": "principles"},
+      "status": "SOURCE_CHECKED",
       "facets": {"function": ["shot-recipe", "camera-move"], "stage": ["storyboard", "motion"], "engine": ["prompt"], "output": ["shot-list"], "domain": ["general"]},
-      "summary": "샷 레시피와 카메라 무브. 라이선스 미확인.",
-      "entrypoint": "", "evidence": {"tests": "NONE", "receipts": ["R162-COMMAND-01"]}, "human_approved": false
+      "summary": "샷 레시피와 카메라 무브. 저장소 코드·문서는 Apache-2.0(head 4f563b9, 154 commits). 단 실행 런타임 Remotion 은 별도 라이선스(일정 규모 이상 회사 유료)이고 효과음은 Freesound 파일별 CC 라서 원리만 쓴다. R163 spotlight_sweep 의 '빛이 지나가며 드러냄' 발상만 참고.",
+      "entrypoint": "", "evidence": {"tests": "NONE", "receipts": ["R162-COMMAND-01", "R163-B-CLAUDE-01"]}, "human_approved": false
     },
     {
       "call_no": "MOT-EASE-002", "id": "G03", "title": "gsap-skills",
-      "source": {"kind": "github", "url": "https://github.com/greensock/gsap-skills", "commit": "UNKNOWN", "stars": 19597, "stars_basis": "R162 SOURCE_INDEX, GitPulse"},
-      "license": {"spdx": "UNKNOWN", "verified_by": "UNKNOWN", "use": "unknown"},
-      "status": "DISCOVERED",
+      "source": {"kind": "github", "url": "https://github.com/greensock/gsap-skills", "commit": "aed9cfd", "stars": 19597, "stars_basis": "R162 SOURCE_INDEX, GitPulse"},
+      "license": {"spdx": "MIT", "verified_by": "Claude, Firecrawl 공개 페이지 직접(2026-12-07, R163)", "use": "principles"},
+      "status": "SOURCE_CHECKED",
       "facets": {"function": ["easing", "mask-reveal", "stagger"], "stage": ["motion"], "engine": ["gsap-html"], "output": ["timeline"], "domain": ["general"]},
-      "summary": "이징, 마스크 등장, 순차(stagger). 라이선스 미확인.",
-      "entrypoint": "", "evidence": {"tests": "NONE", "receipts": ["R162-COMMAND-01"]}, "human_approved": false
+      "summary": "이징, 마스크 등장, 순차(stagger). 저장소는 MIT(head aed9cfd, 24 commits). GSAP 런타임은 설치하지 않으므로 원리만 Pillow 로 재구현(R163 3프레임 stagger, ease-out cubic 가격 등장).",
+      "entrypoint": "", "evidence": {"tests": "NONE", "receipts": ["R162-COMMAND-01", "R163-B-CLAUDE-01"]}, "human_approved": false
     },
     {
       "call_no": "MOT-RENDER-002", "id": "G04", "title": "remotion-dev/skills",
@@ -144,14 +145,14 @@
     },
     {
       "call_no": "MOT-RENDER-003", "id": "INT-WPMC", "title": "winter-padding-motion-card",
-      "aliases": ["R159-B", "SHOPPING V1 패딩 모션 카드"],
-      "source": {"kind": "internal", "url": "https://github.com/biztradepros/grok-knowledge-01/tree/claude/result-handoff-skill-production-e8q844/skills/winter-padding-motion-card", "commit": "718910e", "stars": null, "stars_basis": "내부"},
+      "aliases": ["R159-B", "SHOPPING V1 패딩 모션 카드", "R163 고급 모션 3종", "FASHION-R163-01/02/03"],
+      "source": {"kind": "internal", "url": "https://github.com/biztradepros/grok-knowledge-01/tree/claude/result-handoff-skill-production-e8q844/skills/winter-padding-motion-card", "commit": "23d5a68", "stars": null, "stars_basis": "내부"},
       "license": {"spdx": "MIT", "verified_by": "자체 LICENSE 파일", "use": "code"},
       "status": "EVALUATED",
-      "facets": {"function": ["product-card", "static-drafts", "human-gate", "spring", "mask-reveal", "stagger", "safe-zone", "grid", "typography-ko", "qa-frames", "parallel-verify"], "stage": ["style", "motion", "render", "qa"], "engine": ["pillow-ffmpeg"], "output": ["mp4-9x16", "png-drafts"], "domain": ["fashion", "shopping"]},
-      "summary": "상품 사진 1장·이름·가격으로 3~5초 무음 9:16 카드. 정적 시안 A/B/C → 사람 승인 → 렌더. 사진 무변형, 70%부터 정지, QA 10/50/90%. GPT/Codex 독립 검증 전.",
+      "facets": {"function": ["product-card", "static-drafts", "human-gate", "spring", "mask-reveal", "stagger", "safe-zone", "grid", "typography-ko", "qa-frames", "parallel-verify", "editorial-mask", "spotlight-reveal", "inset-cutout", "recipe-select"], "stage": ["style", "motion", "render", "qa"], "engine": ["pillow-ffmpeg"], "output": ["mp4-9x16", "png-drafts"], "domain": ["fashion", "shopping"]},
+      "summary": "상품 사진 1장·이름·가격으로 3~5초 무음 9:16 카드. 정적 시안 A/B/C → 사람 승인 → 렌더. 사진 무변형, 70%부터 정지, QA 10/50/90%. rev4: motion.recipe 로 editorial_mask(4s/30)·spotlight_sweep(5s/30)·runway_cutout(3s/24) 고급 모션 3종 선택, 기본값 v03 은 바이트 동일. GPT/Codex 독립 검증 전.",
       "entrypoint": "skills/winter-padding-motion-card/SKILL.md",
-      "evidence": {"tests": "pytest 25 PASS + matrix 18/18 PASS @718910e", "receipts": ["R162-A-CLAUDE-01"]},
+      "evidence": {"tests": "pytest 41 PASS + recipe matrix 18/18 PASS + V0.3 회귀 2건 해시 동일 @23d5a68", "receipts": ["R162-A-CLAUDE-01", "R163-B-CLAUDE-01"]},
       "notion_room85": "https://app.notion.com/p/42fa3057000681c7af10e38a663e960f", "human_approved": false
     }
   ]
