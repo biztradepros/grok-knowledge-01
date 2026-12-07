@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Winter padding motion card, revision 2.
+"""Winter padding motion card, revision 3 (V0.3, R162).
 
 Static drafts A/B/C -> human gate (hash-bound) -> silent 3-5 s 1080x1920 MP4.
 Engine: Pillow frames piped to FFmpeg (libx264, no audio), the approved R46/R47/R45 family.
@@ -12,6 +12,14 @@ Rev2 motion (R159-A, checked against the sources, see SOURCES.md):
   * background plate drifts 1.00 -> 1.05; the product photo is never scaled with it.
   * relative timeline (R160-D): 0-25 % product, 25-70 % text, 70-100 % hold.
   * every frame is a pure function of the frame index.
+
+Rev3 (R162 V0.3, C07 iart-ai/motion-design-skills MIT: shot-composition, motion-art-direction):
+  * 9:16 title-safe zone: top ~13 %, bottom ~19 %, sides ~8 %. All boxes on an 8 px grid.
+  * Premium motion personality: 0 % overshoot everywhere, text entries 0.5 s (350-600 ms),
+    product travel <= 24 px and scale 0.96 -> 1.00, hold >= 0.3 s.
+  * Korean names wrap by word (eojeol) into at most 2 lines; a name that cannot fit its box
+    fails the precheck instead of overlapping the product (R161-D long-name C defect).
+  * approvals are 'production' (human only) or 'test'; only production makes a card production-ready.
 
 Usage:
   render.py drafts INPUT.json OUT_DIR
@@ -33,16 +41,23 @@ from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
 
-REVISION = 2
+REVISION = 3
 W, H = 1080, 1920
-# Korean-safe text zone: clear of the top status bar and the bottom shorts UI
-# (bottom margin 330 px, as fixed in the R45/R47 subtitle overlap repair).
-SAFE = {"left": 90, "top": 250, "right": W - 90, "bottom": H - 330}
+# 9:16 title-safe zone (C07 shot-composition: top 12-14 %, bottom 18-20 %, sides ~6 %), widened
+# from rev2's 330 px bottom (R45/R47) to 368 px = 19.2 %. Every value is a multiple of 8.
+SAFE = {"left": 88, "top": 248, "right": W - 88, "bottom": H - 368}
+GRID = 8
 THIRDS = (H // 3, 2 * H // 3)          # 640, 1280: one text line per variant sits near one of these
 DEFAULTS = {"background": "#EEF3F8", "accent": "#1F3A5F", "text": "#111111"}
 PHASE = {"product_end": 0.25, "text_start": 0.25, "text_end": 0.70}   # R160-D relative timeline
 BG_DRIFT = 1.05
 REMOTION_DEFAULT = {"stiffness": 100.0, "damping": 10.0, "mass": 1.0}
+# Premium = 0 % overshoot. Clamping an underdamped spring still dips back below 1 after the clamp,
+# so use critical damping (damping = 2*sqrt(stiffness*mass)): monotonic, no bounce.
+PREMIUM = {"stiffness": 100.0, "damping": 20.0, "mass": 1.0}
+TEXT_ENTRY_SEC = 0.5          # Premium personality: 350-600 ms per entrance (C07 motion-art-direction)
+PRODUCT_SCALE_FROM, PRODUCT_TRAVEL = 0.96, 24   # Premium intensity budget: scale 0.96->1.0, travel <= 24 px
+NAME_MAX_LINES, LINE_GAP = 2, 1.25
 AI_NAMES = re.compile(r"claude|gpt|gemini|grok|copilot|bot|auto|agent|ai\b", re.I)
 HERE = Path(__file__).resolve().parent.parent
 
@@ -170,26 +185,38 @@ def timeline(n_frames: int, fps: int, stagger_sec: float) -> dict:
     p_end = PHASE["product_end"] * last
     t0, t_end = PHASE["text_start"] * last, PHASE["text_end"] * last
     step = round(stagger_sec * fps)
+    dur = float(round(TEXT_ENTRY_SEC * fps))
     tl = {"product": (0.0, p_end), "background": (0.0, t_end)}   # start 0, so duration == end
     for i, key in enumerate(("badge", "name", "price")):
-        start = t0 + i * step
-        tl[key] = (start, max(1.0, t_end - start))
+        tl[key] = (t0 + i * step, dur)
     return tl
+
+
+def timeline_ok(n_frames: int, fps: int, stagger_sec: float) -> bool:
+    """Every text entry finishes by the 70 % mark, leaving the hold (>= 0.3 s) untouched."""
+    tl = timeline(n_frames, fps, stagger_sec)
+    end70 = PHASE["text_end"] * (n_frames - 1)
+    hold_sec = (n_frames - 1 - end70) / fps
+    return all(tl[k][0] + tl[k][1] <= end70 + 1e-9 for k in ("badge", "name", "price")) and hold_sec >= 0.3
 
 
 # ---------------------------------------------------------------- layout
 def layout(variant: str) -> dict:
     """Static layouts. Boxes are (x0, y0, x1, y1). Text boxes stay inside SAFE."""
-    if variant == "A":  # product center, name on the lower third line, price below
-        return {"photo": (140, 340, 940, 1240), "name": (90, 1260, 990, 1360),
-                "price": (90, 1390, 990, 1520), "badge": (90, 250, 400, 320)}
+    if variant == "A":  # hero product centred, name on the lower third line, price below
+        return {"photo": (136, 336, 944, 1232), "name": (88, 1264, 992, 1408),
+                "price": (88, 1424, 992, 1544), "badge": (88, 248, 400, 312)}
     if variant == "B":  # product top, price bar on the lower third line
-        return {"photo": (90, 340, 990, 1100), "name": (90, 1130, 990, 1230),
-                "price": (90, 1260, 990, 1410), "badge": (690, 250, 990, 320)}
-    if variant == "C":  # product right, name on the upper third line
-        return {"photo": (490, 420, 1050, 1420), "name": (90, 620, 470, 760),
-                "price": (90, 800, 470, 920), "badge": (90, 500, 380, 570)}
+        return {"photo": (88, 336, 992, 1096), "name": (88, 1112, 992, 1256),
+                "price": (88, 1272, 992, 1416), "badge": (688, 248, 992, 312)}
+    if variant == "C":  # product right, text column left, name on the upper third line
+        return {"photo": (496, 416, 1048, 1424), "name": (88, 616, 472, 824),
+                "price": (88, 840, 472, 952), "badge": (88, 536, 376, 600)}
     raise ValueError(variant)
+
+
+def on_grid(variant: str) -> bool:
+    return all(v % GRID == 0 for box in layout(variant).values() for v in box)
 
 
 def overlaps(a, b) -> bool:
@@ -281,21 +308,73 @@ def rise(canvas: Image.Image, box, progress: float, paint) -> None:
     canvas.paste(layer, (x0, y0), layer)
 
 
+def wrap_words(text: str, font, max_w: int) -> list[str]:
+    """Greedy wrap on spaces (Korean keep-all: never split inside an eojeol).
+    A single word wider than the box is broken by characters as a last resort."""
+    lines, cur = [], ""
+    for word in text.split():
+        trial = f"{cur} {word}".strip()
+        if font.getlength(trial) <= max_w:
+            cur = trial
+            continue
+        if cur:
+            lines.append(cur)
+        if font.getlength(word) <= max_w:
+            cur = word
+        else:                                   # break an over-long word by characters
+            cur = ""
+            for ch in word:
+                if font.getlength(cur + ch) > max_w and cur:
+                    lines.append(cur)
+                    cur = ch
+                else:
+                    cur += ch
+    if cur:
+        lines.append(cur)
+    return lines
+
+
+def block_height(font, n_lines: int) -> int:
+    asc, desc = font.getmetrics()
+    return round((asc + desc) * (1 + (n_lines - 1) * LINE_GAP))
+
+
+def fit_block(font_path: str, text: str, box, start: int, max_lines: int, floor: int = 32):
+    """Largest size (step 2) whose wrapped lines fit the box. Prefers fewer lines at equal size.
+    Returns (font, lines) or (None, []) when even `floor` does not fit."""
+    bw, bh = box[2] - box[0], box[3] - box[1]
+    for size in range(start, floor - 1, -2):
+        f = _font(font_path, size)
+        lines = wrap_words(text, f, bw)
+        if len(lines) <= max_lines and block_height(f, len(lines)) <= bh and \
+                all(f.getlength(l) <= bw for l in lines):
+            return f, lines
+    return None, []
+
+
+@lru_cache(maxsize=64)
+def _specs(font_path: str, name: str, price: str, variant: str):
+    L = layout(variant)
+    nf, nl = fit_block(font_path, name, L["name"], 72, NAME_MAX_LINES)
+    pf, pl = fit_block(font_path, price, L["price"], 96, 1, floor=48)
+    return {"name": (nl, nf), "price": (pl, pf)}
+
+
 def text_specs(data: dict, variant: str) -> dict:
-    p, L, fp = data["product"], layout(variant), data["font_path"]
-    return {"name": (p["name"], fit_font(fp, p["name"], L["name"][2] - L["name"][0], 72)),
-            "price": (price_text(p["price_krw"]),
-                      fit_font(fp, price_text(p["price_krw"]), L["price"][2] - L["price"][0], 96))}
+    p = data["product"]
+    return _specs(data["font_path"], p["name"], price_text(p["price_krw"]), variant)
 
 
 def text_fits_boxes(data: dict, variant: str) -> bool:
-    """Settled text must sit wholly inside its mask box, so the mask never clips it at rest."""
-    L = layout(variant)
-    for key, (txt, f) in text_specs(data, variant).items():
-        bx = f.getbbox(txt)
-        if bx[2] > L[key][2] - L[key][0] or bx[3] > L[key][3] - L[key][1]:
-            return False
-    return True
+    """Name (<= 2 lines) and price (1 line) must fit their mask boxes at rest; else FAIL, never overlap."""
+    return all(f is not None for _, f in text_specs(data, variant).values())
+
+
+def draw_lines(g, lines, font, off, fill):
+    asc, desc = font.getmetrics()
+    step = round((asc + desc) * LINE_GAP)
+    for i, line in enumerate(lines):
+        g.text((0, off + i * step), line, font=font, fill=fill)
 
 
 def draw_frame(data: dict, variant: str, frame: int, n_frames: int) -> Image.Image:
@@ -306,13 +385,14 @@ def draw_frame(data: dict, variant: str, frame: int, n_frames: int) -> Image.Ima
 
     def prog(key, clamp=False):
         start, dur = tl[key]
-        return spring(frame, fps, start, dur, clamp=clamp)
+        return spring(frame, fps, start, dur, clamp=clamp, cfg=PREMIUM)
 
     canvas = background_at(th, prog("background", clamp=True))
     d = ImageDraw.Draw(canvas)
 
-    pe = prog("product", clamp=True)            # product: solid, no overshoot
-    place_photo(canvas, _photo(p["photo_path"]), L["photo"], scale=0.92 + 0.08 * pe, dy=round(40 * (1 - pe)))
+    pe = prog("product", clamp=True)            # product: hero, solid, no overshoot
+    place_photo(canvas, _photo(p["photo_path"]), L["photo"],
+                scale=PRODUCT_SCALE_FROM + (1 - PRODUCT_SCALE_FROM) * pe, dy=round(PRODUCT_TRAVEL * (1 - pe)))
 
     if variant == "B":
         d.rectangle((0, L["price"][1] - 10, W, L["price"][3] + 10), fill=th["accent"])
@@ -321,14 +401,16 @@ def draw_frame(data: dict, variant: str, frame: int, n_frames: int) -> Image.Ima
     if p.get("badge"):
         bf = _font(data["font_path"], 40)
         bw, bh = L["badge"][2] - L["badge"][0], L["badge"][3] - L["badge"][1]
-        rise(canvas, L["badge"], prog("badge"), lambda g, off: (
+        rise(canvas, L["badge"], prog("badge", clamp=True), lambda g, off: (
             g.rounded_rectangle((0, off, bw - 1, off + bh - 1), radius=18, fill=th["accent"]),
             g.text((20, off + 12), p["badge"], font=bf, fill="#FFFFFF")))
-    name, nf = specs["name"]
-    rise(canvas, L["name"], prog("name"), lambda g, off: g.text((0, off), name, font=nf, fill=th["text"]))
-    price, pf = specs["price"]
+    name_lines, nf = specs["name"]
+    rise(canvas, L["name"], prog("name", clamp=True),
+         lambda g, off: draw_lines(g, name_lines, nf, off, th["text"]))
+    price_lines, pf = specs["price"]
     pc = "#FFFFFF" if variant == "B" else th["accent"]
-    rise(canvas, L["price"], prog("price"), lambda g, off: g.text((0, off), price, font=pf, fill=pc))
+    rise(canvas, L["price"], prog("price", clamp=True),
+         lambda g, off: draw_lines(g, price_lines, pf, off, pc))
     return canvas
 
 
@@ -353,9 +435,9 @@ def precheck(data: dict) -> dict:
     checks["product_unobstructed"] = "PASS" if all(product_unobstructed(v) for v in "ABC") else "FAIL"
     checks["thirds_alignment"] = "PASS" if all(on_thirds(v) for v in "ABC") else "FAIL"
     checks["text_fits_mask"] = "PASS" if all(text_fits_boxes(data, v) for v in "ABC") else "FAIL"
-    tl = timeline(n_frames_of(data), data["fps"], data["motion"]["stagger_sec"])
-    checks["stagger_inside_text_phase"] = "PASS" if all(
-        tl[k][1] >= 1 for k in ("badge", "name", "price")) else "FAIL"
+    checks["grid_8px"] = "PASS" if all(on_grid(v) for v in "ABC") else "FAIL"
+    checks["stagger_inside_text_phase"] = "PASS" if timeline_ok(
+        n_frames_of(data), data["fps"], data["motion"]["stagger_sec"]) else "FAIL"
     return checks
 
 
@@ -395,8 +477,11 @@ def read_approval(path, data: dict, drafts: list[dict]) -> tuple[bool, str | Non
     v, who = a.get("variant"), a.get("approver")
     if a.get("approved") is not True or v not in ("A", "B", "C") or not who:
         return False, v, who, "approval incomplete"
-    if a.get("approver_type") != "human" or AI_NAMES.search(str(who)):
-        return False, v, who, "approval is not declared by a human"
+    kind = a.get("approval_kind", "production")
+    if kind not in ("production", "test"):
+        return False, v, who, "unknown approval_kind"
+    if kind == "production" and (a.get("approver_type") != "human" or AI_NAMES.search(str(who))):
+        return False, v, who, "production approval is not declared by a human"
     if a.get("job_id") != data["job_id"] or a.get("task_id") != data["task_id"]:
         return False, v, who, "approval is for another JOB/TASK"
     match = [d for d in drafts if d["variant"] == v]
@@ -432,6 +517,7 @@ def render_video(data: dict, out: Path, approval) -> dict:
     ok, v, who, why = read_approval(approval, data, res["drafts"])
     res["gate"] = {"required": True, "approved": ok, "variant": v, "approver": who}
     res["checks"]["human_gate"] = "PASS" if ok else "FAIL"
+    kind = json.loads(Path(approval).read_text(encoding="utf-8")).get("approval_kind", "production") if ok else None
     if not ok:
         res["status"] = "WAIT_HUMAN_GATE"
         print(f"HUMAN GATE: {why}", file=sys.stderr)
@@ -476,11 +562,14 @@ def render_video(data: dict, out: Path, approval) -> dict:
         f = extract_frame(path, idx, fps, out / f"qa_frame_{idx:04d}.png")
         qa.append({"index": idx, "path": str(f), "sha256": sha256(f)})
     c["qa_frames_decoded"] = "PASS" if len(qa) == 3 else "FAIL"
+    c["production_approval"] = "PASS" if kind == "production" else "SKIP"   # test approvals never ship
     res["status"] = "PASS" if "FAIL" not in c.values() else "FAIL"
 
     receipt = {
         "revision": REVISION, "job_id": data["job_id"], "task_id": data["task_id"], "attempt": data["attempt"],
-        "approval_ref": {"path": str(approval), "sha256": sha256(Path(approval)), "approver": who, "variant": v},
+        "approval_ref": {"path": str(approval), "sha256": sha256(Path(approval)), "approver": who,
+                         "variant": v, "approval_kind": kind},
+        "production_ready": kind == "production" and res["status"] == "PASS",
         "input_sha256": input_sha256(data),
         "preview_sha256": [d["sha256"] for d in res["drafts"] if d["variant"] == v][0],
         "frame_indices": [q["index"] for q in qa], "qa_frames": qa, "n_frames": n, "fps": fps,

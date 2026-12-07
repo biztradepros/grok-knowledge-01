@@ -1,13 +1,13 @@
 {
-  "asset_id": "PENDING (ROOM85 자산번호는 R159-C GPT 검증 통과 후 부여)",
+  "asset_id": "PENDING (ROOM85 자산번호는 GPT/Codex 검증 통과 후 부여)",
   "name": "winter-padding-motion-card",
-  "version": "0.2.0",
-  "revision": 2,
-  "job_id": "DF-NEX-KNOWLEDGE-LOOP-R159-20261207",
-  "task_id": "R159-B",
+  "version": "0.3.0",
+  "revision": 3,
+  "job_id": "DF-NEX-TECH-SYNTHESIS-R162",
+  "task_id": "R162-A-CLAUDE",
   "attempt": 1,
-  "status": "REV2_READY_FOR_R159C",
-  "status_reason": "R159-A 원문(R159-A-RESULT-01) 인수·출처 대조 후 연출 반영. 사람 승인·실제 상품 렌더 전. ROOM85 등록은 GPT R159-C 판정 후.",
+  "status": "V0.3_READY_FOR_GPT_VERIFY",
+  "status_reason": "R161 보존(34375dc, 35ee178) 위에 V0.3 합성. 병렬 생산검증 18/18 PASS(테스트 승인). 실제 승인 소재·사람 제작 승인 없음 → 운영 HOLD. ROOM85 자산번호는 GPT/Codex 검증 후.",
   "producer": {
     "runner": "native-claude-code",
     "run_id": "UNKNOWN",
@@ -23,48 +23,52 @@
     "code": "MIT",
     "fixture": "합성 그림, 실제 상품 아님",
     "font": "시스템 폰트, 미포함",
-    "external": "외부 코드 미포함. 규칙만 참고(SOURCES.md). remotion-dev/skills 라이선스 미확인"
+    "external": "외부 코드 미포함. 규칙만 참고(SOURCES.md): C07·C01 MIT 원칙, C06 독점 → HOLD_SOURCE 로 미반영. remotion-dev/skills 라이선스 미확인"
   },
-  "human_gate": "렌더 전 사람 승인 파일 필수: approver_type human, JOB/TASK, 시안, draft_sha256, input_sha256 모두 일치",
+  "human_gate": "렌더 전 승인 파일 필수(JOB/TASK, 시안, draft_sha256, input_sha256 일치). approval_kind production 은 사람만이며 production_ready 를 만든다. test 는 기계 가능, production_ready 항상 false.",
   "verification": {
-    "tests": "pytest 18 passed (2026-12-07, rev2)",
-    "sample_render": {
-      "variant": "B",
-      "approval": "샘플용 승인 파일(사람 결정 아님)",
-      "sha256": "921dd35a486b65b4e65c76c326777e84dac4c8b2538f8b6c58cd6deae10cbed4",
-      "width": 1080,
-      "height": 1920,
-      "fps": 30,
-      "duration_sec": 4.0,
-      "frames": 120,
-      "has_audio": false,
-      "qa_frame_indices": [
-        11,
-        59,
-        107
-      ],
-      "stored": "로컬 임시 폴더만, 저장소·Drive 미보존"
+    "tests": "pytest 25 passed (2026-12-07, rev3)",
+    "parallel_matrix": {
+      "cases": 18,
+      "pass": 18,
+      "workers": 4,
+      "wall_sec": 40.48,
+      "sum_render_sec": 150.05,
+      "production_ready_any": false,
+      "matrix": "{3s/24, 4s/30, 5s/30} x {A,B,C} x {short,long name}",
+      "report": "evidence/R162/parallel_verification.json",
+      "contact_sheet": "evidence/R162/qa90_contact_sheet.png",
+      "mp4": "로컬 임시 폴더만, 저장소 미보존"
     }
   },
   "files": {
     "INPUT_SCHEMA.json": "0e4281ec8640b89e9a7d2047130b6f9e2813ba2a5c7e9ead9a1264dd7b41a628",
     "LICENSE": "6138e509f6326f77c753d910c0cc9e0ec8dcc572e96ca882e3390568cb3aaa86",
     "OUTPUT_SCHEMA.json": "485a1e2cf1c5473fe17fb55b78dddc3ce372a107436fac6ced105bf5b5bd3090",
-    "SKILL.md": "3084ad2bbff8cc460636e5f2ab2469b56569479f2b314ebcc7ae562797e24cd3",
-    "SOURCES.md": "fdfc99b256074cc3feaf688ac467dad5f60f058097ce90b758f9fdbaa2e35bfe",
+    "SKILL.md": "d25d73fcd4b368304cdb3d49ae82e7a9ac7581cc801cdcf4dc6b8f6a5e7bebd8",
+    "SOURCES.md": "8f8fc60daac423da775c1533ee71ae3426feb0053213e77109cb8e2e90b15726",
+    "evidence/R162/parallel_verification.json": "e2e6b537840c50eb16c65355d458f8285a4d4f351bb417274103df798bffdbe6",
+    "evidence/R162/qa90_contact_sheet.png": "b52cc11c29d0d558a4f389d865a60b71ecf3c1c815fe7fc4388e5e351ed1defb",
     "examples/fixture_padding.png": "e0d4b379aaa626a7bc84e3a2510aa76263c14ae5f1184adfa072291d51982295",
     "examples/input.example.json": "fa904849ee859212ca15b0cfc7507656124d72f6f0463ab41f375e1bba288549",
     "scripts/make_fixture.py": "50da3fb7f216d6784476b4a89ed8d92a5126a8356b31a64b4a6ea15fe2366865",
-    "scripts/render.py": "7eca21302804e9161e3866d2683c6e1a427470a8d6b9b9e9d9aea33341011816",
-    "tests/test_skill.py": "786ebc896934bd8baebd5ec73fcfdd8b0cc9491fc6769f8baf02e7fcec2dcf6b"
+    "scripts/render.py": "0637199d3157f8d37a7fbda6a7ae342292bf69339b317e0921e73559a33f1aa8",
+    "scripts/verify_matrix.py": "c433be309208c073e4e19bf53148d27f1b88584cb4846058088cd91f577bc50f",
+    "tests/test_skill.py": "6e0499e4b25259581363b81c72a89a7c1b69afad4df1cb6c53ebd793ffb30956"
   },
   "parent_revision": {
-    "revision": 1,
-    "commit": "34375dc7008e6886dc814ad95294fca8ea3bf83a"
+    "revision": 2,
+    "commit": "35ee178",
+    "preserved": [
+      "34375dc7008e6886dc814ad95294fca8ea3bf83a",
+      "35ee178"
+    ]
   },
   "inputs_consumed": [
     "R159-COMMAND-01",
     "R159-A-RESULT-01",
-    "R160-D-DOT-RESULT-01"
+    "R160-D-DOT-RESULT-01",
+    "R162-COMMAND-01",
+    "R161-D-DOT-QA-01"
   ]
 }

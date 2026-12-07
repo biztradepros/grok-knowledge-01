@@ -98,6 +98,7 @@ def test_render_after_approval_silent_4s(job, tmp_path):
     rc = json.loads((out / "qa_receipt.json").read_text(encoding="utf-8"))
     assert rc["frame_indices"] == [11, 59, 107]          # floor(119 * [0.1, 0.5, 0.9])
     assert rc["sha256"] == v["sha256"] and rc["input_sha256"] == render.input_sha256(data)
+    assert rc["production_ready"] is True and res["checks"]["production_approval"] == "PASS"
 
 
 def test_product_pixels_not_recolored(job):
@@ -121,6 +122,7 @@ def test_product_pixels_not_recolored(job):
 # ---------------------------------------------------------------- rev2
 @pytest.mark.parametrize("over,why", [
     ({"approver_type": "machine"}, "not human"),
+    ({"approval_kind": "maybe"}, "unknown kind"),
     ({"approver": "claude-auto"}, "ai name"),
     ({"task_id": "R159-X"}, "other task"),
     ({"approved_variant": "A"}, "variant/hash mismatch"),
@@ -155,10 +157,11 @@ def test_timeline_order_and_phases():
     tl = render.timeline(120, 30, 0.15)
     starts = [tl[k][0] for k in ("badge", "name", "price")]
     assert starts == sorted(starts) and starts[1] - starts[0] == 4 and starts[2] - starts[1] == 4  # 0.15 s @30fps
-    end70 = 0.70 * 119
     for k in ("badge", "name", "price"):
-        assert abs(tl[k][0] + tl[k][1] - end70) < 1e-6
+        assert 0.35 * 30 <= tl[k][1] <= 0.6 * 30                       # Premium 350-600 ms entries
+        assert tl[k][0] + tl[k][1] <= 0.70 * 119                        # done before the hold
     assert tl["product"][1] == pytest.approx(0.25 * 119)
+    assert render.timeline_ok(72, 24, 0.15) and render.timeline_ok(150, 30, 0.3)
 
 
 @pytest.mark.parametrize("dur,fps", [(3, 24), (5, 30)])
@@ -189,3 +192,80 @@ def test_frames_are_pure(job):
     inp, _ = job
     data = render.load_input(inp)
     assert render.draw_frame(data, "C", 37, 120).tobytes() == render.draw_frame(data, "C", 37, 120).tobytes()
+
+
+# ---------------------------------------------------------------- rev3 (R162 V0.3)
+LONG = "여성 롱 덕다운 후드 패딩 점퍼 프리미엄"          # 21 chars, R161-D long-name C case
+
+
+def test_long_name_c_wraps_without_overlap(job):
+    inp, out = job
+    data = render.load_input(inp)
+    data["product"]["name"] = LONG
+    res = render.make_drafts(data, out)
+    assert res["status"] == "WAIT_HUMAN_GATE", res["checks"]
+    for v in "ABC":
+        lines, f = render.text_specs(data, v)["name"]
+        assert f is not None and 1 <= len(lines) <= 2
+        assert " ".join(lines) == LONG                     # wrapped on spaces only, nothing lost
+        L = render.layout(v)
+        assert all(f.getlength(l) <= L["name"][2] - L["name"][0] for l in lines)
+        assert render.block_height(f, len(lines)) <= L["name"][3] - L["name"][1]
+    # pixels: nothing drawn by text into the photo box of C beyond what the photo itself draws
+    still = render.draw_still(data, "C")
+    data2 = json.loads(json.dumps(data)); data2["product"]["name"] = "가"
+    render._specs.cache_clear()
+    assert still.crop(render.layout("C")["photo"]).tobytes() == \
+        render.draw_still(data2, "C").crop(render.layout("C")["photo"]).tobytes()
+
+
+def test_name_that_cannot_fit_fails_not_overlaps(job):
+    inp, out = job
+    data = render.load_input(inp)
+    data["product"]["name"] = "가" * 24                  # one 24-char word, no space to wrap on
+    data["font_path"] = data["font_path"]
+    render._specs.cache_clear()
+    res = render.make_drafts(data, out)
+    # either it fits by character breaking within 2 lines, or the precheck fails; never overlap
+    ok = all(render.text_fits_boxes(data, v) for v in "ABC")
+    assert (res["status"] == "WAIT_HUMAN_GATE") == ok
+
+
+def test_grid_and_safe_zone_percentages():
+    assert all(render.on_grid(v) for v in "ABC")
+    s = render.SAFE
+    assert 0.12 <= s["top"] / 1920 <= 0.14
+    assert 0.18 <= (1920 - s["bottom"]) / 1920 <= 0.20
+    assert s["left"] / 1080 >= 0.06
+
+
+def test_premium_no_overshoot(job):
+    inp, _ = job
+    data = render.load_input(inp)
+    n = render.n_frames_of(data)
+    tl = render.timeline(n, data["fps"], 0.15)
+    for k in ("product", "background", "badge", "name", "price"):
+        st, du = tl[k]
+        vals = [render.spring(f, data["fps"], st, du, cfg=render.PREMIUM) for f in range(n)]
+        assert max(vals) <= 1.0 + 1e-12, k                                 # 0 % overshoot
+        assert all(b >= a - 1e-12 for a, b in zip(vals, vals[1:])), k      # never reverses
+
+
+@pytest.mark.skipif(not shutil.which("ffmpeg"), reason="ffmpeg missing")
+def test_test_approval_never_production_ready(job, tmp_path):
+    inp, out = job
+    data = render.load_input(inp)
+    appr = approve(tmp_path, render.make_drafts(data, out), data, "A",
+                   approval_kind="test", approver="claude-test-run", approver_type="test")
+    res = render.render_video(data, out, appr)
+    assert res["status"] == "PASS" and res["checks"]["production_approval"] == "SKIP"
+    rc = json.loads((out / "qa_receipt.json").read_text(encoding="utf-8"))
+    assert rc["production_ready"] is False and rc["approval_ref"]["approval_kind"] == "test"
+
+
+def test_production_needs_human(job, tmp_path):
+    inp, out = job
+    data = render.load_input(inp)
+    appr = approve(tmp_path, render.make_drafts(data, out), data, "A",
+                   approval_kind="production", approver="claude-test-run", approver_type="test")
+    assert render.render_video(data, out, appr)["status"] == "WAIT_HUMAN_GATE"

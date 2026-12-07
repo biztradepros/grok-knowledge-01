@@ -1,4 +1,4 @@
-# 출처 대조 — R159-B revision 2
+# 출처 대조 — revision 3 (V0.3, R162) / revision 2 (R159-B)
 
 접근일 2026-12-07. 외부 원문은 Firecrawl 로 공개 페이지를 직접 읽었다(GitHub API 는 이 세션 권한 밖). 코드는 복제하지 않았고 규칙만 옮겼다.
 
@@ -22,3 +22,16 @@
 | 3. 삼등분선, 0.15초 간격 | **출처 미확인** (motion-director 는 "한 박자에 한 단어", "2~4초마다 새 것" 이라고만 씀) | 제안값으로 채택, `motion.stagger_sec` 로 조정 가능. 삼등분은 ±40px 검사로만 |
 
 R159-A 페이지의 damping 100 예시값(0.947)은 문서 위젯 설정을 알 수 없어 재현·사용하지 않았다.
+
+## R162 V0.3 추가 (접근일 2026-12-07, Firecrawl 로 공개 페이지 직접 읽음)
+
+| ID | 출처 | 라이선스 | 확인 | 반영 |
+|---|---|---|---|---|
+| R162 | Notion `DF-NEX-TECH-SYNTHESIS-R162` 지시 페이지 | — | 직접 읽음 | 소재 색·형태 유지, 확대 크롭 금지, 배경 드리프트 5% 이하, 순차 글 등장, 70%부터 읽기 정지, QA 10/50/90%, 승인 시안·입력 해시 대조, 사람 승인과 테스트 승인 분리 |
+| R161-D | Notion `R161-D-DOT-QA-01` | — | 직접 읽음 | C 시안 긴 상품명 겹침 결함 → 줄바꿈·FAIL 로 수정 |
+| C07 | https://github.com/iart-ai/motion-design-skills | **MIT** | 원문 읽음 | 9:16 안전영역(위 약 13%, 아래 약 19%), 8px 격자, 프리미엄 성격(작은 이동·약한 확대·넘침 없음). 코드 복제 없음 |
+| C01 | https://github.com/Vincentwei1021/mg-styles-15 | **MIT** | 원문 읽음 | 스타일 분류만 참고. 수치·코드 직접 반영 없음 |
+| C06 | https://github.com/imMamdouhaboammar/motion-graphics-skills | **독점(All Rights Reserved)** | 원문 읽음 | **흡수 금지 → HOLD_SOURCE**. 규칙·문구 모두 반영하지 않음 |
+| C02~C05 | nexu-io/openmotion, alchaincyf/huashu-motion, cth9191/animate, patch-gg/pixelfx (GPT 7 목록) | 이번 세션에서 미확인 | 목록만 봄 | 반영 없음 |
+
+위 원칙 중 수치(13%/19%, 8px, 0.96 배·24px, 0.5초)는 이 저장소에서 정한 구현값이며 원문의 정확한 수치를 옮긴 것이 아니다.
