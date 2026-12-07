@@ -1,0 +1,69 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "df-nex/winter-padding-motion-card/output/1.0.0",
+  "title": "Winter padding motion card result",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["job_id", "task_id", "attempt", "stage", "status", "drafts", "gate", "video", "checks", "cost", "execution"],
+  "properties": {
+    "job_id": {"type": "string"},
+    "task_id": {"type": "string"},
+    "attempt": {"type": "integer", "minimum": 1},
+    "stage": {"type": "string", "enum": ["DRAFTS", "RENDER"]},
+    "status": {"type": "string", "enum": ["WAIT_HUMAN_GATE", "PASS", "FAIL"]},
+    "drafts": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["variant", "path", "sha256"],
+        "properties": {
+          "variant": {"type": "string", "enum": ["A", "B", "C"]},
+          "path": {"type": "string"},
+          "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+        }
+      }
+    },
+    "gate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["required", "approved", "variant", "approver"],
+      "properties": {
+        "required": {"const": true},
+        "approved": {"type": "boolean"},
+        "variant": {"type": ["string", "null"], "enum": ["A", "B", "C", null]},
+        "approver": {"type": ["string", "null"]}
+      }
+    },
+    "video": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "required": ["path", "sha256", "width", "height", "fps", "duration_sec", "has_audio"],
+      "properties": {
+        "path": {"type": "string"},
+        "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "width": {"const": 1080},
+        "height": {"const": 1920},
+        "fps": {"type": "integer"},
+        "duration_sec": {"type": "number", "minimum": 3, "maximum": 5.1},
+        "has_audio": {"const": false}
+      }
+    },
+    "checks": {
+      "type": "object",
+      "additionalProperties": {"type": "string", "enum": ["PASS", "FAIL", "SKIP"]}
+    },
+    "cost": {"type": "string", "description": "로컬 렌더는 0 외부 호출. 미확인이면 UNKNOWN."},
+    "execution": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["runner", "run_id"],
+      "properties": {
+        "runner": {"type": "string", "enum": ["native-claude-code", "managed-claude", "other"]},
+        "run_id": {"type": "string", "description": "모르면 UNKNOWN"}
+      }
+    }
+  }
+}

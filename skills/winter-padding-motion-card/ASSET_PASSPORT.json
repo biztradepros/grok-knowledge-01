@@ -1,0 +1,54 @@
+{
+  "asset_id": "PENDING (ROOM85 자산번호는 R159-C GPT 검증 통과 후 부여)",
+  "name": "winter-padding-motion-card",
+  "version": "0.1.0",
+  "revision": 1,
+  "job_id": "DF-NEX-KNOWLEDGE-LOOP-R159-20261207",
+  "task_id": "R159-B",
+  "attempt": 1,
+  "status": "WAIT_INPUT",
+  "status_reason": "R159-A 원문이 Notion EVENT LEDGER 에 없음. 엔진·스키마·검사·HUMAN GATE 는 완성, 외부 연출 규격 반영은 A 수신 후 revision 2.",
+  "producer": {
+    "runner": "native-claude-code",
+    "run_id": "UNKNOWN",
+    "session": "claude/result-handoff-skill-production-e8q844"
+  },
+  "engine": "Pillow 13 + FFmpeg 6.1 libx264, 로컬",
+  "cost": {
+    "external_calls": 0,
+    "render": "로컬 CPU",
+    "model_tokens": "UNKNOWN"
+  },
+  "rights": {
+    "code": "MIT",
+    "fixture": "합성 그림, 실제 상품 아님",
+    "font": "시스템 폰트, 미포함"
+  },
+  "human_gate": "렌더 전 사람 승인 파일 필수(draft_sha256 일치)",
+  "verification": {
+    "tests": "pytest 7 passed (2026-12-07)",
+    "sample_render": {
+      "variant": "B",
+      "approval": "테스트용 자동 승인 — 사람 승인 아님",
+      "sha256": "987e9b72686ed31198aa218b25d06c02204e875b2350323e23cb371aca1f9d1f",
+      "width": 1080,
+      "height": 1920,
+      "fps": 30,
+      "duration_sec": 4.0,
+      "has_audio": false,
+      "stored": "로컬 임시 폴더만, 저장소·Drive 미보존"
+    }
+  },
+  "files": {
+    "INPUT_SCHEMA.json": "e277400b2bc88190dde41a5b15a2962ceeeda185d2e8c669a144c2b6440d6ba0",
+    "LICENSE": "6138e509f6326f77c753d910c0cc9e0ec8dcc572e96ca882e3390568cb3aaa86",
+    "OUTPUT_SCHEMA.json": "485a1e2cf1c5473fe17fb55b78dddc3ce372a107436fac6ced105bf5b5bd3090",
+    "SKILL.md": "5c227a129f994583c71fdf2e87ae41247ad806a933deae7216aa3a2eaf301858",
+    "SOURCES.md": "be1676f1f7ffe1d91c56c4078f58c74d4f90ac1812a99100ec5743b8d6e65774",
+    "examples/fixture_padding.png": "e0d4b379aaa626a7bc84e3a2510aa76263c14ae5f1184adfa072291d51982295",
+    "examples/input.example.json": "fa904849ee859212ca15b0cfc7507656124d72f6f0463ab41f375e1bba288549",
+    "scripts/make_fixture.py": "50da3fb7f216d6784476b4a89ed8d92a5126a8356b31a64b4a6ea15fe2366865",
+    "scripts/render.py": "0a773e857f1ab5bb7580679d93719a1064b0ed5667dd4806dfc0689e8c885ad8",
+    "tests/test_skill.py": "3d07d2257eafa6523651dc0b7af9700743acee3431f4fbfaf661ef720573709a"
+  }
+}

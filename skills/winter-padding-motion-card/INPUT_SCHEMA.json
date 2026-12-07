@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "df-nex/winter-padding-motion-card/input/1.0.0",
+  "title": "Winter padding motion card input",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["job_id", "task_id", "product", "duration_sec"],
+  "properties": {
+    "job_id": {"type": "string", "pattern": "^DF-[A-Z0-9-]+$"},
+    "task_id": {"type": "string", "minLength": 1},
+    "attempt": {"type": "integer", "minimum": 1, "default": 1},
+    "product": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["photo_path", "name", "price_krw"],
+      "properties": {
+        "photo_path": {"type": "string", "minLength": 1, "description": "실제 상품 사진. 색·형태 보정 없이 크기·위치만 바꾼다."},
+        "name": {"type": "string", "minLength": 1, "maxLength": 24},
+        "price_krw": {"type": "integer", "minimum": 0},
+        "badge": {"type": "string", "maxLength": 10, "description": "선택. 예: 겨울 신상"}
+      }
+    },
+    "duration_sec": {"type": "number", "minimum": 3, "maximum": 5},
+    "fps": {"type": "integer", "enum": [24, 30], "default": 30},
+    "font_path": {"type": "string", "default": "/usr/share/fonts/truetype/wqy/wqy-zenhei.ttc"},
+    "theme": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "background": {"type": "string", "pattern": "^#[0-9a-fA-F]{6}$", "default": "#EEF3F8"},
+        "accent": {"type": "string", "pattern": "^#[0-9a-fA-F]{6}$", "default": "#1F3A5F"},
+        "text": {"type": "string", "pattern": "^#[0-9a-fA-F]{6}$", "default": "#111111"}
+      }
+    }
+  }
+}

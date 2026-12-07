@@ -1,0 +1,13 @@
+{
+  "job_id": "DF-NEX-KNOWLEDGE-LOOP-R159-20261207",
+  "task_id": "R159-B",
+  "attempt": 1,
+  "product": {
+    "photo_path": "fixture_padding.png",
+    "name": "여성 롱 덕다운 패딩",
+    "price_krw": 129000,
+    "badge": "겨울 신상"
+  },
+  "duration_sec": 4,
+  "fps": 30
+}
