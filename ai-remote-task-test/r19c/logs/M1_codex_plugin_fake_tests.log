@@ -1,0 +1,556 @@
+TAP version 13
+# Subtest: createBrokerEndpoint uses Unix sockets on non-Windows platforms
+ok 1 - createBrokerEndpoint uses Unix sockets on non-Windows platforms
+  ---
+  duration_ms: 1.770056
+  type: 'test'
+  ...
+# Subtest: createBrokerEndpoint uses named pipes on Windows
+ok 2 - createBrokerEndpoint uses named pipes on Windows
+  ---
+  duration_ms: 0.219274
+  type: 'test'
+  ...
+# Subtest: bump-version updates every release manifest
+ok 3 - bump-version updates every release manifest
+  ---
+  duration_ms: 37.97504
+  type: 'test'
+  ...
+# Subtest: bump-version check mode reports stale metadata
+ok 4 - bump-version check mode reports stale metadata
+  ---
+  duration_ms: 42.652753
+  type: 'test'
+  ...
+# Subtest: review command uses AskUserQuestion and background Bash while staying review-only
+ok 5 - review command uses AskUserQuestion and background Bash while staying review-only
+  ---
+  duration_ms: 3.195216
+  type: 'test'
+  ...
+# Subtest: adversarial review command uses AskUserQuestion and background Bash while staying review-only
+ok 6 - adversarial review command uses AskUserQuestion and background Bash while staying review-only
+  ---
+  duration_ms: 0.7956
+  type: 'test'
+  ...
+# Subtest: continue is not exposed as a user-facing command
+ok 7 - continue is not exposed as a user-facing command
+  ---
+  duration_ms: 0.813559
+  type: 'test'
+  ...
+# Subtest: rescue command absorbs continue semantics
+ok 8 - rescue command absorbs continue semantics
+  ---
+  duration_ms: 2.430336
+  type: 'test'
+  ...
+# Subtest: transfer, result, and cancel commands are exposed as deterministic runtime entrypoints
+ok 9 - transfer, result, and cancel commands are exposed as deterministic runtime entrypoints
+  ---
+  duration_ms: 0.5237
+  type: 'test'
+  ...
+# Subtest: internal docs use task terminology for rescue runs
+ok 10 - internal docs use task terminology for rescue runs
+  ---
+  duration_ms: 0.485984
+  type: 'test'
+  ...
+# Subtest: hooks keep session-end cleanup and stop gating enabled
+ok 11 - hooks keep session-end cleanup and stop gating enabled
+  ---
+  duration_ms: 0.236329
+  type: 'test'
+  ...
+# Subtest: setup command can offer Codex install and still points users to codex login
+ok 12 - setup command can offer Codex install and still points users to codex login
+  ---
+  duration_ms: 0.327443
+  type: 'test'
+  ...
+# Subtest: resolveReviewTarget prefers working tree when repo is dirty
+ok 13 - resolveReviewTarget prefers working tree when repo is dirty
+  ---
+  duration_ms: 47.053842
+  type: 'test'
+  ...
+# Subtest: resolveReviewTarget falls back to branch diff when repo is clean
+ok 14 - resolveReviewTarget falls back to branch diff when repo is clean
+  ---
+  duration_ms: 104.342885
+  type: 'test'
+  ...
+# Subtest: default branch names with special characters are passed to git literally
+ok 15 - default branch names with special characters are passed to git literally
+  ---
+  duration_ms: 108.800301
+  type: 'test'
+  ...
+# Subtest: resolveReviewTarget honors explicit base overrides
+ok 16 - resolveReviewTarget honors explicit base overrides
+  ---
+  duration_ms: 57.362641
+  type: 'test'
+  ...
+# Subtest: resolveReviewTarget requires an explicit base when no default branch can be inferred
+ok 17 - resolveReviewTarget requires an explicit base when no default branch can be inferred
+  ---
+  duration_ms: 70.382058
+  type: 'test'
+  ...
+# Subtest: collectReviewContext keeps inline diffs for tiny adversarial reviews
+ok 18 - collectReviewContext keeps inline diffs for tiny adversarial reviews
+  ---
+  duration_ms: 81.079658
+  type: 'test'
+  ...
+# Subtest: collectReviewContext skips untracked directories in working tree review
+ok 19 - collectReviewContext skips untracked directories in working tree review
+  ---
+  duration_ms: 112.520684
+  type: 'test'
+  ...
+# Subtest: collectReviewContext skips broken untracked symlinks instead of crashing
+ok 20 - collectReviewContext skips broken untracked symlinks instead of crashing
+  ---
+  duration_ms: 76.670537
+  type: 'test'
+  ...
+# Subtest: collectReviewContext falls back to lightweight context for larger adversarial reviews
+ok 21 - collectReviewContext falls back to lightweight context for larger adversarial reviews
+  ---
+  duration_ms: 75.671375
+  type: 'test'
+  ...
+# Subtest: collectReviewContext falls back to lightweight context for oversized single-file diffs
+ok 22 - collectReviewContext falls back to lightweight context for oversized single-file diffs
+  ---
+  duration_ms: 77.040467
+  type: 'test'
+  ...
+# Subtest: collectReviewContext keeps untracked file content in lightweight working tree context
+ok 23 - collectReviewContext keeps untracked file content in lightweight working tree context
+  ---
+  duration_ms: 80.706634
+  type: 'test'
+  ...
+# Subtest: terminateProcessTree uses taskkill on Windows
+ok 24 - terminateProcessTree uses taskkill on Windows
+  ---
+  duration_ms: 1.931234
+  type: 'test'
+  ...
+# Subtest: terminateProcessTree treats missing Windows processes as already stopped
+ok 25 - terminateProcessTree treats missing Windows processes as already stopped
+  ---
+  duration_ms: 0.539174
+  type: 'test'
+  ...
+# Subtest: renderReviewResult degrades gracefully when JSON is missing required review fields
+ok 26 - renderReviewResult degrades gracefully when JSON is missing required review fields
+  ---
+  duration_ms: 2.163717
+  type: 'test'
+  ...
+# Subtest: renderStoredJobResult prefers rendered output for structured review jobs
+ok 27 - renderStoredJobResult prefers rendered output for structured review jobs
+  ---
+  duration_ms: 0.348246
+  type: 'test'
+  ...
+# Subtest: setup reports ready when fake codex is installed and authenticated
+ok 28 - setup reports ready when fake codex is installed and authenticated
+  ---
+  duration_ms: 344.702315
+  type: 'test'
+  ...
+# Subtest: setup is ready without npm when Codex is already installed and authenticated
+ok 29 - setup is ready without npm when Codex is already installed and authenticated
+  ---
+  duration_ms: 250.217774
+  type: 'test'
+  ...
+# Subtest: setup trusts app-server API key auth even when login status alone would fail
+ok 30 - setup trusts app-server API key auth even when login status alone would fail
+  ---
+  duration_ms: 350.35347
+  type: 'test'
+  ...
+# Subtest: setup is ready when the active provider does not require OpenAI login
+ok 31 - setup is ready when the active provider does not require OpenAI login
+  ---
+  duration_ms: 362.252413
+  type: 'test'
+  ...
+# Subtest: setup treats custom providers with app-server-ready config as ready
+ok 32 - setup treats custom providers with app-server-ready config as ready
+  ---
+  duration_ms: 326.925742
+  type: 'test'
+  ...
+# Subtest: setup reports not ready when app-server config read fails
+ok 33 - setup reports not ready when app-server config read fails
+  ---
+  duration_ms: 327.024261
+  type: 'test'
+  ...
+# Subtest: review renders a no-findings result from app-server review/start
+ok 34 - review renders a no-findings result from app-server review/start
+  ---
+  duration_ms: 608.385529
+  type: 'test'
+  ...
+# Subtest: task runs when the active provider does not require OpenAI login
+ok 35 - task runs when the active provider does not require OpenAI login
+  ---
+  duration_ms: 522.262138
+  type: 'test'
+  ...
+# Subtest: task runs without auth preflight so Codex can refresh an expired session
+ok 36 - task runs without auth preflight so Codex can refresh an expired session
+  ---
+  duration_ms: 534.116703
+  type: 'test'
+  ...
+# Subtest: transfer delegates the current Claude session directly to native import
+ok 37 - transfer delegates the current Claude session directly to native import
+  ---
+  duration_ms: 183.43589
+  type: 'test'
+  ...
+# Subtest: transfer reports an actionable upgrade error when native import is unsupported
+ok 38 - transfer reports an actionable upgrade error when native import is unsupported
+  ---
+  duration_ms: 179.03503
+  type: 'test'
+  ...
+# Subtest: transfer fails visibly when native import completes without a ledger record
+ok 39 - transfer fails visibly when native import completes without a ledger record
+  ---
+  duration_ms: 172.726443
+  type: 'test'
+  ...
+# Subtest: transfer rejects sources outside the Claude projects directory
+ok 40 - transfer rejects sources outside the Claude projects directory
+  ---
+  duration_ms: 75.528443
+  type: 'test'
+  ...
+# Subtest: task reports the actual Codex auth error when the run is rejected
+ok 41 - task reports the actual Codex auth error when the run is rejected
+  ---
+  duration_ms: 469.091073
+  type: 'test'
+  ...
+# Subtest: review accepts the quoted raw argument style for built-in base-branch review
+ok 42 - review accepts the quoted raw argument style for built-in base-branch review
+  ---
+  duration_ms: 527.262967
+  type: 'test'
+  ...
+# Subtest: adversarial review renders structured findings over app-server turn/start
+ok 43 - adversarial review renders structured findings over app-server turn/start
+  ---
+  duration_ms: 543.040122
+  type: 'test'
+  ...
+# Subtest: adversarial review accepts the same base-branch targeting as review
+ok 44 - adversarial review accepts the same base-branch targeting as review
+  ---
+  duration_ms: 581.397666
+  type: 'test'
+  ...
+# Subtest: adversarial review asks Codex to inspect larger diffs itself
+ok 45 - adversarial review asks Codex to inspect larger diffs itself
+  ---
+  duration_ms: 562.013446
+  type: 'test'
+  ...
+# Subtest: review includes reasoning output when the app server returns it
+ok 46 - review includes reasoning output when the app server returns it
+  ---
+  duration_ms: 587.155194
+  type: 'test'
+  ...
+# Subtest: review logs reasoning summaries and review output to the job log
+ok 47 - review logs reasoning summaries and review output to the job log
+  ---
+  duration_ms: 638.132649
+  type: 'test'
+  ...
+# Subtest: task --resume-last resumes the latest persisted task thread
+ok 48 - task --resume-last resumes the latest persisted task thread
+  ---
+  duration_ms: 1048.577769
+  type: 'test'
+  ...
+# Subtest: task-resume-candidate returns the latest rescue thread from the current session
+ok 49 - task-resume-candidate returns the latest rescue thread from the current session
+  ---
+  duration_ms: 72.722775
+  type: 'test'
+  ...
+# Subtest: task --resume-last does not resume a task from another Claude session
+ok 50 - task --resume-last does not resume a task from another Claude session
+  ---
+  duration_ms: 855.713926
+  type: 'test'
+  ...
+# Subtest: task --resume-last ignores running tasks from other Claude sessions
+ok 51 - task --resume-last ignores running tasks from other Claude sessions
+  ---
+  duration_ms: 319.875764
+  type: 'test'
+  ...
+# Subtest: session start hook exports the Claude session id, transcript path, and plugin data dir
+ok 52 - session start hook exports the Claude session id, transcript path, and plugin data dir
+  ---
+  duration_ms: 43.055619
+  type: 'test'
+  ...
+# Subtest: write task output focuses on the Codex result without generic follow-up hints
+ok 53 - write task output focuses on the Codex result without generic follow-up hints
+  ---
+  duration_ms: 527.764518
+  type: 'test'
+  ...
+# Subtest: task --resume acts like --resume-last without leaking the flag into the prompt
+ok 54 - task --resume acts like --resume-last without leaking the flag into the prompt
+  ---
+  duration_ms: 959.37304
+  type: 'test'
+  ...
+# Subtest: task --fresh is treated as routing control and does not leak into the prompt
+ok 55 - task --fresh is treated as routing control and does not leak into the prompt
+  ---
+  duration_ms: 522.387903
+  type: 'test'
+  ...
+# Subtest: task forwards model selection and reasoning effort to app-server turn/start
+ok 56 - task forwards model selection and reasoning effort to app-server turn/start
+  ---
+  duration_ms: 490.119293
+  type: 'test'
+  ...
+# Subtest: task logs reasoning summaries and assistant messages to the job log
+ok 57 - task logs reasoning summaries and assistant messages to the job log
+  ---
+  duration_ms: 467.937897
+  type: 'test'
+  ...
+# Subtest: task logs subagent reasoning and messages with a subagent prefix
+ok 58 - task logs subagent reasoning and messages with a subagent prefix
+  ---
+  duration_ms: 585.660597
+  type: 'test'
+  ...
+# Subtest: task waits for the main thread to complete before returning the final result
+ok 59 - task waits for the main thread to complete before returning the final result
+  ---
+  duration_ms: 598.357449
+  type: 'test'
+  ...
+# Subtest: task ignores later subagent messages when choosing the final returned output
+ok 60 - task ignores later subagent messages when choosing the final returned output
+  ---
+  duration_ms: 693.670259
+  type: 'test'
+  ...
+# Subtest: task can finish after subagent work even if the parent turn/completed event is missing
+ok 61 - task can finish after subagent work even if the parent turn/completed event is missing
+  ---
+  duration_ms: 813.410987
+  type: 'test'
+  ...
+# Subtest: task using the shared broker still completes when Codex spawns subagents
+ok 62 - task using the shared broker still completes when Codex spawns subagents
+  ---
+  duration_ms: 1050.562779
+  type: 'test'
+  ...
+# Subtest: task --background enqueues a detached worker and exposes per-job status
+ok 63 - task --background enqueues a detached worker and exposes per-job status
+  ---
+  duration_ms: 2315.007767
+  type: 'test'
+  ...
+# Subtest: review rejects focus text because it is native-review only
+ok 64 - review rejects focus text because it is native-review only
+  ---
+  duration_ms: 92.938402
+  type: 'test'
+  ...
+# Subtest: review rejects staged-only scope because it is native-review only
+ok 65 - review rejects staged-only scope because it is native-review only
+  ---
+  duration_ms: 92.348342
+  type: 'test'
+  ...
+# Subtest: adversarial review rejects staged-only scope to match review target selection
+ok 66 - adversarial review rejects staged-only scope to match review target selection
+  ---
+  duration_ms: 111.268135
+  type: 'test'
+  ...
+# Subtest: review accepts --background while still running as a tracked review job
+ok 67 - review accepts --background while still running as a tracked review job
+  ---
+  duration_ms: 650.043179
+  type: 'test'
+  ...
+# Subtest: status shows phases, hints, and the latest finished job
+ok 68 - status shows phases, hints, and the latest finished job
+  ---
+  duration_ms: 84.895968
+  type: 'test'
+  ...
+# Subtest: status without a job id only shows jobs from the current Claude session
+ok 69 - status without a job id only shows jobs from the current Claude session
+  ---
+  duration_ms: 64.739874
+  type: 'test'
+  ...
+# Subtest: status preserves adversarial review kind labels
+ok 70 - status preserves adversarial review kind labels
+  ---
+  duration_ms: 70.254643
+  type: 'test'
+  ...
+# Subtest: status --wait times out cleanly when a job is still active
+ok 71 - status --wait times out cleanly when a job is still active
+  ---
+  duration_ms: 90.452906
+  type: 'test'
+  ...
+# Subtest: result returns the stored output for the latest finished job by default
+ok 72 - result returns the stored output for the latest finished job by default
+  ---
+  duration_ms: 64.652361
+  type: 'test'
+  ...
+# Subtest: result without a job id prefers the latest finished job from the current Claude session
+ok 73 - result without a job id prefers the latest finished job from the current Claude session
+  ---
+  duration_ms: 67.541186
+  type: 'test'
+  ...
+# Subtest: result for a finished write-capable task returns the raw Codex final response
+ok 74 - result for a finished write-capable task returns the raw Codex final response
+  ---
+  duration_ms: 549.480169
+  type: 'test'
+  ...
+# Subtest: cancel stops an active background job and marks it cancelled
+ok 75 - cancel stops an active background job and marks it cancelled
+  ---
+  duration_ms: 145.131571
+  type: 'test'
+  ...
+# Subtest: cancel without a job id ignores active jobs from other Claude sessions
+ok 76 - cancel without a job id ignores active jobs from other Claude sessions
+  ---
+  duration_ms: 121.010254
+  type: 'test'
+  ...
+# Subtest: cancel with a job id can still target an active job from another Claude session
+ok 77 - cancel with a job id can still target an active job from another Claude session
+  ---
+  duration_ms: 112.963427
+  type: 'test'
+  ...
+# Subtest: cancel sends turn interrupt to the shared app-server before killing a brokered task
+ok 78 - cancel sends turn interrupt to the shared app-server before killing a brokered task
+  ---
+  duration_ms: 831.028613
+  type: 'test'
+  ...
+# Subtest: session end fully cleans up jobs for the ending session
+ok 79 - session end fully cleans up jobs for the ending session
+  ---
+  duration_ms: 181.232292
+  type: 'test'
+  ...
+# Subtest: stop hook runs a stop-time review task and blocks on findings when the review gate is enabled
+ok 80 - stop hook runs a stop-time review task and blocks on findings when the review gate is enabled
+  ---
+  duration_ms: 1510.983402
+  type: 'test'
+  ...
+# Subtest: stop hook logs running tasks to stderr without blocking when the review gate is disabled
+ok 81 - stop hook logs running tasks to stderr without blocking when the review gate is disabled
+  ---
+  duration_ms: 102.484414
+  type: 'test'
+  ...
+# Subtest: stop hook allows the stop when the review gate is enabled and the stop-time review task is clean
+ok 82 - stop hook allows the stop when the review gate is enabled and the stop-time review task is clean
+  ---
+  duration_ms: 1067.389251
+  type: 'test'
+  ...
+# Subtest: stop hook does not block when Codex is unavailable even if the review gate is enabled
+ok 83 - stop hook does not block when Codex is unavailable even if the review gate is enabled
+  ---
+  duration_ms: 276.545224
+  type: 'test'
+  ...
+# Subtest: stop hook runs the actual task when auth status looks stale
+ok 84 - stop hook runs the actual task when auth status looks stale
+  ---
+  duration_ms: 974.778713
+  type: 'test'
+  ...
+# Subtest: commands lazily start and reuse one shared app-server after first use
+ok 85 - commands lazily start and reuse one shared app-server after first use
+  ---
+  duration_ms: 1081.795106
+  type: 'test'
+  ...
+# Subtest: setup reuses an existing shared app-server without starting another one
+ok 86 - setup reuses an existing shared app-server without starting another one
+  ---
+  duration_ms: 919.412333
+  type: 'test'
+  ...
+# Subtest: status reports shared session runtime when a lazy broker is active
+ok 87 - status reports shared session runtime when a lazy broker is active
+  ---
+  duration_ms: 629.402807
+  type: 'test'
+  ...
+# Subtest: setup and status honor --cwd when reading shared session runtime
+ok 88 - setup and status honor --cwd when reading shared session runtime
+  ---
+  duration_ms: 225.902523
+  type: 'test'
+  ...
+# Subtest: resolveStateDir uses a temp-backed per-workspace directory
+ok 89 - resolveStateDir uses a temp-backed per-workspace directory
+  ---
+  duration_ms: 6.015126
+  type: 'test'
+  ...
+# Subtest: resolveStateDir uses CLAUDE_PLUGIN_DATA when it is provided
+ok 90 - resolveStateDir uses CLAUDE_PLUGIN_DATA when it is provided
+  ---
+  duration_ms: 3.091854
+  type: 'test'
+  ...
+# Subtest: saveState prunes dropped job artifacts when indexed jobs exceed the cap
+ok 91 - saveState prunes dropped job artifacts when indexed jobs exceed the cap
+  ---
+  duration_ms: 698.347631
+  type: 'test'
+  ...
+1..91
+# tests 91
+# suites 0
+# pass 91
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 29881.684373

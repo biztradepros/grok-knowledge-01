@@ -1,0 +1,29 @@
+{
+  "JOB_ID": "DF-NEX-CLAUDE-CODEX-REVERSE-R19-C-20261209",
+  "PARENT": "DF-NEX-TWIN-WORK-FACTORY-V1-R19-20261209",
+  "SOURCE_AI": "CLAUDE",
+  "REPORT_TO": "ROOM82.7",
+  "TECH_INTAKE": "ROOM85",
+  "OVERALL": "PARTIAL",
+  "TESTS": {
+    "A_claude_to_codex": {"status": "HOLD", "reason": ["codex CLI not installed", "no Codex auth"]},
+    "A2_codex_plugin_official_tests": {"status": "PASS", "mode": "LOCAL_MOCK", "detail": "91/91 with official fake-codex fixture"},
+    "B_codex_to_claude": {"status": "PASS", "mode": "NATIVE_RECEIVER", "result": "RESULT=391 TOKEN=NEX-R19C-B", "sha256": "10e5a9f5d8296334582efd7f9f14ec7494b5508ade2f1beee79438721218530e"},
+    "C_session_resume": {"status": "PASS", "mode": "NATIVE", "result": "PREV=391 NEXT=400", "sha256": "f542cb8f8ec07913843ee1295104266c033345a4f5b019def453c275b050a56d"},
+    "D_cross_ai_verify": {"status": "HOLD", "reason": "counterpart AI (Codex) unavailable"},
+    "E_message_id_dedupe": {"status": "PASS"},
+    "F_rework_cap_1": {"status": "PASS"},
+    "G_sha256_integrity": {"status": "PASS"},
+    "H_claude_mcp_serve": {"status": "PASS", "mode": "PROTOCOL_LEVEL", "tools": 37, "protocolVersion": "2025-06-18"}
+  },
+  "SOURCES": {
+    "openai/codex-plugin-cc": "db52e28f4d9ded852ab3942cea316258ae4ef346",
+    "openai/codex": "00964a36b0f37047225c0549f03db6dcbd3b7df4",
+    "modelcontextprotocol/typescript-sdk": "afbf9de8303246c7af7a60fa5baa5c85fe6e20db",
+    "anthropics/claude-agent-sdk-typescript": "e3664e33c559903932dbed6668744b1a11f5337c",
+    "anthropics/claude-code": "c068eb9daee2cfc131507abe755b05bfddd334d1",
+    "anthropics/claude-code-action": "d305b0f28abc435c6c13fb5a49abec683fbfc74f"
+  },
+  "COST_STATUS": {"new_payment": 0, "new_install": 0, "claude_headless_calls": 3, "codex": "NOT_INCURRED"},
+  "HOLD_RESOLVE": ["npm install -g @openai/codex (user approval)", "codex login or OPENAI_API_KEY as environment secret", "/plugin install codex@openai-codex + /codex:setup", "~/.codex/config.toml [mcp_servers.claude] command=claude args=[mcp,serve]"]
+}
