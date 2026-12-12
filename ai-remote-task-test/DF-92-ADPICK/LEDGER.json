@@ -1,0 +1,105 @@
+{
+  "job_id": "DF-92-ADPICK-CLAUDE-PARALLEL-R1-20261212",
+  "project": "92 애드픽 클로드",
+  "from": "Claude (Claude Code cloud session)",
+  "to": "DREAM FACTORIES GPT HQ",
+  "executed_at_utc": "2026-12-12T08:48:00Z/2026-12-12T08:55:00Z",
+  "build_status": "NOT_BUILT",
+  "redaction": "public repo: affid, account email, commission figures omitted",
+  "connection": {
+    "adpick_mcp_server": "https://adpick.co.kr/mcp/v1",
+    "mcp_in_this_session": false,
+    "network_reachable_from_session": false,
+    "network_evidence": "agent proxy 403 connect_rejected for adpick.co.kr:443",
+    "oauth_account": "HOLD",
+    "member_attribution_match": "HOLD",
+    "composio_toolkit": "not_found"
+  },
+  "confirmed_tools": [],
+  "observed_non_mcp_endpoints": [
+    {
+      "endpoint": "https://adpick.co.kr/apis/sdk_shopping_hotdeal.php",
+      "via": "n8n workflow 6hfUzt0ismhhxonJ",
+      "params": ["affid"],
+      "response_keys": ["title", "description", "list"],
+      "items": 30,
+      "latency_ms": 1442,
+      "status": "PASS"
+    },
+    {
+      "endpoint": "https://adpick.co.kr/apis/sdk_shopping.php",
+      "via": "n8n workflow 6hfUzt0ismhhxonJ",
+      "params": ["affid"],
+      "response_keys": ["title", "theme_code", "description", "list"],
+      "items": 29,
+      "latency_ms": 2340,
+      "status": "PASS"
+    }
+  ],
+  "list_item_fields": ["product_name", "photo", "mall", "mall_name", "mall_icon", "price_sale", "price_org", "commission", "buyurl"],
+  "features": [
+    {"id": "B1", "name": "제휴몰 조회", "mcp": "HOLD", "note": "9 malls observed in feeds; not a mall-list API"},
+    {"id": "B2", "name": "상품 검색", "mcp": "HOLD", "note": "legacy feed has no search param"},
+    {"id": "B3", "name": "상품 추천", "mcp": "HOLD", "legacy_rest": "PASS", "evidence": "n8n execution 1082"},
+    {"id": "B4", "name": "수익링크 발급", "mcp": "HOLD", "note": "feed buyurl contains tracking link; issuance and attribution not verified; awaiting user approval"},
+    {"id": "B5", "name": "기존 링크 조회", "mcp": "HOLD"},
+    {"id": "B6", "name": "최근 판매 기록", "mcp": "HOLD", "note": "Make numbers are synthetic"},
+    {"id": "B7", "name": "내 실적 분석", "mcp": "HOLD"}
+  ],
+  "test_product_candidates": [
+    {"rank": 1, "product": "햇반컵반 골라담기", "mall": "CJ 더 마켓", "link_issued": false},
+    {"rank": 2, "product": "유니버설 스튜디오 재팬 입장권", "mall": "KKday", "link_issued": false}
+  ],
+  "existing_assets": [
+    {"system": "n8n", "id": "6hfUzt0ismhhxonJ", "name": "DREAM R46 Adpick Feed Test", "verdict": "REAL_INTEGRATION_REUSE"},
+    {"system": "make", "id": 6599895, "name": "DF-AFFILIATE-V3-LOOP-GOLD-001", "verdict": "STUB_ECHO_NOT_EVIDENCE", "executed": false},
+    {"system": "make", "id": 6600145, "name": "DF-AFF-V3-MAKE-E2E-PACKET-001", "verdict": "SYNTHETIC_HARDCODED_DO_NOT_CITE", "executed": false},
+    {"system": "windmill", "query": "adpick", "verdict": "NONE"}
+  ],
+  "content_pipeline": {
+    "status": "DESIGNED_NOT_RUN",
+    "steps": ["select", "audience", "strategy", "blog", "instagram", "disclosure_check", "link", "package"],
+    "approval_gates": ["before_link_issue", "before_external_post"],
+    "disclosure_rules": ["top_of_body", "first_line_of_caption", "korean_explicit_text", "#광고_first", "(제휴 링크)_next_to_link", "no_efficacy_or_lowest_price_claims", "label_on_first_image"]
+  },
+  "github_candidates": [
+    {"repo": "microsoft/conductor", "license": "MIT", "install": "medium", "reuse": "low", "models": {"claude": true, "gpt": "via_copilot", "gemini": false}, "parallel": true, "cost": "OSS free; model tokens or Copilot subscription", "verdict": "HOLD_PATTERN_ONLY"},
+    {"repo": "minipuft/claude-prompts-mcp", "license": "MIT", "install": "easy", "reuse": "high", "models": {"claude": true, "gpt": "codex_experimental", "gemini": "partial"}, "parallel": "client_subagents", "cost": "free, node only", "verdict": "ADOPT_CANDIDATE_PENDING_APPROVAL"},
+    {"repo": "anthropics/launch-your-agent", "license": "Apache-2.0", "install": "easy", "reuse": "low", "models": {"claude": true, "gpt": false, "gemini": false}, "parallel": "cma_sessions", "cost": "requires new Anthropic API key", "verdict": "HOLD"}
+  ],
+  "dedup_removed": [
+    "no new adpick feed collector; n8n R46 is the single source",
+    "exclude Make stubs from verification; never cite synthetic order/commission numbers",
+    "no adpick integration in Windmill",
+    "no Conductor as orchestrator",
+    "no new CMA agent via launch-your-agent",
+    "single adpick MCP OAuth shared through one holder or relay"
+  ],
+  "cost": {"new_paid_subscription": false, "new_token_issued": false, "n8n_executions": 1, "make_operations": 0, "firecrawl_scrapes": 3},
+  "tests": [
+    {"test": "session ToolSearch adpick", "type": "connection_check", "result": "0 tools"},
+    {"test": "curl adpick mcp endpoint", "type": "connection_check", "result": "proxy 403"},
+    {"test": "composio search", "type": "connection_check", "result": "no adpick toolkit"},
+    {"test": "n8n execution 1082", "type": "execute_and_verify", "result": "success 3.8s, 30+29 items"},
+    {"test": "make blueprints read", "type": "read_only", "result": "stub / synthetic"},
+    {"test": "windmill search", "type": "connection_check", "result": "0 items"}
+  ],
+  "protocol": {
+    "A": {"ack": true, "execute": true, "result": "MCP_NOT_CONNECTED", "verify": true},
+    "B": {"ack": true, "execute": "legacy_rest_only", "result": "B3_PARTIAL", "verify": "partial"},
+    "C": {"ack": true, "execute": "design_only", "result": "pipeline+checklist", "verify": "pending_gemini"},
+    "D": {"ack": true, "execute": true, "result": "3_evaluated", "verify": "pending_github_scout"},
+    "E": {"ack": true, "execute": false, "result": "role_table", "verify": "pending_gpt_hq"}
+  },
+  "next_job": {
+    "job_id": "DF-92-ADPICK-CLAUDE-PARALLEL-R2",
+    "steps": [
+      {"owner": "user", "task": "identify where adpick MCP is connected or approve attaching it to this Claude Code environment (reuse OAuth, allow adpick.co.kr)"},
+      {"owner": "gemini", "task": "capture tools/list and match OAuth account to n8n affid"},
+      {"owner": "claude", "task": "run B1 B2 B3 B5 B6 B7 read-only and record I/O"},
+      {"owner": "user_approval", "task": "issue one test link (B4) for candidate 1 or 2"},
+      {"owner": "github_scout", "task": "after approval install claude-prompts-mcp; build disclosure gate + 2 templates; export to Gemini CLI"},
+      {"owner": "gpt_hq", "task": "decide fate of Make stubs; audit other ledgers for synthetic numbers"}
+    ]
+  }
+}
