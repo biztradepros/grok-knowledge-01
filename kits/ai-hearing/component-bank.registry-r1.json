@@ -1,0 +1,453 @@
+{
+  "schema": "nex-one-component-selector-r1",
+  "status": "DRAFT",
+  "job_id": "DF-NEX-MULTIAI-COMPONENT-SELECTOR-R1-20261212",
+  "source_inventory": "NEX ONE MULTI-AI COMPONENT BANK R1",
+  "component_count": 44,
+  "selection_policy": "ON_DEMAND_MINIMUM_SUFFICIENT",
+  "profiles": [
+    {
+      "id": "P0",
+      "name": "INTAKE_MEMORY",
+      "components": [
+        "MOD-019",
+        "MOD-026",
+        "MOD-040",
+        "MOD-015"
+      ]
+    },
+    {
+      "id": "P1",
+      "name": "SEQUENTIAL",
+      "components": [
+        "MOD-001",
+        "MOD-027",
+        "MOD-028",
+        "MOD-039",
+        "MOD-021"
+      ]
+    },
+    {
+      "id": "P2",
+      "name": "PARALLEL_AB",
+      "components": [
+        "MOD-033",
+        "MOD-027",
+        "MOD-028",
+        "MOD-039",
+        "MOD-020",
+        "MOD-021"
+      ]
+    },
+    {
+      "id": "P3",
+      "name": "PARALLEL_DECOMPOSITION",
+      "components": [
+        "MOD-003",
+        "MOD-004",
+        "MOD-023",
+        "MOD-033",
+        "MOD-017",
+        "MOD-018",
+        "MOD-021"
+      ]
+    },
+    {
+      "id": "P4",
+      "name": "CROSS_EXAMINATION",
+      "components": [
+        "MOD-020",
+        "MOD-018",
+        "MOD-005",
+        "MOD-021"
+      ]
+    },
+    {
+      "id": "P5",
+      "name": "RECOVERY",
+      "components": [
+        "MOD-008",
+        "MOD-006",
+        "MOD-026",
+        "MOD-027",
+        "MOD-039",
+        "MOD-040"
+      ]
+    },
+    {
+      "id": "P6",
+      "name": "SPECIALIST_DISCOVERY",
+      "components": [
+        "MOD-014",
+        "MOD-015",
+        "MOD-022",
+        "MOD-041"
+      ]
+    }
+  ],
+  "default_worker_policy": "Use the fewest workers that satisfy acceptance criteria; do not wake all 44 components.",
+  "hard_vetoes": [
+    "UNAPPROVED_PAID_CALL",
+    "UNAPPROVED_NATIVE_DISPATCH",
+    "UNKNOWN_SOURCE",
+    "DUPLICATE_JOB",
+    "MISSING_RETURN_ROUTE",
+    "UNAUTHENTICATED_ACTOR",
+    "UNAPPROVED_EXTERNAL_WRITE",
+    "SECURITY_HOLD"
+  ],
+  "components": [
+    {
+      "component_id": "MOD-001",
+      "primary_category": "EXECUTION_STORAGE",
+      "role": "Golden V2 Gemini→Claude sequential rail",
+      "activation": "ON_DEMAND",
+      "readiness": "INHERIT_SOURCE_EVIDENCE; RECHECK_BEFORE_LIVE_USE"
+    },
+    {
+      "component_id": "MOD-002",
+      "primary_category": "EXECUTION_STORAGE",
+      "role": "Minimum Golden fallback",
+      "activation": "ON_DEMAND",
+      "readiness": "INHERIT_SOURCE_EVIDENCE; RECHECK_BEFORE_LIVE_USE"
+    },
+    {
+      "component_id": "MOD-003",
+      "primary_category": "CONTRACT_ROUTING",
+      "role": "JOB contract and router tests",
+      "activation": "ON_DEMAND",
+      "readiness": "INHERIT_SOURCE_EVIDENCE; RECHECK_BEFORE_LIVE_USE"
+    },
+    {
+      "component_id": "MOD-004",
+      "primary_category": "CONTRACT_ROUTING",
+      "role": "Coordinator and question gate",
+      "activation": "ON_DEMAND",
+      "readiness": "INHERIT_SOURCE_EVIDENCE; RECHECK_BEFORE_LIVE_USE"
+    },
+    {
+      "component_id": "MOD-005",
+      "primary_category": "RESULT_EVIDENCE",
+      "role": "Native/Drive output readback",
+      "activation": "ON_DEMAND",
+      "readiness": "INHERIT_SOURCE_EVIDENCE; RECHECK_BEFORE_LIVE_USE"
+    },
+    {
+      "component_id": "MOD-006",
+      "primary_category": "MEMORY_LEDGER",
+      "role": "Chronicle 7 ledgers",
+      "activation": "ON_DEMAND",
+      "readiness": "INHERIT_SOURCE_EVIDENCE; RECHECK_BEFORE_LIVE_USE"
+    },
+    {
+      "component_id": "MOD-007",
+      "primary_category": "DISPATCH_CHANNEL",
+      "role": "Relay Board",
+      "activation": "ON_DEMAND",
+      "readiness": "INHERIT_SOURCE_EVIDENCE; RECHECK_BEFORE_LIVE_USE"
+    },
+    {
+      "component_id": "MOD-008",
+      "primary_category": "RECOVERY",
+      "role": "DOT-BI preflight and duplicate avoidance",
+      "activation": "ON_DEMAND",
+      "readiness": "INHERIT_SOURCE_EVIDENCE; RECHECK_BEFORE_LIVE_USE"
+    },
+    {
+      "component_id": "MOD-009",
+      "primary_category": "NOTIFICATION",
+      "role": "Alert and notification routes",
+      "activation": "ON_DEMAND",
+      "readiness": "INHERIT_SOURCE_EVIDENCE; RECHECK_BEFORE_LIVE_USE"
+    },
+    {
+      "component_id": "MOD-010",
+      "primary_category": "OBSERVABILITY",
+      "role": "Common Canvas V2",
+      "activation": "ON_DEMAND",
+      "readiness": "INHERIT_SOURCE_EVIDENCE; RECHECK_BEFORE_LIVE_USE"
+    },
+    {
+      "component_id": "MOD-011",
+      "primary_category": "RESULT_EVIDENCE",
+      "role": "Cross-room persistence gate",
+      "activation": "ON_DEMAND",
+      "readiness": "INHERIT_SOURCE_EVIDENCE; RECHECK_BEFORE_LIVE_USE"
+    },
+    {
+      "component_id": "MOD-012",
+      "primary_category": "EXECUTION_STORAGE",
+      "role": "Persistent AI Factory",
+      "activation": "ON_DEMAND",
+      "readiness": "INHERIT_SOURCE_EVIDENCE; RECHECK_BEFORE_LIVE_USE"
+    },
+    {
+      "component_id": "MOD-013",
+      "primary_category": "SPECIALIST_WORKER",
+      "role": "Muse Remote Factory",
+      "activation": "ON_DEMAND",
+      "readiness": "INHERIT_SOURCE_EVIDENCE; RECHECK_BEFORE_LIVE_USE"
+    },
+    {
+      "component_id": "MOD-014",
+      "primary_category": "DISCOVERY_AUDIT",
+      "role": "OSS scout and audit",
+      "activation": "ON_DEMAND",
+      "readiness": "INHERIT_SOURCE_EVIDENCE; RECHECK_BEFORE_LIVE_USE"
+    },
+    {
+      "component_id": "MOD-015",
+      "primary_category": "DISCOVERY_CATALOG",
+      "role": "MCP/Skills/tool catalog",
+      "activation": "ON_DEMAND",
+      "readiness": "INHERIT_SOURCE_EVIDENCE; RECHECK_BEFORE_LIVE_USE"
+    },
+    {
+      "component_id": "MOD-016",
+      "primary_category": "DISPATCH_CHANNEL",
+      "role": "Slack multi-AI relay prototype",
+      "activation": "ON_DEMAND",
+      "readiness": "INHERIT_SOURCE_EVIDENCE; RECHECK_BEFORE_LIVE_USE"
+    },
+    {
+      "component_id": "MOD-017",
+      "primary_category": "SECURITY_GUARD",
+      "role": "Atomic claim release readiness",
+      "activation": "ON_DEMAND",
+      "readiness": "INHERIT_SOURCE_EVIDENCE; RECHECK_BEFORE_LIVE_USE"
+    },
+    {
+      "component_id": "MOD-018",
+      "primary_category": "SECURITY_TEST",
+      "role": "Readback/security/replay tests",
+      "activation": "ON_DEMAND",
+      "readiness": "INHERIT_SOURCE_EVIDENCE; RECHECK_BEFORE_LIVE_USE"
+    },
+    {
+      "component_id": "MOD-019",
+      "primary_category": "INTAKE_CONTRACT",
+      "role": "Human command to JOB",
+      "activation": "ON_DEMAND",
+      "readiness": "INHERIT_SOURCE_EVIDENCE; RECHECK_BEFORE_LIVE_USE"
+    },
+    {
+      "component_id": "MOD-020",
+      "primary_category": "HEARING_EVIDENCE",
+      "role": "Relay evidence plus Hearing",
+      "activation": "ON_DEMAND",
+      "readiness": "INHERIT_SOURCE_EVIDENCE; RECHECK_BEFORE_LIVE_USE"
+    },
+    {
+      "component_id": "MOD-021",
+      "primary_category": "INTEGRATION_GOVERNANCE",
+      "role": "TRIAD council",
+      "activation": "ON_DEMAND",
+      "readiness": "INHERIT_SOURCE_EVIDENCE; RECHECK_BEFORE_LIVE_USE"
+    },
+    {
+      "component_id": "MOD-022",
+      "primary_category": "KNOWLEDGE_SKILLS",
+      "role": "IP/Skills library",
+      "activation": "ON_DEMAND",
+      "readiness": "INHERIT_SOURCE_EVIDENCE; RECHECK_BEFORE_LIVE_USE"
+    },
+    {
+      "component_id": "MOD-023",
+      "primary_category": "CONTRACT_ROUTING",
+      "role": "MOC compiler/FORCE ROUTER/CARRIER",
+      "activation": "ON_DEMAND",
+      "readiness": "INHERIT_SOURCE_EVIDENCE; RECHECK_BEFORE_LIVE_USE"
+    },
+    {
+      "component_id": "MOD-024",
+      "primary_category": "EXECUTION_STORAGE",
+      "role": "DREAM OS/n8n Golden Core",
+      "activation": "ON_DEMAND",
+      "readiness": "INHERIT_SOURCE_EVIDENCE; RECHECK_BEFORE_LIVE_USE"
+    },
+    {
+      "component_id": "MOD-025",
+      "primary_category": "DISPATCH_CHANNEL",
+      "role": "SetTalk/Pickle/Slack/Telegram/GitHub Issues",
+      "activation": "ON_DEMAND",
+      "readiness": "INHERIT_SOURCE_EVIDENCE; RECHECK_BEFORE_LIVE_USE"
+    },
+    {
+      "component_id": "MOD-026",
+      "primary_category": "MEMORY_LEDGER",
+      "role": "Cross-Room Journal Registry",
+      "activation": "ON_DEMAND",
+      "readiness": "INHERIT_SOURCE_EVIDENCE; RECHECK_BEFORE_LIVE_USE"
+    },
+    {
+      "component_id": "MOD-027",
+      "primary_category": "LAUNCH_LEDGER",
+      "role": "AI Launch Ledger",
+      "activation": "ON_DEMAND",
+      "readiness": "INHERIT_SOURCE_EVIDENCE; RECHECK_BEFORE_LIVE_USE"
+    },
+    {
+      "component_id": "MOD-028",
+      "primary_category": "LIFECYCLE_CONTRACT",
+      "role": "ACK/RESULT lifecycle",
+      "activation": "ON_DEMAND",
+      "readiness": "INHERIT_SOURCE_EVIDENCE; RECHECK_BEFORE_LIVE_USE"
+    },
+    {
+      "component_id": "MOD-029",
+      "primary_category": "HISTORICAL_EVIDENCE",
+      "role": "Historical multi-AI run #287",
+      "activation": "ON_DEMAND",
+      "readiness": "INHERIT_SOURCE_EVIDENCE; RECHECK_BEFORE_LIVE_USE"
+    },
+    {
+      "component_id": "MOD-030",
+      "primary_category": "OBSERVABILITY",
+      "role": "Common Room live control rules",
+      "activation": "ON_DEMAND",
+      "readiness": "INHERIT_SOURCE_EVIDENCE; RECHECK_BEFORE_LIVE_USE"
+    },
+    {
+      "component_id": "MOD-031",
+      "primary_category": "MEMORY_GOVERNANCE",
+      "role": "Multi-chat terminology/roadmap",
+      "activation": "ON_DEMAND",
+      "readiness": "INHERIT_SOURCE_EVIDENCE; RECHECK_BEFORE_LIVE_USE"
+    },
+    {
+      "component_id": "MOD-032",
+      "primary_category": "DISPATCH_CHANNEL",
+      "role": "FM V2 multi-AI dispatch history",
+      "activation": "ON_DEMAND",
+      "readiness": "INHERIT_SOURCE_EVIDENCE; RECHECK_BEFORE_LIVE_USE"
+    },
+    {
+      "component_id": "MOD-033",
+      "primary_category": "PARALLEL_EXECUTION",
+      "role": "Double Track A/B",
+      "activation": "ON_DEMAND",
+      "readiness": "INHERIT_SOURCE_EVIDENCE; RECHECK_BEFORE_LIVE_USE"
+    },
+    {
+      "component_id": "MOD-034",
+      "primary_category": "PARALLEL_EXECUTION",
+      "role": "R28 double-track reuse-vs-build",
+      "activation": "ON_DEMAND",
+      "readiness": "INHERIT_SOURCE_EVIDENCE; RECHECK_BEFORE_LIVE_USE"
+    },
+    {
+      "component_id": "MOD-035",
+      "primary_category": "MEMORY_GOVERNANCE",
+      "role": "ONE-BRAIN handoff strategy",
+      "activation": "ON_DEMAND",
+      "readiness": "INHERIT_SOURCE_EVIDENCE; RECHECK_BEFORE_LIVE_USE"
+    },
+    {
+      "component_id": "MOD-036",
+      "primary_category": "SPECIALIST_WORKER",
+      "role": "Gemini Notebook to Claude Skill",
+      "activation": "ON_DEMAND",
+      "readiness": "INHERIT_SOURCE_EVIDENCE; RECHECK_BEFORE_LIVE_USE"
+    },
+    {
+      "component_id": "MOD-037",
+      "primary_category": "SPECIALIST_WORKER",
+      "role": "Gemini Native roadmap",
+      "activation": "ON_DEMAND",
+      "readiness": "INHERIT_SOURCE_EVIDENCE; RECHECK_BEFORE_LIVE_USE"
+    },
+    {
+      "component_id": "MOD-038",
+      "primary_category": "SPECIALIST_WORKER",
+      "role": "Claude Native implementation",
+      "activation": "ON_DEMAND",
+      "readiness": "INHERIT_SOURCE_EVIDENCE; RECHECK_BEFORE_LIVE_USE"
+    },
+    {
+      "component_id": "MOD-039",
+      "primary_category": "RESULT_LEDGER",
+      "role": "ONE-WAKE Result Ledger",
+      "activation": "ON_DEMAND",
+      "readiness": "INHERIT_SOURCE_EVIDENCE; RECHECK_BEFORE_LIVE_USE"
+    },
+    {
+      "component_id": "MOD-040",
+      "primary_category": "MEMORY_GOVERNANCE",
+      "role": "ROOM-82.7 R139 master handoff",
+      "activation": "ON_DEMAND",
+      "readiness": "INHERIT_SOURCE_EVIDENCE; RECHECK_BEFORE_LIVE_USE"
+    },
+    {
+      "component_id": "MOD-041",
+      "primary_category": "DISCOVERY_ROUTING",
+      "role": "MOC engine",
+      "activation": "ON_DEMAND",
+      "readiness": "INHERIT_SOURCE_EVIDENCE; RECHECK_BEFORE_LIVE_USE"
+    },
+    {
+      "component_id": "MOD-042",
+      "primary_category": "OBSERVABILITY",
+      "role": "NEX ONE 3-click control",
+      "activation": "ON_DEMAND",
+      "readiness": "INHERIT_SOURCE_EVIDENCE; RECHECK_BEFORE_LIVE_USE"
+    },
+    {
+      "component_id": "MOD-043",
+      "primary_category": "DISPATCH_CHRONICLE",
+      "role": "SetTalk/Pickle/DREAM TRIO Chronicle",
+      "activation": "ON_DEMAND",
+      "readiness": "INHERIT_SOURCE_EVIDENCE; RECHECK_BEFORE_LIVE_USE"
+    },
+    {
+      "component_id": "MOD-044",
+      "primary_category": "SPECIALIST_WORKER",
+      "role": "Claude Work Order Room",
+      "activation": "ON_DEMAND",
+      "readiness": "INHERIT_SOURCE_EVIDENCE; RECHECK_BEFORE_LIVE_USE"
+    }
+  ],
+  "runtime_snapshot": {
+    "read_only": true,
+    "workflows": [
+      {
+        "id": "hp9b2azDwjh3JWe1",
+        "name": "DREAM COMMON ROOM HARNESS — GOLDEN V2",
+        "active": true,
+        "node_count": 15,
+        "execution_mode": "MANAGED_MODEL_SEQUENTIAL",
+        "note": "Existing return path; no changes or run in this audit."
+      },
+      {
+        "id": "rbVdyWkZE997OuoU",
+        "name": "DREAM MULTI-AI CONTROL ROOM 001",
+        "active": false,
+        "node_count": 5
+      },
+      {
+        "id": "wCJXneeelLjSBGyH",
+        "name": "DF PERSISTENT GEMINI R4",
+        "active": false,
+        "node_count": 2
+      },
+      {
+        "id": "ZvJSpgwL5SSqhC3r",
+        "name": "DF R22 INTEGRATED SLIM JOB PIPELINE",
+        "active": false,
+        "node_count": 3
+      },
+      {
+        "id": "ODHAK1s10mByNdtx",
+        "name": "DF FOOD CLAUDE TEAM R03 RESULT INTAKE STAGING",
+        "active": false,
+        "node_count": 2
+      },
+      {
+        "id": "aMZK7l3sPWKdqtMm",
+        "name": "DF FOOD CLAUDE R02 CONTRACT STAGING",
+        "active": false,
+        "node_count": 3
+      }
+    ]
+  },
+  "next_gate": "Historical no-model-call pilot; then request approval for actual Claude/Gemini parallel execution."
+}
