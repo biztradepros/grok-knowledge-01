@@ -1,0 +1,66 @@
+{
+  "$comment": "레퍼런스 영상을 클로드가 읽는 언어로 바꾸는 틀. 모르는 칸은 지어 채우지 말고 \"unknown\". brand 와 disclosure 에 빈칸이 있으면 렌더하지 않는다.",
+  "spec_version": "1",
+  "reference": {
+    "source": "영상 주소 또는 내 채널 영상 파일명",
+    "kind": "own-format | external-reference",
+    "use_for": "intro | chapter-card | outro | overlay | full-short"
+  },
+  "output": {
+    "tool": "remotion | hyperframes | openmontage",
+    "aspect": "9:16 | 4:5 | 16:9",
+    "duration_s": 0,
+    "fps": 30,
+    "drafts": 4
+  },
+  "brand": {
+    "signature": "로고를 가려도 누구인지 알게 하는 한 문장",
+    "palette": ["#000000", "#FFFFFF"],
+    "fonts": {"title": "unknown", "body": "unknown"},
+    "catchphrase": "반복되는 말끝 하나",
+    "taboos": []
+  },
+  "hook": {
+    "first_seconds": 3,
+    "what_appears": "첫 화면에 보이는 것",
+    "signature_visible_by_s": 15
+  },
+  "layers": [
+    {
+      "id": "L1",
+      "type": "background | footage | text | shape | chart | sticker | caption",
+      "content": "무엇이 보이는가",
+      "position": "top | center | bottom | x,y",
+      "enter": {"at_s": 0.0, "effect": "fade | slide-up | type-on | scale | mask-wipe", "duration_s": 0.4, "easing": "unknown"},
+      "hold_s": 0.0,
+      "exit": {"effect": "unknown", "duration_s": 0.0},
+      "style": "글꼴 크기, 굵기, 색, 그림자, 여백"
+    }
+  ],
+  "cuts": [
+    {"at_s": 0.0, "type": "hard | jump | zoom | whip", "reason": "왜 여기서 자르나"}
+  ],
+  "captions": {
+    "mode": "word-by-word | line | none",
+    "highlight": "강조 단어 처리 방식",
+    "position": "bottom-third"
+  },
+  "audio": {
+    "music": "분위기와 BPM",
+    "sfx": [{"at_s": 0.0, "kind": "whoosh | pop | click"}],
+    "narration": "none | script-file"
+  },
+  "world": {
+    "place": "세계 안 장소 세 곳 중 하나 또는 none",
+    "invited_product": "none"
+  },
+  "disclosure": {
+    "virtual": true,
+    "ad": false,
+    "operator": "운영 주체"
+  },
+  "variation": {
+    "keep": ["brand", "audio.music"],
+    "vary": ["layers[].enter.effect", "layout"]
+  }
+}

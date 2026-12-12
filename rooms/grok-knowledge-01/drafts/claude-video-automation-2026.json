@@ -1,0 +1,25 @@
+{
+  "id": "video-2026-01",
+  "room": "grok-knowledge-01",
+  "title": "클로드 영상 자동화 — 레퍼런스를 언어로 바꾸는 법",
+  "status": "draft",
+  "source_ai": "claude",
+  "source": "https://youtu.be/57IVfvXqUVs",
+  "sensitivity": "none",
+  "summary": "클로드는 영상을 코드와 명세로 고친다. 세 오픈소스를 깔고, 레퍼런스를 레이어 단위 명세로 바꾸고, 시안을 병렬로 받는다.",
+  "summary_en": "Claude edits video as code. Install Remotion, HyperFrames and OpenMontage, turn references into layer-by-layer specs, and request drafts in parallel.",
+  "markdown": "rooms/grok-knowledge-01/drafts/claude-video-automation-2026.md",
+  "template": "rooms/grok-knowledge-01/templates/reference-spec.json",
+  "tools": [
+    {"name": "Remotion", "repo": "remotion-dev/remotion", "role": "video-as-react-code", "license": "remotion-license (company license above a size threshold)"},
+    {"name": "HyperFrames", "repo": "heygen-com/hyperframes", "role": "html-css-to-mp4-overlays", "license": "Apache-2.0"},
+    {"name": "OpenMontage", "repo": "OpenMontageInc/OpenMontage", "role": "end-to-end-shortform-pipeline", "license": "AGPL-3.0"}
+  ],
+  "decisions": [
+    "no-video-request-without-reference-spec",
+    "scope: editing-and-motion-graphics-only",
+    "drafts: 3-4-in-parallel",
+    "final-polish-and-upload: human",
+    "install: only-after-user-names-step"
+  ]
+}
