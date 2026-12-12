@@ -1,0 +1,71 @@
+{
+  "job_id": "DF-92-ADPICK-FEDERATION-R2-20261212",
+  "predecessor": "DF-92-ADPICK-CLAUDE-PARALLEL-R1-20261212",
+  "agent": "claude",
+  "executed_at_utc": "2026-12-12T09:00:00Z/2026-12-12T09:20:00Z",
+  "overall": "HOLD",
+  "redaction": "affid masked as ***, commission_reference masked as ***",
+  "completion_conditions": {
+    "ack_real_connection": {"status": "PARTIAL", "detail": "no Adpick OAuth on Claude; ACK via n8n R46 relay only"},
+    "result_real_execution": {"status": "PASS", "evidence": "n8n exec 1084 success 4.1s; 3 records; 6 drafts; checker output"},
+    "verify_data_match": {"status": "PARTIAL", "detail": "exec1082 vs exec1084 match 1.0 / 0 mismatches; GPT and Gemini inputs missing"}
+  },
+  "connection": {
+    "claude_org_connectors_adpick": false,
+    "claude_connectors_checked": 45,
+    "session_mcp_tools_adpick": 0,
+    "network_adpick_co_kr": "blocked_proxy_403",
+    "new_oauth_created": false,
+    "gpt_adpick_mcp": {
+      "status": "connected_per_record",
+      "verified_by_claude": "indirect",
+      "source": "Notion DF-827-DOT-BI-RELAY-01",
+      "observed_functions": ["account_auth_lookup:PASS", "product_search_34_malls:PASS_with_partial_mall_failures", "saved_link_search:PASS_0_results"],
+      "link_issuance_observed": false
+    },
+    "n8n_r46": {"workflow_id": "6hfUzt0ismhhxonJ", "status": "kept", "executions": ["1082", "1084"]},
+    "make": {"6599895": "hardcoded_stub", "6600145": "hardcoded_synthetic", "real_api": false},
+    "gemini": "HOLD_gemini_self_report_required"
+  },
+  "schema": {
+    "file": "schema.json",
+    "required_fields": ["job_id", "source", "product_id", "product_name", "original_url", "affiliate_url", "merchant", "commission_reference", "fetched_at", "execution_status", "verification_status", "data_class"],
+    "added_fields": ["data_class", "affiliate_url_origin", "price_sale_krw", "evidence"],
+    "tests": {"records_valid": "3/3", "neg_make_stub_verified": "rejected", "neg_feed_as_real_sale": "rejected"}
+  },
+  "feed_stability": {
+    "hotdeal": {"exec1082": 30, "exec1084": 30, "overlap": 4, "interval_min": 17},
+    "recommended": {"exec1082": 28, "exec1084": 28, "overlap": 28, "field_mismatch": 1, "note": "duplicate N서울타워 entry with differing URL query"}
+  },
+  "test_products": [
+    {"slot": "P1", "product_id": "www.cjthemarket.com:S0002718", "name": "햇반컵반 골라담기", "merchant": "CJ 더 마켓", "price_sale_krw": 4980},
+    {"slot": "P2", "product_id": "www.kkday.com:2247", "name": "유니버설 스튜디오 재팬 입장권", "merchant": "KKday", "price_sale_krw": 48000},
+    {"slot": "P3", "product_id": "www.dealpang.com:1000031348", "name": "스릭슨 NEW AD333 골프공 48구", "merchant": "딜팡", "price_sale_krw": 66000}
+  ],
+  "claude_tasks": {
+    "mcp_recheck": "FAIL_no_connection",
+    "disclosure_auto_check": {"status": "PASS", "file": "disclosure_check.py", "rules": 7, "real_drafts": "6/6 pass", "negative_controls": "2/2 caught (7 and 4 violations)", "runtime_s": 0.019},
+    "promo_copy": {"status": "PASS", "file": "drafts_claude.json", "count": 6, "links": "placeholder {{AFF_LINK}}", "human_quality_review": "pending"},
+    "gpt_comparison": {"status": "HOLD", "reason": "products_gpt.json not received", "self_test": {"file": "compare_selftest.json", "selection_agreement": 1.0, "field_mismatch": 0, "scope": "same pipeline, two times; not cross-AI"}},
+    "result_json": "this file"
+  },
+  "data_quality_findings": [
+    "trip.com 11 items price_sale=0 (means missing, not free)",
+    "duplicate N서울타워 item in recommended feed",
+    "HTML-escaped &amp; inside buyurl target URL",
+    "lotteimall URLs carry no extractable product code (2 items collide)"
+  ],
+  "integration_test": {
+    "claude": {"selection": "3/3", "info_errors": 0, "disclosure": "6/6", "feed_time_s": 4.1, "check_time_s": 0.02, "added_cost_krw": 0},
+    "gpt": "PENDING",
+    "gemini": "PENDING"
+  },
+  "safety": {"links_issued": 0, "external_posts": 0, "paid_subscriptions": 0, "new_tokens": 0, "new_oauth": 0, "synthetic_sales": 0},
+  "handoff": [
+    {"to": "gpt_hq", "task": "search P1-P3 via Adpick MCP, return products_gpt.json + drafts_gpt.json in schema.json format, plus raw MCP tools/list"},
+    {"to": "gemini", "task": "ingest n8n exec1084, return products_gemini.json, confirm 4 data_quality_findings, self-report Adpick/CLI access"},
+    {"to": "n8n_ops", "task": "add fetched_at and &amp; cleanup to R46; add one node mapping to schema.json; no new workflow"},
+    {"to": "user", "task": "approve 1 test link issuance (P1-P3); optionally attach Adpick connector to Claude"},
+    {"to": "claude", "task": "run compare.py on the three files to close VERIFY"}
+  ]
+}

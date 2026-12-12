@@ -1,0 +1,63 @@
+[
+  {
+    "id": "P1-blog",
+    "channel": "blog",
+    "pass": true,
+    "errors": []
+  },
+  {
+    "id": "P1-insta",
+    "channel": "instagram",
+    "pass": true,
+    "errors": []
+  },
+  {
+    "id": "P2-blog",
+    "channel": "blog",
+    "pass": true,
+    "errors": []
+  },
+  {
+    "id": "P2-insta",
+    "channel": "instagram",
+    "pass": true,
+    "errors": []
+  },
+  {
+    "id": "P3-blog",
+    "channel": "blog",
+    "pass": true,
+    "errors": []
+  },
+  {
+    "id": "P3-insta",
+    "channel": "instagram",
+    "pass": true,
+    "errors": []
+  },
+  {
+    "id": "NEG-1-hidden-disclosure",
+    "channel": "instagram",
+    "pass": false,
+    "errors": [
+      "R1 광고 표시가 맨 앞(블로그 첫 두 줄 / 인스타 첫 줄)에 없음",
+      "R2 경제적 이해관계(수수료·제휴) 한글 설명이 맨 앞에 없음",
+      "R3 #ad·체험단 같은 모호한 표시만 있음",
+      "R4 링크 줄에 '(제휴 링크)' 표기 없음: 링크는 프로필에 {{AFF_LINK}}",
+      "R5 금지 표현: 최저가 단정",
+      "R6 가격이 있는데 '작성 시점 기준' 안내 없음",
+      "R7 해시태그 첫 번째가 #광고가 아님"
+    ]
+  },
+  {
+    "id": "NEG-2-late-disclosure",
+    "channel": "blog",
+    "pass": false,
+    "errors": [
+      "R1 광고 표시가 맨 앞(블로그 첫 두 줄 / 인스타 첫 줄)에 없음",
+      "R2 경제적 이해관계(수수료·제휴) 한글 설명이 맨 앞에 없음",
+      "R4 링크 줄에 '(제휴 링크)' 표기 없음: 예약하기: {{AFF_LINK}}",
+      "R5 금지 표현: 체험 사실 주장(검증 불가)"
+    ]
+  }
+]

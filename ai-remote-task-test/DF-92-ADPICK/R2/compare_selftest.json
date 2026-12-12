@@ -1,0 +1,14 @@
+{
+  "selection": {
+    "all_ai_agree": 1.0,
+    "claude~n8n_exec1082": 1.0
+  },
+  "field_mismatch": [],
+  "disclosure": {
+    "claude": {
+      "drafts": 6,
+      "pass": 6,
+      "fail_ids": []
+    }
+  }
+}

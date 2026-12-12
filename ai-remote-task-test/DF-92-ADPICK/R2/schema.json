@@ -1,0 +1,61 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "DF-92-ADPICK-PRODUCT-RECORD-v1",
+  "title": "DF-92 Adpick federated product record",
+  "description": "One product as seen by one AI or relay. Real sales and test data never share a record: data_class separates them, and sales figures may only appear when data_class is real_sale and verification_status is verified.",
+  "type": "object",
+  "required": [
+    "job_id", "source", "product_id", "product_name", "original_url",
+    "affiliate_url", "merchant", "commission_reference", "fetched_at",
+    "execution_status", "verification_status", "data_class"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "job_id": {"type": "string", "pattern": "^DF-92-"},
+    "source": {
+      "type": "string",
+      "enum": ["gpt_adpick_mcp", "claude_adpick_mcp", "gemini_adpick_mcp", "n8n_r46_feed", "make_stub", "manual"],
+      "description": "Who fetched it. make_stub records are never evidence."
+    },
+    "product_id": {
+      "type": "string",
+      "description": "<merchant_host>:<merchant product code>; adpick offer code appended after # when known, e.g. www.11st.co.kr:9682719514#c16a2"
+    },
+    "product_name": {"type": "string", "minLength": 1},
+    "original_url": {"type": "string", "format": "uri", "description": "Merchant landing URL with the affiliate wrapper removed"},
+    "affiliate_url": {
+      "type": ["string", "null"],
+      "description": "Tracking URL as received. null when none was issued. In public storage the affid value is masked as affid=***"
+    },
+    "affiliate_url_origin": {
+      "type": "string",
+      "enum": ["feed_embedded", "mcp_issued", "existing_link", "none"],
+      "description": "feed_embedded = buyurl already inside the R46 feed; mcp_issued needs separate user approval"
+    },
+    "merchant": {"type": "string"},
+    "price_sale_krw": {"type": ["integer", "null"], "description": "As shown at fetched_at; not a price promise"},
+    "commission_reference": {
+      "type": "string",
+      "description": "Text exactly as the source returned it (e.g. '최대 2.1%'). Reference only: not a confirmed payout. Masked as '***' in public storage."
+    },
+    "fetched_at": {"type": "string", "format": "date-time"},
+    "execution_status": {"type": "string", "enum": ["executed", "not_executed", "failed", "hold"]},
+    "verification_status": {"type": "string", "enum": ["verified", "cross_checked", "unverified", "mismatch", "hold"]},
+    "data_class": {
+      "type": "string",
+      "enum": ["catalog", "test", "real_sale"],
+      "description": "catalog = product listing; test = our test runs; real_sale = an order reported by Adpick reporting. Synthetic numbers are rejected, not classed."
+    },
+    "evidence": {"type": "string", "description": "Execution id or log reference"}
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"source": {"const": "make_stub"}}},
+      "then": {"properties": {"verification_status": {"const": "unverified"}, "data_class": {"const": "test"}}}
+    },
+    {
+      "if": {"properties": {"data_class": {"const": "real_sale"}}},
+      "then": {"required": ["evidence"], "properties": {"source": {"enum": ["gpt_adpick_mcp", "claude_adpick_mcp", "gemini_adpick_mcp"]}}}
+    }
+  ]
+}
