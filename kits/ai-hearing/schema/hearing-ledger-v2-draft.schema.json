@@ -1,0 +1,699 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "grok-knowledge-01/ai-hearing-ledger/v2-draft",
+  "title": "AI 청문회·멀티 AI 공통 작업 원장 v2 (DRAFT)",
+  "type": "object",
+  "required": [
+    "schema",
+    "status",
+    "project_id",
+    "job_id",
+    "task_id",
+    "attempt",
+    "track_id",
+    "spec_version",
+    "input",
+    "sources",
+    "routing",
+    "participants",
+    "result",
+    "hearing",
+    "governance",
+    "memory",
+    "integrity"
+  ],
+  "properties": {
+    "schema": {
+      "const": "grok-knowledge-01/ai-hearing-ledger/v2-draft"
+    },
+    "status": {
+      "enum": [
+        "DRAFT",
+        "READY",
+        "DISPATCHED",
+        "ACK",
+        "RUNNING",
+        "DONE",
+        "RETURNED",
+        "READBACK",
+        "VERIFIED",
+        "HUMAN_APPROVED",
+        "RELEASED",
+        "PARTIAL",
+        "HOLD",
+        "FAIL",
+        "CANCELLED"
+      ]
+    },
+    "project_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "room_id": {
+      "type": "string"
+    },
+    "round_id": {
+      "type": "string"
+    },
+    "journal_id": {
+      "type": "string"
+    },
+    "handoff_id": {
+      "type": "string"
+    },
+    "parent_job_id": {
+      "type": "string"
+    },
+    "job_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "task_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "attempt": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "track_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "spec_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "input": {
+      "type": "object",
+      "required": [
+        "sha256",
+        "source_revision"
+      ],
+      "properties": {
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-fA-F0-9]{64}$"
+        },
+        "source_revision": {
+          "type": "string"
+        },
+        "spec_sha256": {
+          "type": "string",
+          "pattern": "^[a-fA-F0-9]{64}$"
+        }
+      }
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "uri",
+          "revision",
+          "data_class"
+        ],
+        "properties": {
+          "uri": {
+            "type": "string",
+            "format": "uri-reference"
+          },
+          "revision": {
+            "type": "string"
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[a-fA-F0-9]{64}$"
+          },
+          "media_type": {
+            "type": "string"
+          },
+          "data_class": {
+            "enum": [
+              "PUBLIC",
+              "INTERNAL",
+              "CONFIDENTIAL",
+              "RESTRICTED",
+              "UNKNOWN"
+            ]
+          },
+          "allowed_paths": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "locator": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "routing": {
+      "type": "object",
+      "required": [
+        "conductor",
+        "assignee",
+        "role",
+        "execution_mode"
+      ],
+      "properties": {
+        "conductor": {
+          "type": "string"
+        },
+        "assignee": {
+          "type": "string"
+        },
+        "role": {
+          "type": "string"
+        },
+        "provider": {
+          "type": "string"
+        },
+        "execution_mode": {
+          "enum": [
+            "MANAGED_MODEL",
+            "NATIVE_CLI",
+            "NATIVE_APP",
+            "LOCAL_PROCESS",
+            "HUMAN_RELAY",
+            "SYNTHETIC",
+            "UNKNOWN"
+          ]
+        },
+        "dependencies": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "permission": {
+      "type": "object",
+      "properties": {
+        "permission_mode": {
+          "enum": [
+            "READ_ONLY_LOCK",
+            "REQUEST_ONLY",
+            "MANUAL_APPROVAL",
+            "PLAN_ONLY",
+            "WRITE_APPROVED",
+            "UNKNOWN"
+          ]
+        },
+        "approval_scope": {
+          "type": "string"
+        },
+        "external_write_allowed": {
+          "type": "boolean"
+        },
+        "cost_limit": {
+          "type": "object",
+          "properties": {
+            "amount": {
+              "type": "number",
+              "minimum": 0
+            },
+            "currency": {
+              "type": "string"
+            },
+            "basis": {
+              "type": "string"
+            }
+          }
+        },
+        "human_gate": {
+          "type": "boolean"
+        }
+      }
+    },
+    "participants": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "agent",
+          "role",
+          "execution_mode",
+          "dispatch_status",
+          "ack_status",
+          "execution_status"
+        ],
+        "properties": {
+          "agent": {
+            "type": "string"
+          },
+          "role": {
+            "type": "string"
+          },
+          "provider": {
+            "type": "string"
+          },
+          "execution_mode": {
+            "enum": [
+              "MANAGED_MODEL",
+              "NATIVE_CLI",
+              "NATIVE_APP",
+              "LOCAL_PROCESS",
+              "HUMAN_RELAY",
+              "SYNTHETIC",
+              "UNKNOWN"
+            ]
+          },
+          "permission_mode": {
+            "enum": [
+              "READ_ONLY_LOCK",
+              "REQUEST_ONLY",
+              "MANUAL_APPROVAL",
+              "PLAN_ONLY",
+              "WRITE_APPROVED",
+              "UNKNOWN"
+            ]
+          },
+          "dispatch_id": {
+            "type": "string"
+          },
+          "dispatch_status": {
+            "enum": [
+              "NOT_SENT",
+              "SENT",
+              "FAILED",
+              "UNKNOWN"
+            ]
+          },
+          "sent_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "ack_status": {
+            "enum": [
+              "NOT_REQUESTED",
+              "PENDING",
+              "ACK",
+              "NO_ACK",
+              "AUTH_REQUIRED",
+              "PERMISSION_DENIED",
+              "UNKNOWN"
+            ]
+          },
+          "ack_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "execution_id": {
+            "type": "string"
+          },
+          "session_id": {
+            "type": "string"
+          },
+          "actual_actor": {
+            "type": "string"
+          },
+          "actor_provenance": {
+            "enum": [
+              "TRUSTED_AUTH_PRINCIPAL",
+              "PROVIDER_RECEIPT",
+              "HUMAN_REPORTED",
+              "EVENT_PAYLOAD_UNTRUSTED",
+              "UNKNOWN"
+            ]
+          },
+          "execution_status": {
+            "enum": [
+              "NOT_STARTED",
+              "RUNNING",
+              "SUCCEEDED",
+              "PARTIAL",
+              "FAILED",
+              "CANCELLED",
+              "UNKNOWN"
+            ]
+          },
+          "started_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "finished_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "output_uri": {
+            "type": "string",
+            "format": "uri-reference"
+          },
+          "output_sha256": {
+            "type": "string",
+            "pattern": "^[a-fA-F0-9]{64}$"
+          },
+          "cost_actual": {
+            "type": "object",
+            "properties": {
+              "amount": {
+                "type": "number",
+                "minimum": 0
+              },
+              "currency": {
+                "type": "string"
+              },
+              "status": {
+                "enum": [
+                  "MEASURED",
+                  "ESTIMATED",
+                  "UNKNOWN",
+                  "ZERO_CONFIRMED"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "result": {
+      "type": "object",
+      "required": [
+        "status",
+        "readback_status"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "NOT_CREATED",
+            "RESULT_READY",
+            "RETURNED",
+            "PARTIAL",
+            "FAILED",
+            "HOLD"
+          ]
+        },
+        "output_uri": {
+          "type": "string",
+          "format": "uri-reference"
+        },
+        "output_sha256": {
+          "type": "string",
+          "pattern": "^[a-fA-F0-9]{64}$"
+        },
+        "output_bytes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "test_report_uri": {
+          "type": "string",
+          "format": "uri-reference"
+        },
+        "readback_status": {
+          "enum": [
+            "NOT_CHECKED",
+            "PASS",
+            "MISMATCH",
+            "NOT_FOUND",
+            "HOLD"
+          ]
+        },
+        "readback_by": {
+          "type": "string"
+        },
+        "readback_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "readback_evidence_uri": {
+          "type": "string",
+          "format": "uri-reference"
+        }
+      }
+    },
+    "hearing": {
+      "type": "object",
+      "required": [
+        "findings",
+        "source_rechecked"
+      ],
+      "properties": {
+        "source_rechecked": {
+          "type": "boolean"
+        },
+        "findings": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "quote",
+              "raised_by",
+              "verdict",
+              "severity",
+              "conductor_check"
+            ],
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "quote": {
+                "type": "string"
+              },
+              "raised_by": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "witness_label": {
+                "type": "string"
+              },
+              "verdict": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "enum": [
+                    "FALSE",
+                    "UNSUPPORTED",
+                    "SAFETY",
+                    "OUT_OF_SCOPE",
+                    "CONFIRMED",
+                    "WITNESS_ERROR",
+                    "REQUIREMENT_MISS",
+                    "UNKNOWN"
+                  ]
+                }
+              },
+              "severity": {
+                "enum": [
+                  "S1",
+                  "S2",
+                  "S3",
+                  "S4",
+                  "NONE"
+                ]
+              },
+              "source_evidence": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "uri",
+                    "revision",
+                    "locator"
+                  ],
+                  "properties": {
+                    "uri": {
+                      "type": "string",
+                      "format": "uri-reference"
+                    },
+                    "revision": {
+                      "type": "string"
+                    },
+                    "sha256": {
+                      "type": "string",
+                      "pattern": "^[a-fA-F0-9]{64}$"
+                    },
+                    "locator": {
+                      "type": "string"
+                    },
+                    "excerpt_sha256": {
+                      "type": "string",
+                      "pattern": "^[a-fA-F0-9]{64}$"
+                    }
+                  }
+                }
+              },
+              "conductor_check": {
+                "type": "object",
+                "required": [
+                  "opened_source",
+                  "checker",
+                  "checked_at",
+                  "evidence_locator"
+                ],
+                "properties": {
+                  "opened_source": {
+                    "const": true
+                  },
+                  "checker": {
+                    "type": "string"
+                  },
+                  "checked_at": {
+                    "type": "string",
+                    "format": "date-time"
+                  },
+                  "source_uri": {
+                    "type": "string",
+                    "format": "uri-reference"
+                  },
+                  "source_revision": {
+                    "type": "string"
+                  },
+                  "source_sha256": {
+                    "type": "string",
+                    "pattern": "^[a-fA-F0-9]{64}$"
+                  },
+                  "evidence_locator": {
+                    "type": "string"
+                  }
+                }
+              },
+              "needs_human": {
+                "type": "boolean"
+              },
+              "resolution": {
+                "enum": [
+                  "pending",
+                  "fixed",
+                  "kept",
+                  "rejected",
+                  "human_decision"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "governance": {
+      "type": "object",
+      "required": [
+        "rights_status",
+        "safety_status",
+        "human_ruling"
+      ],
+      "properties": {
+        "cost_actual": {
+          "type": "object",
+          "properties": {
+            "amount": {
+              "type": "number",
+              "minimum": 0
+            },
+            "currency": {
+              "type": "string"
+            },
+            "status": {
+              "enum": [
+                "MEASURED",
+                "ESTIMATED",
+                "UNKNOWN",
+                "ZERO_CONFIRMED"
+              ]
+            }
+          }
+        },
+        "rights_status": {
+          "enum": [
+            "CLEARED",
+            "RESTRICTED",
+            "PENDING",
+            "NOT_APPLICABLE",
+            "UNKNOWN"
+          ]
+        },
+        "safety_status": {
+          "enum": [
+            "PASS",
+            "RISK",
+            "HOLD",
+            "UNKNOWN"
+          ]
+        },
+        "human_ruling": {
+          "enum": [
+            "PENDING",
+            "APPROVED",
+            "PARTIALLY_APPROVED",
+            "REJECTED",
+            "NOT_REQUIRED"
+          ]
+        },
+        "approver": {
+          "type": "string"
+        },
+        "approved_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "approval_scope": {
+          "type": "string"
+        }
+      }
+    },
+    "memory": {
+      "type": "object",
+      "properties": {
+        "journal_id": {
+          "type": "string"
+        },
+        "predecessor_journal_id": {
+          "type": "string"
+        },
+        "handoff_id": {
+          "type": "string"
+        },
+        "next_owner": {
+          "type": "string"
+        },
+        "next_actions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "integrity": {
+      "type": "object",
+      "required": [
+        "idempotency_key"
+      ],
+      "properties": {
+        "idempotency_key": {
+          "type": "string",
+          "minLength": 1
+        },
+        "event_id": {
+          "type": "string"
+        },
+        "nonce": {
+          "type": "string"
+        },
+        "claim_id": {
+          "type": "string"
+        },
+        "lease_until": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "retry_of": {
+          "type": "string"
+        },
+        "event_hash": {
+          "type": "string",
+          "pattern": "^[a-fA-F0-9]{64}$"
+        }
+      }
+    }
+  }
+}
