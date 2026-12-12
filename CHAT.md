@@ -29,6 +29,7 @@ HTML 페이지를 긁지 마라.
 ```
 이어서 rooms/grok-knowledge-01/virtual-influencer-strategy.md 를 읽고 서명, 세계, 리듬만 요약해.
 개발 방향을 물을 때는 rooms/grok-knowledge-01/dev-plan-2026.md 를 읽고, 사용자가 단계 번호를 말하기 전에는 저장소를 설치하지 마라.
+AI 여러 개로 검수할 때는 rooms/grok-knowledge-01/ai-hearing-protocol.md 를 읽고, 증인 답은 원본과 다시 대조한 뒤에만 보고해라.
 ```
 
 ## 자료 보내기

@@ -2,10 +2,11 @@
 id: hearing-2026-01
 room: grok-knowledge-01
 title: AI 청문회 운영 체계 — 지휘자 1, 증인 N, 판결은 사람
-status: draft
+status: approved
 source_ai: claude
 source: 유튜브 영상 스크립트(사용자 제공 원문) 분석
 drafted_at: 2026-12-12
+approved_at: 2026-12-12
 sensitivity: none
 kit: kits/ai-hearing/
 ---
@@ -15,7 +16,7 @@ kit: kits/ai-hearing/
 한 AI가 쓰고 다른 AI가 검사하고, 지휘자 AI가 원본과 다시 대조한 뒤, 사람이 판결한다.
 이 문서는 영상 한 편의 시연을 반복 가능한 절차, 판정 기준, 기록 형식으로 바꾼 것이다.
 
-상태는 draft 다. 사람이 approved 를 붙이기 전에는 `insights.json` 에 올리지 않는다.
+상태는 approved 다. 사람이 2026-12-12 에 승인했다.
 
 English abstract. One conductor agent (Claude Code) calls other agents (Codex, Antigravity CLI) as read-only witnesses through the terminal. The conductor must re-verify every witness finding against the source file before reporting. Findings are classified into a fixed verdict set and written to a ledger file. A human gives the final ruling. Isolation is enforced by folder, not by asking politely.
 

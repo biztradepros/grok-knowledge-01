@@ -2,13 +2,14 @@
   "id": "hearing-2026-01",
   "room": "grok-knowledge-01",
   "title": "AI 청문회 운영 체계 — 지휘자 1, 증인 N, 판결은 사람",
-  "status": "draft",
+  "status": "approved",
   "source_ai": "claude",
   "drafted_at": "2026-12-12",
   "sensitivity": "none",
+  "approved_at": "2026-12-12",
   "summary": "클로드 코드가 코덱스·안티그래비티 CLI를 읽기 전용 증인으로 부르고, 증인 답을 원본과 다시 대조해 고정 판정 코드로 원장에 남긴 뒤 사람이 판결한다.",
   "summary_en": "One conductor agent calls other CLI agents as read-only witnesses, re-verifies every finding against the source, records fixed verdict codes in a ledger file, and leaves the final ruling to a human.",
-  "markdown": "rooms/grok-knowledge-01/drafts/ai-hearing-protocol.md",
+  "markdown": "rooms/grok-knowledge-01/ai-hearing-protocol.md",
   "kit": "kits/ai-hearing/",
   "ledger_schema": "kits/ai-hearing/schema/hearing-ledger.schema.json",
   "decisions": [
@@ -21,5 +22,14 @@
     "ruling: human-only",
     "never: skip-all-permissions"
   ],
-  "procedure": ["소환", "선서", "안건", "신문", "대조", "판정", "기록", "판결"]
+  "procedure": [
+    "소환",
+    "선서",
+    "안건",
+    "신문",
+    "대조",
+    "판정",
+    "기록",
+    "판결"
+  ]
 }

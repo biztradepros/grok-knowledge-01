@@ -20,6 +20,17 @@
       "summary": "공개 원본은 GitHub 마크다운, 대기열은 GitHub 이슈로 유지한다. 서버형 데이터베이스와 자동 게시는 지금 도입하지 않는다.",
       "markdown": "rooms/grok-knowledge-01/dev-plan-2026.md",
       "json": "rooms/grok-knowledge-01/dev-plan-2026.json"
+    },
+    {
+      "id": "hearing-2026-01",
+      "title": "AI 청문회 운영 체계",
+      "status": "approved",
+      "source_ai": "claude",
+      "approved_at": "2026-12-12",
+      "summary": "클로드 코드가 코덱스·안티그래비티 CLI를 읽기 전용 증인으로 부르고, 증인 답을 원본과 다시 대조해 판정 원장에 남긴 뒤 사람이 판결한다.",
+      "markdown": "rooms/grok-knowledge-01/ai-hearing-protocol.md",
+      "json": "rooms/grok-knowledge-01/ai-hearing-protocol.json",
+      "kit": "kits/ai-hearing/"
     }
   ]
 }

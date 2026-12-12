@@ -3,13 +3,13 @@
   "id": "grok-knowledge-01",
   "repo": "biztradepros/grok-knowledge-01",
   "mcp": "github",
-  "updated": "2026-09-25",
+  "updated": "2026-12-12",
   "chat": "CHAT.md",
   "rooms": [
     {
       "id": "grok-knowledge-01",
       "title": "그록 지식 창고 01",
-      "papers": 2,
+      "papers": 3,
       "index": "rooms/grok-knowledge-01/insights.json"
     }
   ]
