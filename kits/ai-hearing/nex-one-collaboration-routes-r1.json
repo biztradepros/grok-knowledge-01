@@ -1,0 +1,197 @@
+{
+  "schema": "nex-one-claude-gpt-collaboration-map-r1",
+  "job_id": "DF-NEX-CLAUDE-GPT-COLLAB-MAP-R1-20261212",
+  "status": "DRAFT_EXISTING_ASSET_CONNECTION",
+  "policy": "ON_DEMAND_MINIMUM_SUFFICIENT",
+  "canonical_layers": {
+    "memory": "CROSS-ROOM JOURNAL REGISTRY R1",
+    "dispatch_execution": "DREAM OS 3.3 AI LAUNCH LEDGER + n8n execution records",
+    "result": "DREAM ONE-WAKE RESULT LEDGER / existing Result Inbox",
+    "chronology": "DREAM TRIO CHRONICLE R1",
+    "code_evidence": "GitHub source revision and artifact hashes",
+    "hearing": "AI Hearing protocol / source-grounded verdicts",
+    "human_decision": "GPT HQ + user approval"
+  },
+  "routes": [
+    {
+      "id": "GOLDEN_V2",
+      "workflow_id": "hp9b2azDwjh3JWe1",
+      "active_observed": true,
+      "execution_id": "1036",
+      "status": "HISTORICAL_REAL_SEQUENTIAL_MANAGED_MODEL",
+      "providers": [
+        "GEMINI",
+        "CLAUDE"
+      ],
+      "reuse": "C2"
+    },
+    {
+      "id": "GPT_CLAUDE_AUTO_BRIDGE_R1",
+      "workflow_id": "FH5dh0QQUPsGJ4sv",
+      "active_observed": false,
+      "execution_ids": [
+        "1007",
+        "1009"
+      ],
+      "status": "HISTORICAL_MANUAL_SUCCESS",
+      "providers": [
+        "CLAUDE"
+      ],
+      "reuse": "C1",
+      "limitations": [
+        "not Claude Code CLI",
+        "workflow inactive in latest snapshot"
+      ]
+    },
+    {
+      "id": "R231_5_PLUS_DIRECT_DOCK",
+      "workflow_id": "Tzi9J1lL4l7WD3tV",
+      "active_observed": false,
+      "execution_id": "982",
+      "status": "HISTORICAL_MANUAL_SUCCESS_SAFE_WORKER",
+      "providers": [],
+      "reuse": "INTAKE_PREPARATION",
+      "limitations": [
+        "not a Claude worker route",
+        "workflow inactive in latest snapshot"
+      ]
+    },
+    {
+      "id": "ROOM_82_7_R139",
+      "notion_page": "https://app.notion.com/p/430a3057000681b4bb9cf6563367850b",
+      "status": "HISTORICAL_MANUAL_RETURN_3_OF_3",
+      "providers": [
+        "CLAUDE",
+        "GEMINI",
+        "GROK"
+      ],
+      "reuse": "C3_MANUAL_CARRIER",
+      "limitations": [
+        "no simultaneous execution proof"
+      ]
+    },
+    {
+      "id": "NEX_ONE_TALK_V2_R1_R2",
+      "notion_page": "https://app.notion.com/p/430a3057000681a38d88d5a0c1f589fe",
+      "status": "LOCAL_SIMULATION_PASS_EXTERNAL_CALLS_ZERO",
+      "reuse": "C4_CONTRACT_ROUTING"
+    }
+  ],
+  "roles": [
+    {
+      "provider": "GPT",
+      "role": "HQ_CONTROLLER_INTEGRATOR_SOURCE_READBACK"
+    },
+    {
+      "provider": "CLAUDE",
+      "role": "PRIMARY_AUTHOR_IMPLEMENTER_WHEN_SESSION_AUTHORIZED"
+    },
+    {
+      "provider": "GEMINI",
+      "role": "INDEPENDENT_RESEARCH_TRACK_B"
+    },
+    {
+      "provider": "CODEX",
+      "role": "READ_ONLY_REVIEWER"
+    },
+    {
+      "provider": "ANTIGRAVITY",
+      "role": "OFFICIAL_DOCS_RESEARCH_ISOLATED_ALTERNATIVE"
+    },
+    {
+      "provider": "MUSE",
+      "role": "SPECIALIST_VISUAL_OR_PRODUCTION"
+    },
+    {
+      "provider": "GROK",
+      "role": "AUXILIARY_ADVERSARIAL_REVIEW"
+    }
+  ],
+  "profiles": [
+    {
+      "id": "C1",
+      "name": "GPT_COMPILE_CLAUDE_DRAFT_GPT_READBACK",
+      "components": [
+        "MOD-019",
+        "MOD-026",
+        "MOD-027",
+        "MOD-028",
+        "MOD-039",
+        "MOD-020",
+        "MOD-021"
+      ]
+    },
+    {
+      "id": "C2",
+      "name": "GEMINI_RESEARCH_CLAUDE_SYNTHESIS_GPT_READBACK",
+      "components": [
+        "MOD-001",
+        "MOD-027",
+        "MOD-028",
+        "MOD-039",
+        "MOD-020",
+        "MOD-021"
+      ]
+    },
+    {
+      "id": "C3",
+      "name": "PARALLEL_AB",
+      "components": [
+        "MOD-033",
+        "MOD-027",
+        "MOD-028",
+        "MOD-039",
+        "MOD-020",
+        "MOD-021"
+      ]
+    },
+    {
+      "id": "C4",
+      "name": "PARALLEL_MODULE_CONSTRUCTION",
+      "components": [
+        "MOD-003",
+        "MOD-004",
+        "MOD-023",
+        "MOD-033",
+        "MOD-017",
+        "MOD-018",
+        "MOD-021"
+      ]
+    },
+    {
+      "id": "C5",
+      "name": "CROSS_EXAMINATION",
+      "components": [
+        "MOD-005",
+        "MOD-018",
+        "MOD-020",
+        "MOD-021"
+      ]
+    },
+    {
+      "id": "C6",
+      "name": "RECOVERY_CONTINUATION",
+      "components": [
+        "MOD-006",
+        "MOD-008",
+        "MOD-026",
+        "MOD-027",
+        "MOD-028",
+        "MOD-039",
+        "MOD-040"
+      ]
+    }
+  ],
+  "hard_vetoes": [
+    "UNAPPROVED_PAID_CALL",
+    "UNAPPROVED_WORKFLOW_ACTIVATION",
+    "UNAPPROVED_CREDENTIAL_OR_PERMISSION_CHANGE",
+    "UNCERTAIN_DISPATCH_STATE",
+    "DUPLICATE_JOB_ATTEMPT",
+    "MISSING_SOURCE_OR_RESULT_READBACK",
+    "UNAPPROVED_PUBLIC_RELEASE"
+  ],
+  "no_new_dispatch_engine": true,
+  "no_new_result_inbox": true,
+  "use_existing_return_routes": true
+}
