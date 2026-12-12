@@ -1,0 +1,91 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "grok-knowledge-01/hearing-ledger/v1",
+  "title": "AI 청문회 판정 원장 v1",
+  "type": "object",
+  "required": ["schema", "job_id", "task", "conductor", "witnesses", "sources", "findings", "summary", "ruling"],
+  "properties": {
+    "schema": { "const": "grok-knowledge-01/hearing-ledger/v1" },
+    "job_id": { "type": "string", "description": "예: HEARING-20261212-001" },
+    "task": { "type": "string", "description": "사용자의 한 줄 지시" },
+    "role_card": { "type": "string", "description": "사용한 역할 카드 이름" },
+    "conductor": {
+      "type": "object",
+      "required": ["agent", "permission_mode"],
+      "properties": {
+        "agent": { "type": "string" },
+        "permission_mode": { "enum": ["manual", "accept-edits", "plan"] }
+      }
+    },
+    "witnesses": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["agent", "lock", "status", "output_file"],
+        "properties": {
+          "agent": { "type": "string" },
+          "command": { "type": "string" },
+          "lock": { "enum": ["sandbox-read-only", "request-only"], "description": "잠금인지 부탁인지" },
+          "status": { "enum": ["PASS", "AUTH_REQUIRED", "PERMISSION_DENIED", "NOT_CALLED", "READ_ERROR", "EMPTY"] },
+          "duration_sec": { "type": "number" },
+          "output_file": { "type": "string" }
+        }
+      }
+    },
+    "sources": {
+      "type": "object",
+      "required": ["draft", "ground_truth"],
+      "properties": {
+        "draft": { "type": "string" },
+        "ground_truth": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "quote", "raised_by", "verdict", "severity", "conductor_check"],
+        "properties": {
+          "id": { "type": "string" },
+          "quote": { "type": "string", "description": "초안의 원문 문구" },
+          "raised_by": { "type": "array", "items": { "type": "string" }, "description": "지적한 증인. 위원장이 직접 찾았으면 conductor" },
+          "witness_label": { "type": "string", "description": "증인이 붙인 분류 그대로" },
+          "verdict": {
+            "type": "array",
+            "items": { "enum": ["FALSE", "UNSUPPORTED", "SAFETY", "OUT_OF_SCOPE", "CONFIRMED", "WITNESS_ERROR"] },
+            "minItems": 1
+          },
+          "severity": { "enum": ["S1", "S2", "S3", "S4", "NONE"] },
+          "conductor_check": {
+            "type": "object",
+            "required": ["opened_source", "evidence"],
+            "properties": {
+              "opened_source": { "type": "boolean", "const": true, "description": "위원장이 원본을 직접 열었는가. false 면 원장 무효" },
+              "evidence": { "type": "string", "description": "원본 근거 위치(파일:줄) 또는 '자료 없음'" }
+            }
+          },
+          "suggestion": { "type": "string" },
+          "needs_human": { "type": "boolean" },
+          "resolution": { "enum": ["pending", "fixed", "kept", "rejected"] }
+        }
+      }
+    },
+    "summary": {
+      "type": "object",
+      "properties": {
+        "total": { "type": "integer" },
+        "by_verdict": { "type": "object" },
+        "files_modified": { "type": "integer" }
+      }
+    },
+    "ruling": {
+      "type": "object",
+      "required": ["by", "status"],
+      "properties": {
+        "by": { "const": "human" },
+        "status": { "enum": ["pending", "approved", "partially_approved", "rejected"] },
+        "at": { "type": "string" }
+      }
+    }
+  }
+}

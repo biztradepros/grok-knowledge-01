@@ -20,3 +20,9 @@ GitHub MCP가 있는 채팅에 `CHAT.md` 의 접속 문장을 보낸다.
 
 `approved` 는 사람만 붙인다. 그 전에는 이 저장소의 페이퍼 목록에 올리지 않는다.
 단가, 마진, 비밀은 접수하지 않는다. `.github/workflows/vet-inbox.yml` 이 형식을 검사한다.
+
+## 승인 대기 초안
+
+- [AI 청문회 운영 체계](rooms/grok-knowledge-01/drafts/ai-hearing-protocol.md) — 상태: draft. 클로드 코드가 코덱스·안티그래비티 CLI를 읽기 전용 증인으로 부르고, 원본과 재대조해 판정 원장을 남기는 절차. 바로 쓰는 키트는 [kits/ai-hearing](kits/ai-hearing/).
+
+초안은 `insights.json` 에 없다. 사람이 approved 를 정하면 그때 목록에 올린다.
